@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flicky mockup: trophy cards v3, achievement badges</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:#e9e4d6;font-family:Nunito,sans-serif;color:#172140}
+.grid{display:grid;grid-template-columns:repeat(4,300px);gap:26px}
+.lab{font:900 12px Nunito;letter-spacing:.08em;text-transform:uppercase;color:#7a7468;margin:0 0 8px}
+.frame{width:300px;height:470px;border-radius:30px;padding:9px;position:relative}
+.frame.common{background:var(--edge)}
+.frame.bright{background:var(--edge);box-shadow:0 0 0 3px #fff,0 0 26px 6px var(--glow)}
+.frame.rare{background:conic-gradient(from 210deg,#ffd84a,#ff8fb1,#9b6dff,#5ec8ff,#5be3b0,#ffd84a)}
+.frame.rare::after{content:"";position:absolute;inset:0;border-radius:30px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);pointer-events:none}
+.card{position:relative;z-index:1;height:100%;border-radius:22px;border:3.5px solid #1d1a16;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;background:#1d1a16;color:#f6efdc}
+.logo{font:800 22px "Bricolage Grotesque";letter-spacing:-.03em}
+.meta{display:flex;align-items:center;gap:7px;font:900 13px Nunito}
+.tier{border-radius:999px;padding:2px 9px;font-size:11.5px;color:#172140;background:var(--glow)}
+.rare .tier{background:linear-gradient(135deg,#ffd84a,#ff8fb1,#9b6dff)}
+.body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 16px 0}
+.badge{width:172px;height:172px;position:relative;margin-bottom:6px}
+.badge .rays{position:absolute;inset:-26px;background:repeating-conic-gradient(var(--ray) 0 9deg,transparent 9deg 20deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 40%,transparent 70%)}
+.common .badge .rays{opacity:.45}
+.badge svg{position:relative;width:100%;height:100%;overflow:visible}
+.title{font:800 24px/1.02 "Bricolage Grotesque";letter-spacing:-.02em;margin:4px 0 0;color:#1d1a16}
+.who{font:900 14px Nunito;margin:6px 0 0;color:#1d1a16}
+.q{font:700 12px Nunito;margin:2px 0 0;color:#1d1a16;opacity:.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:12px 12px 0}
+.stats div{background:#1d1a16;color:#f6efdc;border-radius:12px;text-align:center;padding:7px 3px 6px;font:800 10.5px Nunito}
+.stats b{display:block;color:#fff;font:900 18px Nunito;line-height:1.15}
+.ft{display:flex;justify-content:space-between;padding:9px 15px 11px;font:900 12px Nunito;color:#1d1a16}
+.note{margin-top:24px;font:700 14px/1.55 Nunito;color:#4a463d;max-width:1280px}
+</style>
+</head>
+<body>
+<div class="grid" id="g"></div>
+<p class="note">Each achievement is its own badge: its own shape, colours, shiny rim and drawing, with sparkles. Border = rarity (plain, glowing, holographic ★). Stats row and footer as on the earlier card. First name and squad only; never the child's words or other kids.</p>
+<script>
+const K = '#1d1a16';
+/* shared pieces */
+const spark = (x, y, s, c = '#fff') => `<path d="M${x} ${y - s}L${x + s * .28} ${y - s * .28}L${x + s} ${y}L${x + s * .28} ${y + s * .28}L${x} ${y + s}L${x - s * .28} ${y + s * .28}L${x - s} ${y}L${x - s * .28} ${y - s * .28}z" fill="${c}" stroke="${K}" stroke-width="2.5" stroke-linejoin="round"/>`;
+const grad = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const SHAPES = {
+  shield: 'M86 6 152 28v54c0 44-30 70-66 84C50 152 20 126 20 82V28z',
+  circle: 'M86 6a80 80 0 1 1-.1 0z',
+  hex: 'M86 4 158 44v84L86 168 14 128V44z',
+  star: 'M86 2l22 44 48 6-35 34 9 48-44-23-44 23 9-48-35-34 48-6z',
+  burst: 'M86 2l16 22 26-8 4 27 27 6-9 26 21 18-23 15 7 26-27 1-8 26-24-13-20 18-14-23-27 3 3-27-25-11 15-22-17-21 26-9-1-27 27 3z',
+};
+function badge(shape, rim, a, b, inner, extra = '') {
+  const id = 'g' + Math.random().toString(36).slice(2, 7);
+  return `<svg viewBox="0 0 172 172" aria-hidden="true"><defs>${grad(id + 'r', rim[0], rim[1])}${grad(id + 'f', a, b)}</defs>
+  <path d="${SHAPES[shape]}" transform="translate(0 6)" fill="${K}"/>
+  <path d="${SHAPES[shape]}" fill="url(#${id}r)" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="${SHAPES[shape]}" transform="translate(86 86) scale(.8) translate(-86 -86)" fill="url(#${id}f)" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M46 52q30-32 80-14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+  ${inner}${extra}</svg>`;
+}
+const B = {
+  faceoff: badge('shield', ['#ffe07a', '#e0a21b'], '#ff7a4e', '#d8342a',
+    `<path d="M70 38 52 92h20l-12 44 44-60H80l14-38z" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round" transform="rotate(-16 86 86)"/>
+     <path d="M104 38 86 92h20l-12 44 44-60h-24l14-38z" fill="#ffd84a" stroke="${K}" stroke-width="5" stroke-linejoin="round" transform="rotate(16 86 86) translate(-14 0)"/>`,
+    spark(28, 40, 10) + spark(150, 128, 8, '#ffd84a') + spark(144, 30, 6)),
+  catch: badge('circle', ['#9fe6ff', '#2c8fd6'], '#ffffff', '#cfe9ff',
+    `<rect x="50" y="50" width="48" height="62" rx="10" fill="#ffc93c" stroke="${K}" stroke-width="5" transform="rotate(-10 74 81)"/>
+     <circle cx="64" cy="76" r="5" fill="${K}"/><circle cx="83" cy="73" r="5" fill="${K}"/><ellipse cx="76" cy="94" rx="6" ry="7" fill="${K}"/>
+     <circle cx="96" cy="88" r="30" fill="rgba(255,255,255,.35)" stroke="${K}" stroke-width="7"/><path d="M118 110l22 22" stroke="${K}" stroke-width="13" stroke-linecap="round"/><path d="M118 110l22 22" stroke="#ff5a4e" stroke-width="6" stroke-linecap="round"/>
+     <text x="128" y="62" font-family="Nunito" font-weight="900" font-size="34" fill="#ff5a4e" stroke="${K}" stroke-width="2">!</text>`,
+    spark(30, 132, 9, '#ffd84a') + spark(146, 36, 8)),
+  rethink: badge('hex', ['#d9c4ff', '#7a3fd0'], '#fff4c9', '#ffd56b',
+    `<path d="M86 46a26 26 0 0 0-14 48v12h28V94a26 26 0 0 0-14-48z" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M74 114h24M77 122h18" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
+     <path d="M80 70l6 8 8-12" fill="none" stroke="#22b36b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M126 64a44 44 0 0 1-14 66" fill="none" stroke="${K}" stroke-width="10" stroke-linecap="round"/><path d="M126 64a44 44 0 0 1-14 66" fill="none" stroke="#9b6dff" stroke-width="5" stroke-linecap="round"/>
+     <path d="M100 124l14 14 4-20z" fill="#9b6dff" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`,
+    spark(30, 44, 9, '#ffd84a') + spark(150, 140, 7)),
+  climb: badge('star', ['#b9f2c8', '#1d9a55'], '#eafff0', '#9be3b4',
+    `<path d="M48 126h26v-20h26V86h26v40z" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+     <circle cx="112" cy="70" r="13" fill="#ff8fb1" stroke="${K}" stroke-width="4"/><circle cx="108" cy="68" r="2.5" fill="${K}"/><circle cx="116" cy="68" r="2.5" fill="${K}"/>
+     <path d="M60 104 96 68" stroke="${K}" stroke-width="7" stroke-linecap="round"/><path d="M80 64h18v18" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`,
+    spark(40, 150, 8, '#ffd84a') + spark(138, 150, 8)),
+  reason: badge('circle', ['#ffe07a', '#e0a21b'], '#5f8dff', '#2f5bd8',
+    `<path d="M40 54h92v56H88l-26 22v-22H40z" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+     <text x="86" y="88" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="19" fill="${K}">because</text>
+     <path d="M136 46l-6 14 12-4z" fill="#ffd84a" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`,
+    spark(30, 126, 9, '#ffd84a') + spark(148, 112, 7)),
+  example: badge('shield', ['#9ff0e2', '#1f9f8d'], '#fff', '#e3f7f2',
+    `<rect x="48" y="52" width="76" height="66" rx="4" fill="#fffaf0" stroke="${K}" stroke-width="5" transform="rotate(-5 86 85)"/>
+     <path d="M60 104l14-18 10 12 8-8 16 14z" fill="#5be3b0" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><circle cx="102" cy="72" r="7" fill="#ffd84a" stroke="${K}" stroke-width="3.5"/>
+     <circle cx="86" cy="48" r="10" fill="#ff5a4e" stroke="${K}" stroke-width="4"/>
+     <circle cx="124" cy="118" r="18" fill="#22b36b" stroke="${K}" stroke-width="4"/><path d="M116 118l6 6 10-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+    spark(32, 36, 8) + spark(30, 128, 7, '#ffd84a')),
+  listen: badge('burst', ['#ffc4dd', '#e0468a'], '#fff', '#ffe3ef',
+    `<path d="M70 120q-10-8-10-26a28 28 0 1 1 56 0q0 14-12 22t-10 20q-2 10-16 10" fill="#ffd2b8" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
+     <path d="M80 92a10 10 0 1 1 20 0q0 8-8 10" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/>
+     <path d="M128 60q8 14 0 30" fill="none" stroke="#ff4fa3" stroke-width="6" stroke-linecap="round"/><path d="M138 48q16 26 0 54" fill="none" stroke="#ff4fa3" stroke-width="6" stroke-linecap="round"/>
+     <path d="M46 52c-6-8 4-16 9-8 5-8 15 0 9 8l-9 9z" fill="#ff4fa3" stroke="${K}" stroke-width="3"/>`,
+    spark(146, 140, 8, '#ffd84a')),
+  fake: badge('hex', ['#ffd2a6', '#e07a1b'], '#2a2535', '#4a4060',
+    `<path d="M46 66q40-14 80 0 2 34-14 50-14 14-26 14t-26-14Q44 100 46 66z" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+     <ellipse cx="70" cy="84" rx="9" ry="7" fill="${K}"/><ellipse cx="102" cy="84" rx="9" ry="7" fill="${K}"/>
+     <path d="M88 58l-8 18 10 10-8 18" fill="none" stroke="#ff5a4e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+     <rect x="96" y="112" width="56" height="22" rx="4" fill="#ff5a4e" stroke="${K}" stroke-width="4" transform="rotate(-12 124 123)"/><text x="124" y="128" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="#fff" transform="rotate(-12 124 123)">FAKE</text>`,
+    spark(30, 40, 9, '#ffd84a') + spark(40, 140, 7)),
+};
+const LOOKS = {
+  detective: { bg: '#f3e6c4', ray: 'rgba(214,150,40,.55)', edge: '#8a6a45', glow: '#ffd36b' },
+  club: { bg: '#d9f2e3', ray: 'rgba(34,179,107,.4)', edge: '#1d7a4f', glow: '#7ee0a8' },
+  creatures: { bg: '#d6f5ee', ray: 'rgba(43,179,163,.4)', edge: '#2bb3a3', glow: '#8fe9da' },
+  show: { bg: '#efe3ff', ray: 'rgba(155,109,255,.4)', edge: '#7a3fd0', glow: '#c9a8ff' },
+  space: { bg: '#dfe6ff', ray: 'rgba(61,123,255,.35)', edge: '#3d4fb0', glow: '#9db4ff' },
+  ocean: { bg: '#d8efff', ray: 'rgba(30,140,220,.35)', edge: '#1e7fc0', glow: '#8fd2ff' },
+  jungle: { bg: '#e6f3d2', ray: 'rgba(90,150,40,.4)', edge: '#4f7f22', glow: '#b6e07a' },
+  trial: { bg: '#ece8e1', ray: 'rgba(160,120,60,.35)', edge: '#6b6458', glow: '#ffd2a6' },
+};
+const CARDS = [
+  ['faceoff', 'Face-off champion', 'rare', 'detective', 'Is a white lie ever kind?', 3, ['+6 ⚡', 'Sparks'], ['⬆ 3', 'Climbed to step 3'], ['💛', 'Kindness point']],
+  ['catch', 'Caught Flick', 'bright', 'club', 'Should phones be allowed at lunch?', 4, ['+5 ⚡', 'Sparks'], ['= 4', 'Held step 4'], ['🤝', 'Honesty point']],
+  ['rethink', 'Brave rethink', 'bright', 'creatures', 'Is it fair to keep animals in zoos?', 5, ['+4 ⚡', 'Sparks'], ['⬆ 4', 'Climbed to step 4'], ['🌱', 'Humility point']],
+  ['climb', 'Climbed a step', 'common', 'show', 'Should homework be banned?', 6, ['+6 ⚡', 'Sparks'], ['⬆ 5', 'Climbed to step 5'], ['⚖️', 'Fairness point']],
+  ['reason', 'Gave a reason', 'common', 'space', 'Can a robot be a good friend?', 7, ['+3 ⚡', 'Sparks'], ['= 5', 'Held step 5'], ['💛', 'Kindness point']],
+  ['example', 'Real example', 'common', 'ocean', 'Is it okay to copy a friend’s idea?', 8, ['+4 ⚡', 'Sparks'], ['= 5', 'Held step 5'], ['🤝', 'Honesty point']],
+  ['listen', 'Fair listener', 'bright', 'jungle', 'Should kids get a vote?', 9, ['+3 ⚡', 'Sparks'], ['⬆ 4', 'Climbed to step 4'], ['⚖️', 'Fairness point']],
+  ['fake', 'Spotted the fake', 'rare', 'trial', 'Can you trust a photo online?', 10, ['+5 ⚡', 'Sparks'], ['⬆ 3', 'Climbed to step 3'], ['🤝', 'Honesty point']],
+];
+document.getElementById('g').innerHTML = CARDS.map(([ic, title, tier, look, q, n, s1, s2, s3]) => { const L = LOOKS[look];
+  return `<div><p class="lab">${title} · ${tier} · ${look}</p><div class="frame ${tier}" style="--edge:${L.edge};--glow:${L.glow}"><div class="card" style="--bg:${L.bg};--ray:${L.ray}">
+  <div class="hd"><span class="logo">flicky</span><span class="meta">${tier === 'common' ? '' : `<span class="tier">${tier === 'rare' ? '★ Rare' : 'Bright'}</span>`}${n} / 12</span></div>
+  <div class="body"><div class="badge"><span class="rays"></span>${B[ic]}</div><p class="title">${title}</p><p class="who">Maya · Orion squad</p><p class="q">${q}</p></div>
+  <div class="stats">${[s1, s2, s3].map(([b, l]) => `<div><b>${b}</b>${l}</div>`).join('')}</div>
+  <div class="ft"><span>Dec 4, 2026 · Week ${n + 2}</span><span>flicky.app</span></div></div></div></div>`; }).join('');
+</script>
+</body>
+</html>

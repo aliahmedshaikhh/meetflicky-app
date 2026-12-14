@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flicky mockup: trophy cards with a custom icon per achievement</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:#e9e4d6;font-family:Nunito,sans-serif;color:#172140}
+.grid{display:grid;grid-template-columns:repeat(4,290px);gap:26px}
+.lab{font:900 12px Nunito;letter-spacing:.08em;text-transform:uppercase;color:#7a7468;margin:0 0 8px}
+.frame{width:290px;height:420px;border-radius:30px;padding:9px;position:relative}
+.frame.common{background:var(--edge)}
+.frame.bright{background:var(--edge);box-shadow:0 0 0 3px #fff,0 0 26px 6px var(--glow)}
+.frame.rare{background:conic-gradient(from 210deg,#ffd84a,#ff8fb1,#9b6dff,#5ec8ff,#5be3b0,#ffd84a)}
+.frame.rare::after{content:"";position:absolute;inset:0;border-radius:30px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 45%,transparent 60%);pointer-events:none}
+.card{position:relative;z-index:1;height:100%;border-radius:22px;border:3.5px solid #1d1a16;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#1d1a16;color:#f6efdc}
+.logo{font:800 23px "Bricolage Grotesque";letter-spacing:-.03em}
+.meta{display:flex;align-items:center;gap:7px;font:900 13px Nunito}
+.tier{border-radius:999px;padding:2px 9px;font-size:11.5px;color:#172140;background:#e8e2d2}
+.rare .tier{background:linear-gradient(135deg,#ffd84a,#ff8fb1,#9b6dff)}
+.bright .tier{background:var(--glow)}
+.body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 18px 0}
+.icon{width:150px;height:150px;position:relative;display:grid;place-items:center;margin-bottom:14px}
+.icon .disc{position:absolute;inset:0;border-radius:50%;background:var(--disc);border:4px solid #1d1a16;box-shadow:0 6px 0 #1d1a16}
+.rays{position:absolute;inset:-34px;background:repeating-conic-gradient(var(--ray) 0 9deg,transparent 9deg 20deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 38%,transparent 70%)}
+.common .rays{display:none}
+.icon svg{position:relative;width:96px;height:96px}
+.title{font:800 25px/1.02 "Bricolage Grotesque";letter-spacing:-.02em;margin:0;color:var(--ink,#1d1a16)}
+.who{font:900 14.5px Nunito;margin:8px 0 0;color:var(--ink,#1d1a16)}
+.q{font:700 12.5px Nunito;margin:3px 0 0;color:var(--ink,#1d1a16);opacity:.72}
+.ft{display:flex;justify-content:space-between;padding:12px 16px 13px;font:800 12px Nunito;color:var(--ink,#1d1a16);opacity:.75}
+.note{margin-top:26px;font:700 14px/1.55 Nunito;color:#4a463d;max-width:1230px}
+</style>
+</head>
+<body>
+<div class="grid" id="g"></div>
+<p class="note">Same frame, header and footer on every card; the middle is one custom icon for the achievement. Border shows rarity: plain (common), glowing (bright), holographic foil (rare). The card's colours follow the child's room look. Only the child's first name and squad; never their words or other kids.</p>
+<script>
+const K = '#1d1a16';
+const ICONS = {
+  /* two lightning bolts crossed */
+  faceoff: `<path d="M30 6 14 52h18L22 90 58 38H38l14-32z" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round" transform="rotate(-18 48 48)"/><path d="M62 6 46 52h18L54 90 90 38H70l14-32z" fill="#ff5a4e" stroke="${K}" stroke-width="5" stroke-linejoin="round" transform="rotate(18 48 48) translate(-10 0)"/>`,
+  /* magnifying glass catching a little Flick card with an X */
+  catch: `<rect x="18" y="14" width="40" height="52" rx="8" fill="#ffc93c" stroke="${K}" stroke-width="5" transform="rotate(-8 38 40)"/><path d="M30 34l14 14M44 34 30 48" stroke="${K}" stroke-width="5" stroke-linecap="round"/><circle cx="54" cy="50" r="22" fill="rgba(255,255,255,.55)" stroke="${K}" stroke-width="6"/><path d="M70 66l18 18" stroke="${K}" stroke-width="10" stroke-linecap="round"/>`,
+  /* arrow turning back on itself: changed my mind for a good reason */
+  rethink: `<path d="M66 30A30 30 0 1 0 76 58" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M66 30A30 30 0 1 0 76 58" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round" stroke-dasharray="0"/><path d="M54 14l24 14-22 14z" fill="#9b6dff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M40 52l6 6 12-14" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  /* three steps with an arrow going up */
+  climb: `<path d="M12 84h24V64h24V44h24v40z" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M22 54 54 22" stroke="${K}" stroke-width="7" stroke-linecap="round"/><path d="M38 18h20v20" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="72" cy="36" r="7" fill="#22b36b" stroke="${K}" stroke-width="4"/>`,
+  /* speech bubble that says because */
+  reason: `<path d="M12 20h72v44H44L26 80V64H12z" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><text x="48" y="48" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="15" fill="${K}">because</text>`,
+  /* pin holding a note: backed it with a real example */
+  example: `<rect x="16" y="26" width="64" height="56" rx="4" fill="#fff" stroke="${K}" stroke-width="5" transform="rotate(-4 48 54)"/><path d="M28 48h40M28 60h30M28 72h36" stroke="#b9b29d" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="22" r="11" fill="#ff5a4e" stroke="${K}" stroke-width="5"/><path d="M48 33v10" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,
+  /* ear with sound waves: fair listener */
+  listen: `<path d="M34 72q-6-6-6-18a22 22 0 1 1 44 0q0 10-10 16t-8 16q-2 8-12 8" fill="#fff" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M42 54a8 8 0 1 1 16 0q0 6-6 8" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M80 34q6 10 0 22M88 26q12 18 0 38" fill="none" stroke="#3d7bff" stroke-width="5" stroke-linecap="round"/>`,
+  /* mask with a crack: spotted the fake */
+  fake: `<path d="M14 30q34-12 68 0 2 30-12 44-12 12-22 12T26 74Q12 60 14 30z" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><ellipse cx="34" cy="46" rx="8" ry="6" fill="${K}"/><ellipse cx="62" cy="46" rx="8" ry="6" fill="${K}"/><path d="M50 22l-6 16 8 8-6 14" fill="none" stroke="#ff5a4e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+};
+const LOOKS = {
+  detective: { bg: '#f3e6c4', disc: '#ffc93c', ray: 'rgba(214,150,40,.55)', edge: '#8a6a45', glow: '#ffd36b' },
+  club: { bg: '#d9f2e3', disc: '#ffc93c', ray: 'rgba(34,179,107,.35)', edge: '#1d7a4f', glow: '#7ee0a8' },
+  creatures: { bg: '#d6f5ee', disc: '#ffe27a', ray: 'rgba(43,179,163,.35)', edge: '#2bb3a3', glow: '#8fe9da' },
+  show: { bg: '#efe3ff', disc: '#ffd84a', ray: 'rgba(155,109,255,.35)', edge: '#7a3fd0', glow: '#c9a8ff' },
+  space: { bg: '#dfe6ff', disc: '#ffd84a', ray: 'rgba(61,123,255,.3)', edge: '#3d4fb0', glow: '#9db4ff' },
+  ocean: { bg: '#d8efff', disc: '#ffe27a', ray: 'rgba(30,140,220,.3)', edge: '#1e7fc0', glow: '#8fd2ff' },
+  jungle: { bg: '#e6f3d2', disc: '#ffd84a', ray: 'rgba(90,150,40,.35)', edge: '#4f7f22', glow: '#b6e07a' },
+  trial: { bg: '#ece8e1', disc: '#ffd84a', ray: 'rgba(120,110,90,.3)', edge: '#6b6458', glow: '#d9cfbd' },
+};
+const CARDS = [
+  ['faceoff', 'Face-off champion', 'rare', 'detective', 'Is a white lie ever kind?', 3],
+  ['catch', 'Caught Flick', 'bright', 'club', 'Should phones be allowed at lunch?', 4],
+  ['rethink', 'Brave rethink', 'bright', 'creatures', 'Is it fair to keep animals in zoos?', 5],
+  ['climb', 'Climbed a step', 'common', 'show', 'Should homework be banned?', 6],
+  ['reason', 'Gave a reason', 'common', 'space', 'Can a robot be a good friend?', 7],
+  ['example', 'Real example', 'common', 'ocean', 'Is it okay to copy a friend’s idea?', 8],
+  ['listen', 'Fair listener', 'bright', 'jungle', 'Should kids get a vote?', 9],
+  ['fake', 'Spotted the fake', 'rare', 'trial', 'Can you trust a photo online?', 10],
+];
+document.getElementById('g').innerHTML = CARDS.map(([ic, title, tier, look, q, n]) => { const L = LOOKS[look];
+  return `<div><p class="lab">${title} · ${tier} · ${look}</p><div class="frame ${tier}" style="--edge:${L.edge};--glow:${L.glow}"><div class="card" style="--bg:${L.bg};--disc:${L.disc};--ray:${L.ray}">
+  <div class="hd"><span class="logo">flicky</span><span class="meta">${tier === 'common' ? '' : `<span class="tier">${tier === 'rare' ? '★ Rare' : 'Bright'}</span>`}${n} / 12</span></div>
+  <div class="body"><div class="icon"><span class="rays"></span><span class="disc"></span><svg viewBox="0 0 96 96" aria-hidden="true">${ICONS[ic]}</svg></div>
+  <p class="title">${title}</p><p class="who">Maya · Orion squad</p><p class="q">${q}</p></div>
+  <div class="ft"><span>Dec 4, 2026 · Week ${n + 2}</span><span>flicky.app</span></div></div></div></div>`; }).join('');
+</script>
+</body>
+</html>

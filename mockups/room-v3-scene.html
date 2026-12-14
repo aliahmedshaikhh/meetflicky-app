@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flicky mockup: live room v3, the room as a scene (Detective)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Nunito:wght@700;800;900&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#172140;--y:#ffc93c;--cream:#fffbf0;--muted:#5d6584;--coral:#ff5a4e;--red:#c0281f;--wall:#2e2a3a;--cork:#c4935f;--paper:#fffaf0;--display:"Bricolage Grotesque",sans-serif;--body:Nunito,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--body);font-weight:800;color:var(--ink);background:#efe7d3}
+.app{width:1440px;height:900px;display:grid;grid-template-columns:1fr 360px;grid-template-rows:64px 1fr 200px;gap:0 18px;padding:14px 20px 16px;background:radial-gradient(1200px 500px at 35% 0,#fff6dc,#efe7d3)}
+/* header: three things only */
+.hd{grid-column:1/-1;display:flex;align-items:center;gap:14px}
+.back{height:44px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:0 16px;display:flex;align-items:center;gap:6px;font-size:16px}
+.pill{height:44px;border-radius:999px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:0 18px 0 8px;font-size:16px}
+.pill .r{width:30px;height:30px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center}
+.pill small{color:#aab0cc;font-size:13px}
+.ring{margin-inline-start:auto;display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:4px 16px 4px 4px;font-size:20px}
+.ring svg{display:block}
+.ic{width:44px;height:44px;border-radius:14px;border:2.5px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:20px}
+.ic.flag{border-color:var(--coral)}
+/* the stage */
+.stage{position:relative;border:3px solid var(--ink);border-radius:28px;overflow:hidden;background:linear-gradient(#3a3348,#2a2535 70%,#221e2c);box-shadow:0 8px 0 var(--ink)}
+.lamp{position:absolute;top:-20px;left:50%;width:520px;height:420px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0,rgba(255,220,140,.45),transparent 65%)}
+.board{position:absolute;inset:34px 40px 26px 40px;border-radius:14px;border:10px solid #6b4a2b;background:var(--cork);background-image:radial-gradient(#a8784a 1.3px,transparent 1.5px);background-size:11px 11px;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.case{position:absolute;top:26px;left:26px;transform:rotate(-1.5deg);width:430px;background:var(--paper);border:3px solid #1d1a16;padding:16px 22px 18px;box-shadow:5px 6px 0 rgba(0,0,0,.35);text-align:center}
+.case::before{content:"";position:absolute;top:-11px;left:50%;margin-left:-11px;width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid #1d1a16}
+.case small{display:block;font:900 12px var(--body);letter-spacing:.16em;color:var(--red)}
+.case h1{margin:6px 0 0;font:400 30px "Alfa Slab One",serif;line-height:1.1;color:#1d1a16}
+.stamp{position:absolute;right:-18px;bottom:-14px;transform:rotate(-10deg);border:3px solid var(--red);color:var(--red);font:900 13px var(--body);letter-spacing:.12em;padding:3px 8px;background:rgba(255,250,240,.9)}
+svg.string{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kid{position:absolute;width:104px;text-align:center}
+.kid .card{background:var(--paper);border:3px solid #1d1a16;padding:6px 6px 4px;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
+.kid .tag{margin-top:-2px;font:900 14px var(--body);color:#1d1a16}
+.kid .st{position:absolute;top:-12px;left:-12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;border:2.5px solid #1d1a16;display:grid;place-items:center;font-size:14px;z-index:2}
+.kid.top .card{box-shadow:0 0 0 4px var(--y),3px 4px 0 rgba(0,0,0,.35)}
+.kid.top .st{background:var(--y);color:#1d1a16}
+.kid.me .card{background:var(--y)}
+.kid.me .tag::after{content:" (you)";font-size:12px}
+.talk{position:absolute;top:-30px;right:-24px;background:#fff;border:2.5px solid #1d1a16;border-radius:14px 14px 14px 3px;padding:2px 9px;font-size:18px;letter-spacing:2px;z-index:3}
+.hand{position:absolute;top:-26px;left:62px;font-size:26px;z-index:3;transform:rotate(12deg)}
+.flick{position:absolute;right:18px;top:14px;width:118px;height:136px}
+.say{position:absolute;right:146px;top:30px;width:300px;background:#fff6d6;border:3px solid #1d1a16;border-radius:18px 18px 4px 18px;padding:12px 16px;font-size:17px;line-height:1.35;box-shadow:4px 5px 0 rgba(0,0,0,.3)}
+.say em{display:block;font-style:normal;font:900 12px var(--body);letter-spacing:.08em;color:#a0770a}
+.spark{position:absolute;right:22px;bottom:18px;background:rgba(29,26,22,.82);color:#fff;border-radius:999px;padding:6px 14px;font-size:15px}
+/* side chat */
+.side{grid-row:2/4;grid-column:2;display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:0 8px 0 var(--ink)}
+.side h2{margin:0;padding:14px 18px;font:800 20px var(--display);border-bottom:2.5px solid #eee5cc;display:flex;align-items:center;gap:8px}
+.side h2 small{margin-inline-start:auto;font:800 13px var(--body);color:var(--muted)}
+.log{flex:1;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;background:var(--cream)}
+.m{display:flex;gap:8px;align-items:flex-end}
+.m .b{background:#fff;border:2px solid var(--ink);border-radius:14px 14px 14px 4px;padding:8px 11px;font-size:14.5px;line-height:1.35}
+.m .b em{display:block;font-style:normal;font-size:11.5px;color:var(--muted)}
+.m.f .b{background:#fff6d6;border-color:#e2b23a}
+.m.me{flex-direction:row-reverse}.m.me .b{background:var(--ink);color:#fff;border-radius:14px 14px 4px 14px}.m.me .b em{color:var(--y)}
+.mini{width:30px;height:30px;flex:none}
+.zap{font-size:11.5px;background:var(--y);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:0 6px;margin-inline-start:4px}
+/* dock */
+.dock{grid-column:1;display:flex;flex-direction:column;gap:10px;justify-content:flex-end}
+.choices{display:flex;gap:12px;justify-content:center}
+.ch{min-width:200px;border:3px solid var(--ink);border-radius:18px;padding:10px 18px;text-align:center;font:900 19px var(--body);background:#fff;box-shadow:0 5px 0 var(--ink)}
+.ch.y{background:#d9f5e3}.ch.n{background:#ffe0dc}.ch.d{background:#fff0bf}
+.starters{display:flex;gap:8px;justify-content:center}
+.s{border:2px solid #d8cfb4;border-radius:999px;padding:4px 12px;font-size:13.5px;color:var(--muted);background:#fff}
+.bar{display:flex;gap:10px}
+.in{flex:1;height:52px;border:3px solid var(--ink);border-radius:16px;background:#fff;display:flex;align-items:center;padding:0 16px;color:#9a97a8;font-size:17px}
+.hb{height:52px;border-radius:16px;border:3px solid var(--ink);background:var(--y);padding:0 18px;display:flex;align-items:center;gap:8px;font-size:17px;box-shadow:0 4px 0 var(--ink)}
+.go{width:52px;height:52px;border-radius:16px;background:var(--ink);color:var(--y);display:grid;place-items:center;font-size:22px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="hd">
+    <div class="back">‹ Leave</div>
+    <div class="pill"><span class="r">1</span>Take a stand <small>· round 1 of 5</small></div>
+    
+    <div class="ring"><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#eee5cc" stroke-width="6"/><circle cx="20" cy="20" r="16" fill="none" stroke="#ffc93c" stroke-width="6" stroke-dasharray="100" stroke-dashoffset="30" transform="rotate(-90 20 20)" stroke-linecap="round"/></svg>0:26</div><div class="ic flag" title="Tell a grown-up">🚩</div>
+    <div class="ic" title="Room look, how to play, my points">⋯</div>
+  </div>
+
+  <div class="stage">
+    <div class="lamp"></div>
+    <div class="board">
+      <div class="case"><small>CASE 017 · TODAY'S QUESTION</small><h1>Should homework be banned?</h1><span class="stamp">OPEN CASE</span></div>
+      <svg class="string" id="string"></svg>
+      <div id="kids"></div>
+      <div class="say"><em>FLICK</em>Good start, Sami. <b>What makes you sure?</b> Anyone see it differently?</div>
+      <div class="flick" id="flick"></div>
+      <div class="spark">⚡ 6 Sparks to climb a step</div>
+    </div>
+  </div>
+
+  <div class="side">
+    <h2>💬 Squad chat <small>Orion squad</small></h2>
+    <div class="log">
+      <div class="m f"><div class="b"><em>Flick</em>Hi everyone! Take a stand: should homework be banned?</div></div>
+      <div class="m"><span class="mini" data-k="0"></span><div class="b"><em>Sami</em>No! Homework helps you practise.</div></div>
+      <div class="m"><span class="mini" data-k="2"></span><div class="b"><em>Omar</em>Yes, because kids need time to play too.</div></div>
+      <div class="m f"><div class="b"><em>Flick</em>Good start, Sami. What makes you sure? Anyone see it differently?</div></div>
+      <div class="m me"><span class="mini" data-k="3"></span><div class="b"><em>You</em>It depends, because some homework is just busywork.<span class="zap">+1 ⚡</span></div></div>
+    </div>
+  </div>
+
+  <div class="dock">
+    <div class="choices"><div class="ch y">👍 Yes</div><div class="ch n">👎 No</div><div class="ch d">🤔 It depends</div></div>
+    <div class="starters"><span class="s">I think … because …</span><span class="s">I agree with … because …</span><span class="s">I see it differently: …</span><span class="s">What's your evidence?</span></div>
+    <div class="bar"><div class="in">Type your reason…</div><div class="hb">✋ Raise hand</div><div class="go">➤</div></div>
+  </div>
+</div>
+<script src="../js/flick-poses.js"></script>
+<script>
+/* A Flicky buddy: a round character in the child's colour, wearing the room's hat (Detective: a tweed cap). Drawn here, no images. */
+function buddy(c, mood) {
+  const mouth = mood === 'talk' ? '<ellipse cx="50" cy="66" rx="7" ry="6" fill="#1d1a16"/>' : '<path d="M41 63q9 9 18 0" fill="none" stroke="#1d1a16" stroke-width="4" stroke-linecap="round"/>';
+  return `<svg viewBox="0 0 100 96" width="100%" aria-hidden="true">
+  <ellipse cx="50" cy="90" rx="30" ry="5" fill="rgba(0,0,0,.18)"/>
+  <path d="M18 60q0-36 32-36t32 36q0 28-32 28T18 60z" fill="${c}" stroke="#1d1a16" stroke-width="4"/>
+  <ellipse cx="38" cy="54" rx="6" ry="7.5" fill="#fff" stroke="#1d1a16" stroke-width="3"/><circle cx="39" cy="55" r="3.2" fill="#1d1a16"/>
+  <ellipse cx="62" cy="54" rx="6" ry="7.5" fill="#fff" stroke="#1d1a16" stroke-width="3"/><circle cx="63" cy="55" r="3.2" fill="#1d1a16"/>
+  ${mouth}<circle cx="29" cy="66" r="4" fill="#ff8fb1" opacity=".6"/><circle cx="71" cy="66" r="4" fill="#ff8fb1" opacity=".6"/>
+  <path d="M22 34q28-24 56 0l2 6H20z" fill="#8a6a45" stroke="#1d1a16" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M16 40h68" stroke="#1d1a16" stroke-width="5" stroke-linecap="round"/><path d="M50 14v8" stroke="#1d1a16" stroke-width="4" stroke-linecap="round"/>
+  </svg>`;
+}
+const B = document.querySelector('.board'), W = B.clientWidth, H = B.clientHeight;
+const KIDS = [
+  { n: 'Sami', c: '#7ee08a', step: 1, top: 1 }, { n: 'Lina', c: '#c7a6ff', step: 2, top: 1, talk: 1 }, { n: 'Omar', c: '#ffd36b', step: 3, top: 1 },
+  { n: 'Maya', c: '#ff8fb1', step: 4, me: 1 }, { n: 'Zara', c: '#8fb8ff', step: 5, hand: 1 }, { n: 'Noah', c: '#ffa36b', step: 6 }, { n: 'Ada', c: '#5be3b0', step: 7 },
+].map(k => { const i = 7 - k.step, x = 24 + i * ((W - 150) / 6), y = H - 170 - i * ((H - 380) / 6) + (i % 2 ? -26 : 26); return { ...k, x, y: y + 30 }; });
+document.getElementById('kids').innerHTML = KIDS.map(k => `<div class="kid${k.top ? ' top' : ''}${k.me ? ' me' : ''}" style="left:${k.x}px;top:${k.y - 30}px;transform:rotate(${(k.step % 2 ? -2 : 2)}deg)">
+  <span class="st">${k.step}</span>${k.talk ? '<span class="talk">•••</span>' : ''}${k.hand ? '<span class="hand">✋</span>' : ''}
+  <div class="card">${buddy(k.c, k.talk ? 'talk' : '')}<div class="tag">${k.n}</div></div></div>`).join('');
+const pts = KIDS.map(k => `${k.x + 52},${k.y - 30 + 10}`).join(' ');
+document.getElementById('string').setAttribute('viewBox', `0 0 ${W} ${H}`);
+document.getElementById('string').innerHTML = `<polyline points="${pts}" fill="none" stroke="#c0281f" stroke-width="3"/>`;
+document.querySelectorAll('.mini').forEach(el => { el.innerHTML = buddy(KIDS[+el.dataset.k].c); });
+document.getElementById('flick').innerHTML = (window.FLICK && (FLICK.think || FLICK.idle)) || '';
+</script>
+</body>
+</html>

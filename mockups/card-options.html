@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flicky mockup: session card options</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Nunito:wght@700;800;900&family=Alfa+Slab+One&family=Bungee&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#172140;--y:#ffc93c;--body:Nunito,sans-serif;--display:"Bricolage Grotesque",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;padding:36px;background:#e9e4d6;font-family:var(--body);font-weight:800;color:var(--ink)}
+.row{display:flex;gap:30px;align-items:flex-start}
+.opt{width:330px}
+.lab{font:900 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#7a7468;margin:0 0 4px}
+.lab b{color:var(--ink)}
+.sub{font-size:13px;color:#6d675b;margin:0 0 12px;line-height:1.35;font-weight:700;min-height:54px}
+.c{position:relative;width:330px;height:440px;border-radius:22px;overflow:hidden}
+.foil{padding:8px;background:conic-gradient(from 210deg,#ffd84a,#ff8fb1,#9b6dff,#5ec8ff,#5be3b0,#ffd84a)}
+.foil>.in{position:relative;height:100%;border-radius:16px;overflow:hidden}
+.sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 47%,transparent 58%);pointer-events:none;z-index:9}
+.chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;letter-spacing:.05em}
+
+/* A: case file (detective) */
+.A .in{background:#c4935f;background-image:radial-gradient(#a8784a 1.2px,transparent 1.4px);background-size:10px 10px;border:3px solid #1d1a16}
+.A .head{display:flex;justify-content:space-between;align-items:center;background:#1d1a16;color:#f3e6c4;padding:8px 12px;font-size:13px}
+.A .logo{font:800 20px var(--display)}
+.A .q{margin:12px 12px 0;background:#fffaf0;border:2.5px solid #1d1a16;padding:8px 10px;transform:rotate(-1.5deg);font:400 17px "Alfa Slab One",serif;color:#1d1a16;box-shadow:3px 4px 0 rgba(0,0,0,.3)}
+.A .q small{display:block;font:900 9px var(--body);letter-spacing:.14em;color:#c0281f}
+.A .photo{position:absolute;left:24px;top:118px;width:132px;background:#fffaf0;border:2.5px solid #1d1a16;padding:6px 6px 2px;transform:rotate(-4deg);box-shadow:3px 4px 0 rgba(0,0,0,.3);text-align:center;font:900 15px var(--body);color:#1d1a16}
+.A .badge{position:absolute;right:20px;top:128px;width:128px;height:128px;border-radius:50%;background:#ffc93c;border:4px solid #1d1a16;display:grid;place-items:center;box-shadow:0 5px 0 #1d1a16}
+.A .burst{position:absolute;right:-6px;top:102px;width:180px;height:180px;background:repeating-conic-gradient(rgba(255,201,60,.8) 0 9deg,transparent 9deg 20deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.A .title{position:absolute;left:50%;top:268px;transform:translateX(-50%) rotate(-2deg);background:#c0281f;color:#fff;font:400 19px "Alfa Slab One",serif;padding:4px 14px;border:2.5px solid #1d1a16;white-space:nowrap;box-shadow:2px 3px 0 #1d1a16}
+.A .did{position:absolute;left:12px;right:12px;top:310px;background:#fffaf0;border:2.5px solid #1d1a16;padding:6px 10px;transform:rotate(1deg);font-size:12.5px;color:#1d1a16;white-space:nowrap}
+.A .did small{display:block;font:900 9px var(--body);letter-spacing:.12em;color:#c0281f}
+.A .stats{position:absolute;left:12px;right:12px;bottom:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.A .stats div{background:#1d1a16;color:#f3e6c4;border-radius:8px;text-align:center;padding:4px 2px;font-size:10px}
+.A .stats b{display:block;color:#fff;font-size:15px}
+
+/* B: player card (club) */
+.B .in{background:#0f3d2e}
+.B .lights{position:absolute;inset:0;background:radial-gradient(260px 160px at 20% 0,rgba(255,255,220,.35),transparent 70%),radial-gradient(260px 160px at 80% 0,rgba(255,255,220,.35),transparent 70%)}
+.B .pitch{position:absolute;left:0;right:0;top:150px;height:120px;background:repeating-linear-gradient(90deg,#1d7a4f 0 30px,#1a6d47 30px 60px)}
+.B .top{position:relative;display:flex;justify-content:space-between;padding:10px 12px;color:#fff;font:400 13px Bungee,sans-serif}
+.B .num{font:400 44px Bungee,sans-serif;color:#ffc93c;line-height:1;position:absolute;left:14px;top:40px;text-shadow:3px 3px 0 #0b1030}
+.B .pos{position:absolute;left:16px;top:88px;color:#fff;font:900 11px var(--body);letter-spacing:.12em}
+.B .hero{position:absolute;left:50%;top:44px;width:190px;transform:translateX(-50%)}
+.B .name{position:absolute;left:0;right:0;top:250px;background:#ffc93c;border-top:4px solid #0b1030;border-bottom:4px solid #0b1030;text-align:center;font:400 30px Bungee,sans-serif;color:#0b1030;padding:2px 0}
+.B .feat{position:absolute;left:0;right:0;top:296px;text-align:center;color:#fff;font:400 15px Bungee,sans-serif;letter-spacing:.02em}
+.B .feat small{display:block;font:800 12px var(--body);color:#bfe6cf;letter-spacing:0;margin-top:2px}
+.B .q{position:absolute;left:14px;right:14px;top:340px;color:#e3f4ea;font-size:12.5px;text-align:center}
+.B .bar{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:10px;overflow:hidden;border:3px solid #0b1030}
+.B .bar div{text-align:center;padding:4px 2px;font-size:10px;color:#0b1030}.B .bar div+div{border-left:2px solid #0b1030}
+.B .bar b{display:block;font:400 16px Bungee,sans-serif}
+
+/* C: comic strip (creatures) */
+.C{background:#fff;border:4px solid #172140;border-radius:22px}
+.C .t{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:#2bb3a3;color:#fff;border-bottom:4px solid #172140}
+.C .t b{font:700 20px Fredoka,sans-serif}
+.C .q{padding:8px 12px;font:700 17px Fredoka,sans-serif;border-bottom:3px solid #172140;background:#eafaf6}
+.C .panels{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:118px 118px;gap:7px;padding:8px}
+.C .p{position:relative;border:3px solid #172140;border-radius:10px;overflow:hidden;background:#bfeee3}
+.C .p.big{grid-column:1/-1;background:#ffe27a}
+.C .p .n{position:absolute;top:5px;left:6px;background:#172140;color:#fff;border-radius:999px;width:20px;height:20px;display:grid;place-items:center;font-size:11px}
+.C .p .bub{position:absolute;top:8px;right:6px;left:44px;background:#fff;border:2.5px solid #172140;border-radius:12px;padding:3px 7px;font-size:11.5px;line-height:1.25}
+.C .p .ch{position:absolute;left:4px;bottom:-4px;width:64px}
+.C .p.big .ch{left:16px;width:84px}
+.C .p.big .bub{left:110px;top:14px;font:700 17px Fredoka,sans-serif;padding:6px 10px}
+.C .p .boom{position:absolute;right:12px;bottom:10px;font:700 26px Fredoka,sans-serif;color:#ff5a4e;-webkit-text-stroke:1.5px #172140;transform:rotate(-8deg)}
+.C .foot{display:flex;justify-content:space-between;padding:0 12px;font-size:12px;color:#5d6584}
+.C .stats{display:flex;gap:6px;padding:6px 10px}
+.C .stats span{flex:1;text-align:center;background:#172140;color:#fff;border-radius:8px;padding:4px 2px;font-size:11px}
+
+/* D: sticker (game show) */
+.D .in{background:#2a1450;background-image:radial-gradient(circle at 50% 38%,#6a2fb0 0,#2a1450 62%)}
+.D .rays{position:absolute;left:50%;top:170px;width:520px;height:520px;margin:-260px 0 0 -260px;background:repeating-conic-gradient(rgba(255,255,255,.08) 0 8deg,transparent 8deg 16deg)}
+.D .bulbs{position:absolute;inset:10px;border-radius:14px;border:3px dotted #ffd84a}
+.D .stk{position:absolute;left:50%;top:44px;width:230px;height:230px;margin-left:-115px;border-radius:50%;background:#fff;box-shadow:0 0 0 7px #fff,0 0 0 11px #ff4fa3,0 8px 0 11px #172140;display:grid;place-items:center}
+.D .stk .ch{width:140px;margin-top:-10px}
+.D .ribbon{position:absolute;left:50%;top:238px;transform:translateX(-50%);background:#ff4fa3;color:#fff;font:400 18px Bungee,sans-serif;padding:5px 16px;border:3px solid #172140;border-radius:8px;white-space:nowrap;box-shadow:0 4px 0 #172140}
+.D .nm{position:absolute;left:0;right:0;top:290px;text-align:center;color:#ffd84a;font:400 28px Bungee,sans-serif;text-shadow:0 3px 0 #172140}
+.D .q{position:absolute;left:20px;right:20px;top:328px;text-align:center;color:#e8dcff;font-size:13px}
+.D .stats{position:absolute;left:10px;right:10px;bottom:16px;display:flex;justify-content:center;gap:8px}
+.D .stats span{background:#ffd84a;color:#172140;border:2.5px solid #172140;border-radius:999px;padding:3px 9px;font-size:11.5px;white-space:nowrap}
+.D .corner{position:absolute;top:16px;right:18px;color:#fff;font:400 12px Bungee,sans-serif}
+.D .logo{position:absolute;top:13px;left:18px;color:#fff;font:800 18px var(--display)}
+.note{margin-top:26px;font:700 14px/1.5 var(--body);color:#4a463d;max-width:1400px}
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="opt"><p class="lab"><b>A</b> · Case file</p><p class="sub">The board from the room, as a keepsake. A pinned photo of you, a big badge for the moment, stats strip. Detective look shown.</p>
+    <div class="c foil A"><div class="in">
+      <div class="head"><span class="logo">flicky</span><span>★ Rare · 3 / 12</span></div>
+      <div class="q"><small>CASE 017</small>Is a white lie ever kind?</div>
+      <div class="photo"><span class="k" data-c="#ff8fb1" data-hat="detective"></span>Maya</div>
+      <div class="burst"></div>
+      <div class="badge"><svg width="80" height="80" viewBox="0 0 96 96"><path d="M30 6 14 52h18L22 90 58 38H38l14-32z" fill="#fff" stroke="#1d1a16" stroke-width="5" stroke-linejoin="round" transform="rotate(-18 48 48)"/><path d="M62 6 46 52h18L54 90 90 38H70l14-32z" fill="#ff5a4e" stroke="#1d1a16" stroke-width="5" stroke-linejoin="round" transform="rotate(18 48 48) translate(-10 0)"/></svg></div>
+      <div class="title">FACE-OFF CHAMPION</div>
+      <div class="did"><small>WHAT I DID</small>Weighed both sides, with a real example</div>
+      <div class="stats"><div><b>+6 ⚡</b>Sparks</div><div><b>⬆ 3</b>Step</div><div><b>💛</b>Kindness</div></div>
+      <div class="sheen"></div></div></div></div>
+
+  <div class="opt"><p class="lab"><b>B</b> · Player card</p><p class="sub">A sports trading card: your character big under floodlights, name banner, the moment as your "play of the day". Club look shown.</p>
+    <div class="c foil B"><div class="in">
+      <div class="lights"></div><div class="pitch"></div>
+      <div class="top"><span>FLICKY</span><span>SEASON 1 · 3/12</span></div>
+      <div class="num">3</div><div class="pos">STEP</div>
+      <div class="hero"><span class="k" data-c="#ff8fb1" data-hat="club"></span></div>
+      <div class="name">MAYA</div>
+      <div class="feat">⚔ FACE-OFF WINNER<small>Weighed both sides, with a real example</small></div>
+      <div class="q">“Is a white lie ever kind?” · Orion squad</div>
+      <div class="bar"><div><b>+6⚡</b>Sparks</div><div><b>⬆1</b>Climbed</div><div><b>💛</b>Kindness</div></div>
+      <div class="sheen"></div></div></div></div>
+
+  <div class="opt"><p class="lab"><b>C</b> · Comic strip</p><p class="sub">Your session as a three-panel comic: you took a stand, gave a reason, then the big moment. Tells the story. Creatures look shown.</p>
+    <div class="c C">
+      <div class="t"><b>flicky</b><span class="chip" style="background:#fff;color:#172140">Bright · 3/12</span></div>
+      <div class="q">Is a white lie ever kind?</div>
+      <div class="panels">
+        <div class="p"><span class="n">1</span><span class="ch k" data-c="#ff8fb1" data-hat="creatures"></span><div class="bub">I took a stand: <b>both sides!</b></div></div>
+        <div class="p"><span class="n">2</span><span class="ch k" data-c="#ff8fb1" data-hat="creatures" data-mood="talk"></span><div class="bub">I gave a reason, with a <b>real example</b>.</div></div>
+        <div class="p big"><span class="n">3</span><span class="ch k" data-c="#ff8fb1" data-hat="creatures" data-mood="talk"></span><div class="bub">…and I won the Face-off!</div><span class="boom">+6 ⚡</span></div>
+      </div>
+      <div class="stats"><span>⬆ Step 3</span><span>💛 Kindness</span><span>Orion squad</span></div>
+      <div class="foot"><span>Maya · Week 5</span><span>Dec 4, 2026</span></div>
+    </div></div>
+
+  <div class="opt"><p class="lab"><b>D</b> · Big sticker</p><p class="sub">One bold die-cut sticker of your character and the title, under stage lights. Simplest to read at a glance. Game show look shown.</p>
+    <div class="c foil D"><div class="in">
+      <div class="rays"></div><div class="bulbs"></div>
+      <span class="logo">flicky</span><span class="corner">★ 3/12</span>
+      <div class="stk"><span class="ch k" data-c="#ff8fb1" data-hat="show"></span></div>
+      <div class="ribbon">FACE-OFF CHAMPION</div>
+      <div class="nm">MAYA</div>
+      <div class="q">Is a white lie ever kind? · weighed both sides, with a real example</div>
+      <div class="stats"><span>+6 ⚡</span><span>⬆ Step 3</span><span>💛 Kindness</span></div>
+      <div class="sheen"></div></div></div></div>
+</div>
+<p class="note">All four: first name and the child's own character only, never their words or other kids. Rarity works the same in each: common = plain frame, bright = glow, rare = holographic foil (shown on A, B and D) plus the ★. Every option can be drawn in all 8 room looks.</p>
+<script>
+const HATS = {
+  detective: '<path d="M22 34q28-24 56 0l2 6H20z" fill="#8a6a45" stroke="#1d1a16" stroke-width="4" stroke-linejoin="round"/><path d="M16 40h68" stroke="#1d1a16" stroke-width="5" stroke-linecap="round"/><path d="M50 14v8" stroke="#1d1a16" stroke-width="4" stroke-linecap="round"/>',
+  club: '<path d="M22 38q4-22 28-22t28 22z" fill="#ffc93c" stroke="#1d1a16" stroke-width="4" stroke-linejoin="round"/><path d="M60 36q20-2 28 6l-26 2z" fill="#ffc93c" stroke="#1d1a16" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="16" r="4" fill="#1d1a16"/>',
+  creatures: '<path d="M50 26q-18-18-26-4 14 8 26 4z" fill="#5be36f" stroke="#1d1a16" stroke-width="4" stroke-linejoin="round"/><path d="M50 26q18-18 26-4-14 8-26 4z" fill="#3fc95a" stroke="#1d1a16" stroke-width="4" stroke-linejoin="round"/>',
+  show: '<rect x="32" y="6" width="36" height="26" rx="3" fill="#ff4fa3" stroke="#1d1a16" stroke-width="4"/><path d="M22 32h56" stroke="#1d1a16" stroke-width="6" stroke-linecap="round"/><path d="M50 12l2.5 5 5.5.8-4 3.9.9 5.4-4.9-2.6-4.9 2.6.9-5.4-4-3.9 5.5-.8z" fill="#ffd84a"/>',
+};
+function buddy(c, hat, mood) {
+  const mouth = mood === 'talk' ? '<ellipse cx="50" cy="66" rx="7" ry="6" fill="#1d1a16"/>' : '<path d="M41 63q9 9 18 0" fill="none" stroke="#1d1a16" stroke-width="4" stroke-linecap="round"/>';
+  return `<svg viewBox="0 0 100 96" width="100%" style="display:block" aria-hidden="true"><ellipse cx="50" cy="90" rx="30" ry="5" fill="rgba(0,0,0,.18)"/>
+  <path d="M18 60q0-36 32-36t32 36q0 28-32 28T18 60z" fill="${c}" stroke="#1d1a16" stroke-width="4"/>
+  <ellipse cx="38" cy="54" rx="6" ry="7.5" fill="#fff" stroke="#1d1a16" stroke-width="3"/><circle cx="39" cy="55" r="3.2" fill="#1d1a16"/>
+  <ellipse cx="62" cy="54" rx="6" ry="7.5" fill="#fff" stroke="#1d1a16" stroke-width="3"/><circle cx="63" cy="55" r="3.2" fill="#1d1a16"/>
+  ${mouth}<circle cx="29" cy="66" r="4" fill="#ff8fb1" opacity=".6"/><circle cx="71" cy="66" r="4" fill="#ff8fb1" opacity=".6"/>${HATS[hat] || ''}</svg>`;
+}
+document.querySelectorAll('.k').forEach(el => { el.innerHTML = buddy(el.dataset.c, el.dataset.hat, el.dataset.mood); });
+</script>
+</body>
+</html>

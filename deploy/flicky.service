@@ -1,0 +1,26 @@
+# systemd service for Flicky. Copy to /etc/systemd/system/flicky.service (INSTALL.md, step 7).
+[Unit]
+Description=Flicky
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+User=flicky
+Group=flicky
+WorkingDirectory=/opt/flicky
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+RestartSec=3
+# Flicky runs as one process: the rules keep the live data in memory (see INSTALL.md, "Limits").
+# Hardening: it can only write to its data folder.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/flicky
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

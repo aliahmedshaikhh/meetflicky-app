@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup v2 · Homepage · Juniorbase</title>
+<link rel="icon" href="../assets/flick-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffc93c;--y2:#ffb21e;--ink:#172140;--paper:#fffbf0;--soft:#fff4d6;--muted:#5b6380;--line:#172140;--green:#2fb36b;--blue:#3d7bff;--coral:#ff5a4e;--r:22px;--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:16px;border:3px solid var(--ink);background:#fff;font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-sm{min-height:42px;padding:0 16px;font-size:15px;border-radius:13px;box-shadow:0 4px 0 var(--ink)}
+.kicker{font-weight:900;font-size:14px;letter-spacing:.04em;color:var(--muted)}
+.mock-tag{position:fixed;left:12px;bottom:12px;z-index:50;background:var(--ink);color:#fff;font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;opacity:.9}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--y);border-bottom:3px solid var(--ink)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:24px;text-decoration:none}
+.logo img{width:34px;height:34px}
+.links{display:flex;gap:26px;font-weight:800;margin-left:auto}
+.links a{text-decoration:none}
+.nav .signin{font-weight:800;text-decoration:none}
+
+/* hero */
+.hero{background:var(--y);border-bottom:3px solid var(--ink);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 0 84px}
+.hero h1{font-size:clamp(42px,5.4vw,70px)}
+.hero p{font-size:20px;max-width:30ch;margin:22px 0 30px;font-weight:700}
+.hero small{display:block;margin-top:16px;font-weight:800;font-size:15px}
+.match{position:relative;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:24px;box-shadow:0 8px 0 var(--ink)}
+.match .k{font-weight:900;font-size:13px;color:var(--muted)}
+.match h3{font-size:28px;margin:10px 0 18px}
+.opt{display:block;width:100%;text-align:left;border:3px solid var(--ink);border-radius:14px;background:#fff;padding:13px 16px;font:800 17px var(--body);margin-bottom:10px;box-shadow:0 4px 0 var(--ink)}
+.opt.pick{background:#dff5e8}
+.flick{position:absolute;width:118px;right:-30px;top:-96px}
+.say{position:absolute;right:86px;top:-70px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 14px;font-weight:900;font-size:15px;white-space:nowrap}
+
+section.block{padding:96px 0}
+.head{max-width:640px;margin-bottom:44px}
+.head h2{font-size:clamp(34px,4vw,52px)}
+.head p{margin-top:12px;color:var(--muted);font-weight:700;font-size:19px}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{background:#fff;border:3px solid var(--ink);border-radius:var(--r);padding:26px;box-shadow:0 6px 0 var(--ink)}
+.step .ic{width:64px;height:64px;border-radius:18px;border:3px solid var(--ink);display:grid;place-items:center;font-size:32px;margin-bottom:18px}
+.step h3{font-size:24px;margin-bottom:8px}
+.step h3::before{counter-increment:s;content:counter(s) ". ";color:var(--muted)}
+.step p{color:var(--muted);font-weight:700;font-size:17px}
+
+/* parents */
+.parents{background:var(--soft);border-block:3px solid var(--ink)}
+.p-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.report{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:26px;box-shadow:0 8px 0 var(--ink)}
+.report .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.av{width:46px;height:46px;border-radius:50%;background:#ff8fb1;border:3px solid var(--ink);display:grid;place-items:center;font-weight:900}
+.report blockquote{font-family:var(--display);font-size:24px;line-height:1.2;margin:6px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{border:2px solid var(--ink);border-radius:14px;padding:10px 12px;background:var(--paper)}
+.stats b{display:block;font-family:var(--display);font-size:26px}
+.stats small{font-weight:800;color:var(--muted);font-size:13px}
+.safe{list-style:none;padding:0;display:grid;gap:16px}
+.safe li{display:flex;gap:14px;align-items:flex-start;font-weight:800;font-size:18px}
+.safe li span{flex:none;width:40px;height:40px;border-radius:12px;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;font-size:20px}
+.safe li small{display:block;font-weight:700;color:var(--muted);font-size:16px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:880px}
+.plan{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:28px;box-shadow:0 6px 0 var(--ink)}
+.plan.hl{background:var(--y)}
+.plan h3{font-size:26px}
+.price{font-family:var(--display);font-size:52px;margin:10px 0 4px}
+.price small{font-family:var(--body);font-size:17px;font-weight:800;color:var(--muted)}
+.plan ul{padding-left:20px;margin:12px 0 22px;font-weight:700}
+.plan .btn{width:100%}
+.note{margin-top:22px;font-weight:800;color:var(--muted)}
+
+/* faq + close */
+.faq{max-width:760px}
+.faq details{border-bottom:2px solid var(--ink);padding:18px 0}
+.faq summary{font-weight:900;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.faq summary::after{content:'+';font-size:26px;line-height:1}
+.faq details[open] summary::after{content:'–'}
+.faq p{margin-top:8px;color:var(--muted);font-weight:700}
+.schools{margin-top:40px;font-weight:800}
+.close{background:var(--ink);color:#fff;text-align:center;padding:84px 0}
+.close h2{font-size:clamp(34px,4.4vw,56px);margin-bottom:26px}
+.close .btn{background:var(--y);color:var(--ink);border-color:var(--y);box-shadow:0 5px 0 #000}
+.foot{background:var(--ink);color:#c8cfe8;border-top:1px solid #2c375e;padding:26px 0;font-size:15px;font-weight:700}
+.foot .wrap{display:flex;gap:22px;flex-wrap:wrap}
+.foot a{text-decoration:none}
+.foot span{margin-left:auto}
+
+@media (max-width:860px){
+  .links{display:none}
+  .nav .wrap{gap:14px}.nav .signin{margin-left:auto}
+  .hero .wrap{grid-template-columns:1fr;padding:44px 0 64px;gap:96px}
+  .flick{width:96px;right:-6px;top:-84px}.say{right:84px;top:-58px}
+  .steps,.p-grid,.plans{grid-template-columns:1fr}
+  section.block{padding:64px 0}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .nav .wrap{height:62px}.logo{font-size:21px}
+  .nav .btn{display:none}
+  .hero p{font-size:18px}
+  .stats b{font-size:22px}
+  .report blockquote{font-size:21px}
+}
+
+/* ---------- v2 additions ---------- */
+.hero .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero .facts span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:900;font-size:15px}
+.links a.fs{color:var(--ink)}
+.ink{background:var(--ink);color:#fff}
+.ink .head p,.ink .muted{color:#c8cfe8}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.chatai{background:#222c50;border:3px solid #000;border-radius:24px;padding:22px;display:grid;gap:12px;box-shadow:0 8px 0 #000}
+.bub{padding:12px 16px;border-radius:16px;font-weight:800;max-width:88%}
+.bub.k{background:#ff8fb1;color:var(--ink);justify-self:end;border-bottom-right-radius:4px}
+.bub.a{background:#fff;color:var(--ink);border-bottom-left-radius:4px}
+.bub.f{background:var(--y);color:var(--ink);border-bottom-left-radius:4px;display:flex;gap:10px;align-items:flex-start}
+.bub small{display:block;font-size:12px;opacity:.7;font-weight:900;margin-bottom:2px}
+.skills{display:grid;gap:14px;margin-top:26px}
+.skills div{display:flex;gap:14px;align-items:flex-start}
+.skills i{flex:none;font-style:normal;width:44px;height:44px;border-radius:14px;background:var(--y);color:var(--ink);display:grid;place-items:center;font-size:22px;border:3px solid #000}
+.skills b{display:block;font-size:19px}
+.skills small{color:#c8cfe8;font-weight:700;font-size:16px}
+
+.session{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.room{position:relative;background:#f6e7c4;border:3px solid var(--ink);border-radius:26px;padding:22px 20px 26px;box-shadow:0 8px 0 var(--ink);background-image:linear-gradient(#0000 23px,#e8d6ac 24px),linear-gradient(90deg,#0000 23px,#e8d6ac 24px);background-size:24px 24px}
+.board{background:#2f5d46;color:#fff;border:6px solid #8a5a2b;border-radius:10px;text-align:center;font-family:var(--display);font-size:20px;padding:10px;margin-bottom:18px}
+.rowl{display:flex;justify-content:center;gap:16px;margin:12px 0;position:relative}
+.rowl em{position:absolute;left:0;top:50%;transform:translateY(-50%);font-style:normal;font-weight:900;font-size:12px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 8px}
+.kid{display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:900;font-size:13px}
+.kid .a{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:18px}
+.kid .m{display:flex;gap:2px}.kid .m i{width:9px;height:9px;border-radius:50%;background:#d9cfb5;border:1.5px solid var(--ink)}.kid .m i.on{background:var(--y)}
+.kid.me .a{box-shadow:0 0 0 4px var(--y)}
+.kid.duel .a{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.speech{position:absolute;right:18px;bottom:104px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 12px;font-weight:800;font-size:14px;max-width:210px}
+.speech::after{content:'';position:absolute;left:30px;bottom:-11px;border:8px solid transparent;border-top-color:var(--ink)}
+.rounds{list-style:none;padding:0;display:grid;gap:14px}
+.rounds li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 4px 0 var(--ink)}
+.rounds b{display:block;font-size:18px}
+.rounds small{color:var(--muted);font-weight:700;font-size:15px}
+.rounds .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--y);border:3px solid var(--ink);display:grid;place-items:center;font-weight:900}
+.climb{margin-top:16px;font-weight:800}
+
+.grow{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:stretch}
+.wk{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:24px;box-shadow:0 6px 0 var(--ink)}
+.wk.after{background:#e6f7ec}
+.wk .tag{display:inline-block;font-weight:900;font-size:13px;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;background:var(--paper);margin-bottom:12px}
+.wk q{display:block;font-family:var(--display);font-size:24px;line-height:1.2;quotes:'“' '”'}
+.wk ul{margin-top:14px;padding-left:20px;font-weight:700;color:var(--muted)}
+.arrow{align-self:center;font-size:40px;font-weight:900}
+.outcomes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.outcomes div{border:2px solid var(--ink);border-radius:16px;padding:14px;background:#fff;font-weight:800;font-size:15px}
+.outcomes div span{display:block;font-size:26px;margin-bottom:4px}
+
+.audience{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.aud{border:3px solid var(--ink);border-radius:26px;padding:30px;box-shadow:0 8px 0 var(--ink);background:#fff;display:flex;flex-direction:column}
+.aud.t{background:#e8f1ff}
+.aud h3{font-size:30px;margin:6px 0 16px}
+.aud ul{list-style:none;padding:0;display:grid;gap:12px;margin-bottom:22px}
+.aud li{display:flex;gap:12px;font-weight:700}
+.aud li::before{content:'✓';flex:none;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+.aud .mini{border:2px solid var(--ink);border-radius:16px;padding:14px;background:var(--paper);margin-bottom:22px}
+.aud .mini b{font-family:var(--display);font-size:18px}
+.aud .bar{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;margin-top:8px}
+.aud .bar i{flex:1;height:10px;border-radius:999px;background:#e5dcc4;overflow:hidden;border:1.5px solid var(--ink)}
+.aud .bar i u{display:block;height:100%;background:var(--blue)}
+.aud .btns{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .why-grid,.session,.audience{grid-template-columns:1fr}
+  .grow{grid-template-columns:1fr}.arrow{justify-self:center;transform:rotate(90deg)}
+  .outcomes{grid-template-columns:1fr 1fr}
+  .speech{position:static;margin:14px auto 0;max-width:none}.speech::after{display:none}
+}
+@media (max-width:520px){ .rowl em{display:none} .kid .a{width:40px;height:40px;font-size:15px} .wk q{font-size:21px} .aud{padding:22px} .aud h3{font-size:26px}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#"><img src="../assets/flick-icon.svg" alt="">juniorbase</a>
+  <div class="links"><a href="#why">Why it matters</a><a href="#how">How it works</a><a href="#who">Parents &amp; schools</a><a href="#pricing">Pricing</a></div>
+  <a class="signin" href="#">Sign in</a>
+  <a class="btn btn-ink btn-sm" href="#pricing">Start free trial</a>
+</div></nav>
+
+<!-- 1. Hero: one promise, one button, one thing to try -->
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>AI gives kids answers. Here they learn to judge them.</h1>
+    <p>A live thinking club for ages 8–16. Twice a week, kids argue it out with their tribe, refereed by Flick.</p>
+    <a class="btn btn-ink" href="#pricing">Start free trial</a>
+    <small>1 free day · no card needed</small>
+    <div class="facts"><span>Ages 8–16</span><span>Twice a week, live</span><span>12-week journey</span><span>Small tribes</span></div>
+  </div>
+  <div class="match">
+    <span class="say">Try one!</span>
+    <svg class="flick" viewBox="0 0 260 300" aria-hidden="true"><ellipse cx="121" cy="286" rx="70" ry="8" fill="#172140" opacity=".18"/><path d="M104 192v58M140 192v58" stroke="#172140" stroke-width="9" stroke-linecap="round"/><g transform="translate(98 264)"><path d="M-20 0q0-14 16-14h6q16 0 16 14z" fill="#ff5a4e" stroke="#172140" stroke-width="5" stroke-linejoin="round"/></g><g transform="translate(146 264) scale(-1 1)"><path d="M-20 0q0-14 16-14h6q16 0 16 14z" fill="#ff5a4e" stroke="#172140" stroke-width="5" stroke-linejoin="round"/></g><path d="M64 146q-16 20-14 46" fill="none" stroke="#172140" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="196" r="12" fill="#fff" stroke="#172140" stroke-width="5"/><path d="M176 128q26-6 30-40" fill="none" stroke="#172140" stroke-width="9" stroke-linecap="round"/><circle cx="206" cy="84" r="13" fill="#fff" stroke="#172140" stroke-width="5"/><g transform="rotate(-2 120 116)"><rect x="70" y="40" width="116" height="160" rx="18" fill="#d99a00" stroke="#172140" stroke-width="7"/><rect x="62" y="34" width="116" height="160" rx="18" fill="#ffc93c" stroke="#172140" stroke-width="7"/><ellipse cx="100" cy="100" rx="16" ry="19" fill="#fff" stroke="#172140" stroke-width="5"/><circle cx="101" cy="101" r="8.5" fill="#172140"/><ellipse cx="140" cy="100" rx="16" ry="19" fill="#fff" stroke="#172140" stroke-width="5"/><circle cx="141" cy="101" r="8.5" fill="#172140"/><path d="M86 72q14-10 28 0M126 72q14-10 28 0" fill="none" stroke="#172140" stroke-width="7" stroke-linecap="round"/><circle cx="86" cy="134" r="10" fill="#ff5a4e" opacity=".5"/><circle cx="154" cy="134" r="10" fill="#ff5a4e" opacity=".5"/><path d="M102 132q18 28 36 0z" fill="#172140"/></g></svg>
+    <span class="k">Question 1 of 3 · Logic battle</span>
+    <h3>All cats in town are black. Milo is black. Is Milo a cat?</h3>
+    <button class="opt">Yes, definitely</button>
+    <button class="opt">Not necessarily</button>
+    <button class="opt">No, never</button>
+  </div>
+</div></header>
+
+<!-- 2. Why it matters -->
+<section class="block ink" id="why"><div class="wrap why-grid">
+  <div>
+    <div class="head" style="margin-bottom:0"><h2>AI can answer any question. Can your child tell a good answer from a bad one?</h2>
+    <p>Kids now get instant answers for homework, news and arguments online. What they need is the skill to question them: ask “why?”, look for proof and change their mind when the reasons are better.</p></div>
+    <div class="skills">
+      <div><i>🔍</i><span><b>Spot a weak reason</b><small>Notice when “everyone says so” isn’t proof.</small></span></div>
+      <div><i>🧱</i><span><b>Back up a point</b><small>Say why, and give a real example.</small></span></div>
+      <div><i>🔄</i><span><b>Change your mind well</b><small>Listen, weigh it up, and update without losing face.</small></span></div>
+    </div>
+  </div>
+  <div class="chatai">
+    <div class="bub k"><small>Kid</small>Is it true goldfish only remember 3 seconds?</div>
+    <div class="bub a"><small>AI app</small>Yes! Goldfish have a 3-second memory.</div>
+    <div class="bub f"><span><small>Flick</small>Hmm, how could we check that? What would a fish need to remember to learn a trick?</span></div>
+    <div class="bub k"><small>Kid</small>Oh… if they can learn tricks, they must remember longer. So the AI could be wrong!</div>
+  </div>
+</div></section>
+
+<!-- 3. Inside a session -->
+<section class="block" id="how"><div class="wrap">
+  <div class="head"><h2>Inside a session</h2><p>30–45 minutes, live with the same tribe. It feels like a game, so kids ask to come back.</p></div>
+  <div class="session">
+    <div class="room" aria-label="Example classroom with rows">
+      <div class="board">Should homework be banned?</div>
+      <div class="rowl"><em>★ Front desk</em><div class="kid"><span class="a" style="background:#8edb4f">K</span>Kavya<span class="m"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div></div>
+      <div class="rowl"><em>Row 2</em><div class="kid duel"><span class="a" style="background:#c79bff">A</span>Aiko<span class="m"><i class="on"></i><i></i><i></i><i></i></span></div><div class="kid"><span class="a" style="background:#ffd24a">B</span>Bea<span class="m"><i class="on"></i><i class="on"></i><i></i><i></i></span></div></div>
+      <div class="rowl"><em>Row 3</em><div class="kid me duel"><span class="a" style="background:#ff8fb1">M</span>Maya<span class="m"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><div class="kid"><span class="a" style="background:#7fb2ff">H</span>Hugo<span class="m"><i class="on"></i><i></i><i></i><i></i></span></div><div class="kid"><span class="a" style="background:#f4a36b">T</span>Tariq<span class="m"><i></i><i></i><i></i><i></i></span></div></div>
+      <div class="speech">“It helps you remember. For example, my times tables got faster.”</div>
+    </div>
+    <div>
+      <ol class="rounds">
+        <li><span class="n">1</span><span><b>Pick a side</b><small>A fun question or a fair-or-unfair dilemma.</small></span></li>
+        <li><span class="n">2</span><span><b>Say why</b><small>Type or say a reason. An example powers up your ⚡ meter.</small></span></li>
+        <li><span class="n">3</span><span><b>Vote</b><small>The tribe picks the strongest reason, not their friend.</small></span></li>
+        <li><span class="n">4</span><span><b>Think again</b><small>Flick never gives the answer. Changing your mind for a good reason scores too.</small></span></li>
+      </ol>
+      <p class="climb">🪑 A full ⚡ meter moves you up a row. If the row is full, it’s a seat duel the tribe votes on.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 4. What changes in 12 weeks -->
+<section class="block parents" id="grow"><div class="wrap">
+  <div class="head"><h2>What changes in 12 weeks</h2><p>The same child, the same question. Here’s the kind of shift we aim for.</p></div>
+  <div class="grow">
+    <div class="wk"><span class="tag">Week 1</span><q>Homework should be banned because it’s boring.</q><ul><li>An opinion, no reason</li><li>Doesn’t listen to the other side</li></ul></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="wk after"><span class="tag">Week 12</span><q>Some homework helps you remember, like my times tables. But too much takes time from sport, so I’d limit it.</q><ul><li>A reason and a real example</li><li>Weighs both sides, lands somewhere fair</li></ul></div>
+  </div>
+  <div class="outcomes">
+    <div><span>🧠</span>Gives reasons, not just opinions</div>
+    <div><span>👂</span>Listens before answering back</div>
+    <div><span>🕵️</span>Checks what AI and the internet say</div>
+    <div><span>🗣️</span>More confident speaking up</div>
+  </div>
+</div></section>
+
+<!-- 5. For parents and for schools -->
+<section class="block" id="who"><div class="wrap">
+  <div class="head"><h2>Made for parents and schools</h2></div>
+  <div class="audience">
+    <div class="aud">
+      <span class="kicker">FOR PARENTS</span><h3>See the growth every Saturday</h3>
+      <div class="mini"><span class="kicker">MAYA · WEEK 7</span><br><b>“Gave a reason with an example and moved up to row 2.”</b><div class="bar">Logic <i><u style="width:72%"></u></i> 72</div><div class="bar">Fair Play <i><u style="width:79%;background:var(--green)"></u></i> 79</div></div>
+      <ul><li>A short weekly report and one question to ask at dinner</li><li>Small private tribes, watched every session</li><li>You see reasons and scores, never their private chat</li></ul>
+      <div class="btns"><a class="btn btn-ink" href="#pricing">Start free trial</a></div>
+    </div>
+    <div class="aud t">
+      <span class="kicker">FOR TEACHERS AND SCHOOLS</span><h3>Critical thinking, ready to run</h3>
+      <div class="mini"><span class="kicker">CLASS 6B · THIS TERM</span><br><b>28 students · 4 tribes</b><div class="bar">Reasons with examples <i><u style="width:64%"></u></i> 64%</div><div class="bar">Changed mind well <i><u style="width:41%;background:var(--green)"></u></i> 41%</div></div>
+      <ul><li>Ready-made sessions for critical thinking, speaking and digital literacy</li><li>A class dashboard with progress for every student</li><li>Run it yourself after facilitator training, or we run it</li></ul>
+      <div class="btns"><a class="btn btn-ink" href="#">Book a 20-minute demo</a><a class="btn" href="#">School pricing</a></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6. Pricing: two plans -->
+<section class="block" id="pricing"><div class="wrap">
+  <div class="head"><h2>Two ways to join</h2></div>
+  <div class="plans">
+    <div class="plan"><h3>AI Arena</h3><div class="price">$9<small> / month</small></div><ul><li>Tribe refereed by Flick</li><li>Text, 30 minutes</li><li>Twice a week</li></ul><a class="btn" href="#">Start free trial</a></div>
+    <div class="plan hl"><h3>With a facilitator</h3><div class="price">$20<small> / month</small></div><ul><li>Led by a certified facilitator</li><li>Voice and video, 45 minutes</li><li>Tribes of 8, twice a week</li></ul><a class="btn btn-ink" href="#">Start free trial</a></div>
+  </div>
+  <p class="note">1 free day · no card needed · nothing renews by itself</p>
+</div></section>
+
+<!-- 7. Questions -->
+<section class="block" id="faq" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Questions</h2></div>
+  <div class="faq">
+    <details open><summary>Is it safe for my child?</summary><p>Yes. Tribes are small and private, every session is watched, and parents see reports, not chats.</p></details>
+    <details><summary>What age is it for?</summary><p>Ages 8 to 16. Kids are grouped with others close to their age.</p></details>
+    <details><summary>What are worlds?</summary><p>Each kid picks a look they love, like detectives or a game show. The thinking is the same.</p></details>
+    <details><summary>What if we miss a session?</summary><p>No problem. The tribe catches them up next time.</p></details>
+    <details><summary>Can we cancel any time?</summary><p>Yes, in two taps. Nothing renews without you choosing it.</p></details>
+  </div>
+</div></section>
+
+<section class="close"><div class="wrap"><h2>Try one free session</h2><a class="btn" href="#pricing">Start free trial</a></div></section>
+<footer class="foot"><div class="wrap"><a href="#">For schools</a><a href="#">Facilitator sign-in</a><a href="#">Privacy</a><a href="#">Help</a><span>© Juniorbase · all data made up</span></div></footer>
+</body>
+</html>

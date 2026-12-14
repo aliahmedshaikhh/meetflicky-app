@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flicky Facilitator</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#172140">
+<script src="../js/flicky/i18n.js"></script>
+<link rel="icon" href="../assets/flick-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/flicky-shared.css">
+<link rel="stylesheet" href="../css/flick.css">
+<link rel="stylesheet" href="facilitator.css?v=5">
+</head>
+<body>
+<!-- Flicky facilitator portal. All data comes from Flicky.api (today: the mock backend, made-up data). -->
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="#today"><img src="../assets/flick-icon.svg" alt=""><b>flicky</b><em data-t="Facilitator"></em></a>
+    <nav class="nav"></nav>
+    <div class="side-foot"></div>
+  </aside>
+  <main class="main" id="main">
+    <div class="mob-top"></div>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="modal" hidden><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="m-title" tabindex="-1"></div></div>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="../js/flicky/api.js"></script>
+<!-- mock backend: the real adapter replaces these lines -->
+<script src="../mock/seed.js"></script>
+<script src="../mock/adapter.js"></script>
+<script src="../mock/live-engine.js"></script>
+<script src="../mock/live.js"></script>
+<script src="../mock/facilitator.js"></script>
+<!-- /mock -->
+<script src="../student/flick-art.js"></script>
+<!-- Phase 6 and 7 parts: each registers with facilitator.js (Flicky.facParts) -->
+<script src="parts/assist.js?v=2"></script>
+<script src="parts/rounds.js?v=1"></script>
+<script src="parts/summary.js?v=1"></script>
+<script src="parts/supervise.js?v=1"></script>
+<script src="parts/training.js?v=1"></script>
+<script src="parts/junior.js?v=2"></script>
+<script src="facilitator.js?v=6"></script>
+</body>
+</html>

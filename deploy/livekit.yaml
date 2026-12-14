@@ -1,0 +1,18 @@
+# LiveKit on your server. Copy to /etc/livekit/livekit.yaml (INSTALL.md, step 5). The keys are not in this file:
+# the service reads them from LIVEKIT_KEYS in /etc/livekit/livekit.env.
+port: 7880
+bind_addresses:
+  - 127.0.0.1          # only Caddy talks to it; Caddy adds HTTPS
+rtc:
+  tcp_port: 7881       # fallback when UDP is blocked (school and office networks)
+  port_range_start: 50000
+  port_range_end: 60000
+  use_external_ip: true
+room:
+  # Rooms are made by Flicky's server only: a token alone cannot open a new room. Nothing is recorded.
+  auto_create: false
+  empty_timeout: 300
+  departure_timeout: 20
+  max_participants: 16
+logging:
+  level: info

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flicky mockup: minimal trophy cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:36px;background:#ece8de;font-family:Nunito,sans-serif;color:#172140}
+.row{display:flex;gap:36px;align-items:flex-start}
+.lab{font:900 13px Nunito;letter-spacing:.08em;text-transform:uppercase;color:#7a7468;margin:0 0 12px}
+.lab b{color:#172140}
+.c{width:330px;height:440px;border-radius:26px;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 28px 24px}
+.logo{font:800 17px "Bricolage Grotesque";letter-spacing:-.02em;opacity:.85}
+.obj{flex:1;display:grid;place-items:center;width:100%}
+.title{font:800 30px/1.02 "Bricolage Grotesque";letter-spacing:-.03em;margin:0}
+.name{font:900 16px Nunito;margin:10px 0 0}
+.q{font:700 13px Nunito;margin:4px 0 0;opacity:.7}
+.foot{font:800 11px Nunito;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin-top:18px}
+/* 1 medal on a deep colour */
+.m{background:#172140;color:#fff}
+/* 2 cup on cream */
+.t{background:#fbf7ee;border:1.5px solid #e4dccb}
+/* 3 star on the world colour */
+.s{background:#ffc93c}
+.note{margin-top:26px;font:700 14px/1.55 Nunito;color:#4a463d;max-width:1100px}
+.tiers{display:flex;gap:16px;margin-top:30px;align-items:flex-end}
+.tiers .c{width:200px;height:266px;padding:18px 14px 14px;border-radius:18px}
+.tiers .title{font-size:19px}.tiers .name{font-size:12px;margin-top:6px}.tiers .foot{font-size:9px;margin-top:8px}.tiers .logo{font-size:12px}
+</style>
+</head>
+<body>
+<div class="row">
+  <div><p class="lab"><b>1</b> · Medal</p>
+    <div class="c m"><span class="logo">flicky</span>
+      <div class="obj"><svg width="170" height="210" viewBox="0 0 170 210" aria-hidden="true">
+        <path d="M52 0h28l12 70H64z" fill="#ff5a4e"/><path d="M118 0H90L78 70h28z" fill="#3d7bff"/>
+        <circle cx="85" cy="132" r="66" fill="#d9a521"/><circle cx="85" cy="132" r="66" fill="none" stroke="#f6d36b" stroke-width="5"/>
+        <circle cx="85" cy="132" r="50" fill="#f2c23b"/><path d="M60 92a50 50 0 0 1 58 6" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+        <path d="M92 100 72 138h15l-6 30 22-40H88l8-28z" fill="#172140"/></svg></div>
+      <p class="title">Face-off<br>champion</p><p class="name">Maya · Orion squad</p><p class="q">Is a white lie ever kind?</p>
+      <p class="foot">Season 1 · Card 3 of 12</p></div></div>
+
+  <div><p class="lab"><b>2</b> · Cup</p>
+    <div class="c t"><span class="logo">flicky</span>
+      <div class="obj"><svg width="180" height="210" viewBox="0 0 180 210" aria-hidden="true">
+        <path d="M46 30q-34 0-30 30t42 34" fill="none" stroke="#d9a521" stroke-width="10" stroke-linecap="round"/>
+        <path d="M134 30q34 0 30 30t-42 34" fill="none" stroke="#d9a521" stroke-width="10" stroke-linecap="round"/>
+        <path d="M44 18h92v40q0 52-46 60-46-8-46-60z" fill="#f2c23b"/><path d="M58 30v26q0 26 18 40" fill="none" stroke="#fff3c4" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+        <rect x="80" y="116" width="20" height="34" fill="#d9a521"/><rect x="56" y="150" width="68" height="14" rx="4" fill="#d9a521"/>
+        <rect x="44" y="164" width="92" height="32" rx="6" fill="#172140"/><text x="90" y="186" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="#f2c23b" letter-spacing="2">MAYA</text>
+        <path d="M95 44 80 72h11l-4 22 16-30H92l6-20z" fill="#172140"/></svg></div>
+      <p class="title">Face-off<br>champion</p><p class="name">Orion squad · Week 5</p><p class="q">Is a white lie ever kind?</p>
+      <p class="foot">Season 1 · Card 3 of 12</p></div></div>
+
+  <div><p class="lab"><b>3</b> · Star badge</p>
+    <div class="c s"><span class="logo">flicky</span>
+      <div class="obj"><svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M100 8l24 50 55 7-40 38 10 55-49-27-49 27 10-55-40-38 55-7z" fill="#fff" stroke="#172140" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M108 66 86 108h17l-7 34 25-46h-18l9-30z" fill="#172140"/></svg></div>
+      <p class="title">Face-off<br>champion</p><p class="name">Maya · Orion squad</p><p class="q">Is a white lie ever kind?</p>
+      <p class="foot">Season 1 · Card 3 of 12</p></div></div>
+</div>
+
+<p class="lab" style="margin-top:40px">How rarity could look (using the medal): bronze, silver, gold</p>
+<div class="tiers" id="tiers"></div>
+<p class="note">One object, one title, three small lines. The child's first name and squad, never their words or other kids. The object changes with the moment (lightning bolts for a Face-off, a magnifying glass for Catch Flick, a turning arrow for a brave rethink), and the metal shows how rare it is.</p>
+<script>
+const T = [['Bronze', '#b5743a', '#d4955a', '#f0c49a', 'Gave a reason', 'M80 92 98 118h-12v40h-12v-40H62z'], ['Silver', '#9aa3b2', '#c3cad6', '#eef1f6', 'Caught Flick', 'M76 100a18 18 0 1 0 .1 0zM88 126l18 18'], ['Gold', '#d9a521', '#f2c23b', '#fff3c4', 'Face-off champion', 'M92 100 72 138h15l-6 30 22-40H88l8-28z']];
+document.getElementById('tiers').innerHTML = T.map(([n, dark, mid, hi, title, icon]) => `<div class="c m"><span class="logo">flicky</span><div class="obj"><svg width="110" height="136" viewBox="0 0 170 210"><path d="M52 0h28l12 70H64z" fill="#ff5a4e"/><path d="M118 0H90L78 70h28z" fill="#3d7bff"/><circle cx="85" cy="132" r="66" fill="${dark}"/><circle cx="85" cy="132" r="50" fill="${mid}"/><path d="M60 92a50 50 0 0 1 58 6" fill="none" stroke="${hi}" stroke-width="5" stroke-linecap="round" opacity=".8"/><path d="${icon}" fill="${icon.includes('a18') ? 'none' : '#172140'}" stroke="${icon.includes('a18') ? '#172140' : 'none'}" stroke-width="9" stroke-linecap="round"/></svg></div><p class="title">${title}</p><p class="name">Maya · ${n}</p><p class="foot">Season 1</p></div>`).join('');
+</script>
+</body>
+</html>

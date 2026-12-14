@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mascot options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:#172140}
+button{cursor:pointer;font-family:inherit}button:focus-visible{outline:3px solid #172140;outline-offset:3px}
+.press{transition:transform .08s}.press:active{transform:translateY(4px)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.bob{animation:bob 2.6s ease-in-out infinite}.pop{animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
+@media (prefers-reduced-motion:reduce){.bob,.pop{animation:none}}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1100px; box-sizing: border-box; background: #fffbf0; padding: 64px; display: flex; flex-direction: column; gap: 36px">
+
+  <div style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 64px; line-height: 1; letter-spacing: -0.03em">Three mascots, each with a real whistle</h2>
+      <p style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 700; max-width: 760px">Whichever we pick becomes the brand Ref and changes outfit in every world. Each has a cheeky raised eyebrow: that's the "think again" face. Press a button to hear from each one.</p>
+    </div>
+    <div style="background: #ffc93c; border: 3px solid #172140; border-radius: 24px; padding: 22px 26px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: center">
+      <svg width="200" height="130" viewBox="0 0 92 60" role="img" aria-label="A referee whistle">
+        <circle cx="10" cy="14" r="6" fill="none" stroke="#172140" stroke-width="3.5"/>
+        <path d="M30 12H80a4 4 0 0 1 4 4V26a4 4 0 0 1-4 4H51.6A22 22 0 1 1 30 12Z" fill="#ff5a4e" stroke="#172140" stroke-width="3.5" stroke-linejoin="round"/>
+        <rect x="36" y="12" width="12" height="6" fill="#172140"/>
+        <path d="M17 32a14 14 0 0 1 9-11" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <p style="margin: 0; font-size: 15px; line-height: 1.45; font-weight: 800">Why the old one failed: it was a blob. A whistle reads as a whistle when it has a round chamber, a flat mouthpiece, the slot on top and a ring for the cord.</p>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; flex: 1">
+
+    <div style="background: #ffffff; border: 3px solid #172140; border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+      <div style="position: relative; background: #ffc93c; border-radius: 20px; height: 400px; display: grid; place-items: center; overflow: hidden">
+        <sc-if value="{{a}}" hint-placeholder-val="{{ false }}"><span class="pop" style="position: absolute; top: 22px; left: 24px; background: #ffffff; border: 3px solid #172140; border-radius: 18px 18px 18px 4px; padding: 8px 14px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">Think again!</span></sc-if>
+        <svg class="bob" width="300" height="340" viewBox="0 0 300 340" role="img" aria-label="Ref, a round yellow referee with a cap and whistle">
+          <defs><clipPath id="shirtA"><rect x="92" y="190" width="116" height="100" rx="38"/></clipPath></defs>
+          <ellipse cx="150" cy="328" rx="78" ry="9" fill="#172140" opacity=".18"/>
+          <rect x="114" y="276" width="24" height="46" rx="11" fill="#172140"/><rect x="162" y="276" width="24" height="46" rx="11" fill="#172140"/>
+          <path d="M98 214q-34 22-30 62" fill="none" stroke="#172140" stroke-width="28" stroke-linecap="round"/><path d="M98 214q-34 22-30 62" fill="none" stroke="#ffc93c" stroke-width="16" stroke-linecap="round"/>
+          <path d="M202 214q34-18 40-72" fill="none" stroke="#172140" stroke-width="28" stroke-linecap="round"/><path d="M202 214q34-18 40-72" fill="none" stroke="#ffc93c" stroke-width="16" stroke-linecap="round"/>
+          <rect x="236" y="100" width="13" height="32" rx="6.5" fill="#ffc93c" stroke="#172140" stroke-width="5"/>
+          <circle cx="242" cy="138" r="15" fill="#ffc93c" stroke="#172140" stroke-width="6"/>
+          <rect x="92" y="190" width="116" height="100" rx="38" fill="#ffffff"/>
+          <g clip-path="url(#shirtA)"><rect x="104" y="185" width="16" height="110" fill="#172140"/><rect x="142" y="185" width="16" height="110" fill="#172140"/><rect x="180" y="185" width="16" height="110" fill="#172140"/></g>
+          <rect x="92" y="190" width="116" height="100" rx="38" fill="none" stroke="#172140" stroke-width="6"/>
+          <path d="M128 194L150 236L172 194" fill="none" stroke="#ff5a4e" stroke-width="5" stroke-linejoin="round"/>
+          <g transform="translate(144.5 228.3) scale(.55)"><circle cx="10" cy="14" r="6" fill="none" stroke="#172140" stroke-width="5"/><path d="M30 12H80a4 4 0 0 1 4 4V26a4 4 0 0 1-4 4H51.6A22 22 0 1 1 30 12Z" fill="#ff5a4e" stroke="#172140" stroke-width="5" stroke-linejoin="round"/><rect x="36" y="12" width="12" height="7" fill="#172140"/><path d="M17 32a14 14 0 0 1 9-11" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/></g>
+          <circle cx="150" cy="118" r="78" fill="#ffc93c" stroke="#172140" stroke-width="6"/>
+          <path d="M78 88A78 78 0 0 1 222 88Z" fill="#172140"/>
+          <path d="M190 80H248q12 0 12 7q0 7-12 7H190Z" fill="#172140"/>
+          <path d="M80 88H220" stroke="#ffffff" stroke-width="4"/>
+          <circle cx="150" cy="42" r="6" fill="#ffc93c" stroke="#172140" stroke-width="4"/>
+          <ellipse cx="122" cy="128" rx="17" ry="20" fill="#ffffff" stroke="#172140" stroke-width="5"/><ellipse cx="178" cy="128" rx="17" ry="20" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+          <circle cx="127" cy="123" r="8" fill="#172140"/><circle cx="183" cy="123" r="8" fill="#172140"/>
+          <circle cx="129.5" cy="120" r="2.5" fill="#ffffff"/><circle cx="185.5" cy="120" r="2.5" fill="#ffffff"/>
+          <path d="M104 102q18-5 34 2" fill="none" stroke="#172140" stroke-width="6" stroke-linecap="round"/><path d="M162 98q18-14 34-2" fill="none" stroke="#172140" stroke-width="6" stroke-linecap="round"/>
+          <path d="M134 164q18 10 34-6" fill="none" stroke="#172140" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="102" cy="154" r="9" fill="#ff5a4e" opacity=".35"/><circle cx="198" cy="154" r="9" fill="#ff5a4e" opacity=".35"/>
+        </svg>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+        <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 25px; letter-spacing: -0.02em">A · Ref, levelled up</h3>
+        <button type="button" class="press" onClick="{{blowA}}" style="flex: none; background: #172140; color: #ffffff; border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 900; font-size: 14px; box-shadow: 0 4px 0 #0a1024">Blow the whistle</button>
+      </div>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 700">Our round yellow Ref in a real referee kit: cap, striped shirt and a proper whistle on a cord.</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600"><b style="color: #1f9a6b">Good:</b> reads as a referee at once and keeps what we have. <b style="color: #d6453c">Watch:</b> round yellow faces are close to emoji, so it's the least ownable.</p>
+    </div>
+
+    <div style="background: #ffffff; border: 3px solid #172140; border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+      <div style="position: relative; background: #ffc93c; border-radius: 20px; height: 400px; display: grid; place-items: center; overflow: hidden">
+        <sc-if value="{{b}}" hint-placeholder-val="{{ false }}"><span class="pop" style="position: absolute; top: 22px; left: 24px; background: #ffffff; border: 3px solid #172140; border-radius: 18px 18px 18px 4px; padding: 8px 14px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">Hold on, think again!</span></sc-if>
+        <svg class="bob" width="300" height="340" viewBox="0 0 300 340" role="img" aria-label="Zeb, a zebra referee with a whistle">
+          <defs><clipPath id="zebHead"><ellipse cx="150" cy="128" rx="72" ry="88"/></clipPath><clipPath id="zebBody"><rect x="96" y="212" width="108" height="94" rx="36"/></clipPath></defs>
+          <ellipse cx="150" cy="328" rx="78" ry="9" fill="#172140" opacity=".18"/>
+          <rect x="116" y="284" width="22" height="40" rx="10" fill="#ffffff" stroke="#172140" stroke-width="5"/><rect x="162" y="284" width="22" height="40" rx="10" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+          <rect x="116" y="312" width="22" height="12" rx="4" fill="#172140"/><rect x="162" y="312" width="22" height="12" rx="4" fill="#172140"/>
+          <path d="M102 232q-32 20-30 58" fill="none" stroke="#172140" stroke-width="28" stroke-linecap="round"/><path d="M102 232q-32 20-30 58" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+          <path d="M198 232q34-16 42-66" fill="none" stroke="#172140" stroke-width="28" stroke-linecap="round"/><path d="M198 232q34-16 42-66" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+          <circle cx="240" cy="160" r="14" fill="#172140"/>
+          <rect x="96" y="212" width="108" height="94" rx="36" fill="#ffffff"/>
+          <g clip-path="url(#zebBody)"><rect x="90" y="236" width="120" height="12" fill="#172140"/><rect x="90" y="262" width="120" height="12" fill="#172140"/><rect x="90" y="288" width="120" height="12" fill="#172140"/></g>
+          <rect x="96" y="212" width="108" height="94" rx="36" fill="none" stroke="#172140" stroke-width="6"/>
+          <path d="M100 70Q72 10 96 2Q120 20 118 58Z" fill="#ffffff" stroke="#172140" stroke-width="6" stroke-linejoin="round"/><path d="M97 42Q90 20 98 13Q107 25 108 44Z" fill="#172140"/>
+          <path d="M200 70Q228 10 204 2Q180 20 182 58Z" fill="#ffffff" stroke="#172140" stroke-width="6" stroke-linejoin="round"/><path d="M203 42Q210 20 202 13Q193 25 192 44Z" fill="#172140"/>
+          <path d="M122 54L128 20L139 46L148 12L158 46L169 20L178 54Z" fill="#172140"/>
+          <ellipse cx="150" cy="128" rx="72" ry="88" fill="#ffffff"/>
+          <g clip-path="url(#zebHead)" stroke="#172140" stroke-width="11" fill="none" stroke-linecap="round"><path d="M128 44Q150 64 172 44"/><path d="M118 66Q150 90 182 66"/><path d="M72 108Q96 112 104 134"/><path d="M74 146Q98 148 106 166"/><path d="M228 108Q204 112 196 134"/><path d="M226 146Q202 148 194 166"/></g>
+          <ellipse cx="150" cy="128" rx="72" ry="88" fill="none" stroke="#172140" stroke-width="6"/>
+          <path d="M126 210L150 252L174 210" fill="none" stroke="#ffc93c" stroke-width="7" stroke-linejoin="round"/><path d="M126 210L150 252L174 210" fill="none" stroke="#172140" stroke-width="2" stroke-linejoin="round" opacity=".5"/>
+          <g transform="translate(144.5 244.3) scale(.55)"><circle cx="10" cy="14" r="6" fill="none" stroke="#172140" stroke-width="5"/><path d="M30 12H80a4 4 0 0 1 4 4V26a4 4 0 0 1-4 4H51.6A22 22 0 1 1 30 12Z" fill="#ff5a4e" stroke="#172140" stroke-width="5" stroke-linejoin="round"/><rect x="36" y="12" width="12" height="7" fill="#172140"/><path d="M17 32a14 14 0 0 1 9-11" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/></g>
+          <ellipse cx="150" cy="182" rx="50" ry="34" fill="#3a4060" stroke="#172140" stroke-width="6"/>
+          <ellipse cx="132" cy="176" rx="7" ry="5" fill="#172140"/><ellipse cx="168" cy="176" rx="7" ry="5" fill="#172140"/>
+          <path d="M134 196q16 10 32 0" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="122" cy="124" rx="15" ry="18" fill="#ffffff" stroke="#172140" stroke-width="5"/><ellipse cx="178" cy="124" rx="15" ry="18" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+          <circle cx="126" cy="120" r="7.5" fill="#172140"/><circle cx="182" cy="120" r="7.5" fill="#172140"/>
+          <circle cx="128.5" cy="117" r="2.3" fill="#ffffff"/><circle cx="184.5" cy="117" r="2.3" fill="#ffffff"/>
+          <path d="M106 100q16-5 30 2" fill="none" stroke="#172140" stroke-width="6" stroke-linecap="round"/><path d="M164 96q16-13 30-2" fill="none" stroke="#172140" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+        <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 25px; letter-spacing: -0.02em">B · Zeb the zebra</h3>
+        <button type="button" class="press" onClick="{{blowB}}" style="flex: none; background: #172140; color: #ffffff; border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 900; font-size: 14px; box-shadow: 0 4px 0 #0a1024">Blow the whistle</button>
+      </div>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 700">Referees are nicknamed "zebras". Zeb has the stripes built in, so the referee is the animal itself.</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600"><b style="color: #1f9a6b">Good:</b> no learning app has one, and kids can draw and love it. <b style="color: #d6453c">Watch:</b> an animal mascot invites Duolingo comparisons.</p>
+    </div>
+
+    <div style="background: #ffffff; border: 3px solid #172140; border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+      <div style="position: relative; background: #172140; border-radius: 20px; height: 400px; display: grid; place-items: center; overflow: hidden">
+        <sc-if value="{{c}}" hint-placeholder-val="{{ false }}"><span class="pop" style="position: absolute; top: 22px; left: 24px; background: #ffffff; border: 3px solid #172140; border-radius: 18px 18px 18px 4px; padding: 8px 14px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">Careful! Think again.</span></sc-if>
+        <svg class="bob" width="300" height="340" viewBox="0 0 300 340" role="img" aria-label="Flick, a yellow card with a face and a whistle">
+          <ellipse cx="150" cy="328" rx="70" ry="9" fill="#000000" opacity=".3"/>
+          <path d="M132 210v58M170 210v58" stroke="#fffbf0" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="124" cy="272" rx="16" ry="9" fill="#ff5a4e" stroke="#fffbf0" stroke-width="4"/><ellipse cx="178" cy="272" rx="16" ry="9" fill="#ff5a4e" stroke="#fffbf0" stroke-width="4"/>
+          <path d="M94 150q-34 14-44 52" fill="none" stroke="#fffbf0" stroke-width="8" stroke-linecap="round"/>
+          <g transform="translate(14 192) scale(.62)"><circle cx="10" cy="14" r="6" fill="none" stroke="#fffbf0" stroke-width="5"/><path d="M30 12H80a4 4 0 0 1 4 4V26a4 4 0 0 1-4 4H51.6A22 22 0 1 1 30 12Z" fill="#ff5a4e" stroke="#fffbf0" stroke-width="5" stroke-linejoin="round"/><rect x="36" y="12" width="12" height="7" fill="#fffbf0"/><path d="M17 32a14 14 0 0 1 9-11" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/></g>
+          <circle cx="50" cy="204" r="12" fill="#ffffff" stroke="#fffbf0" stroke-width="4"/>
+          <g transform="rotate(-6 150 128)">
+            <rect x="86" y="38" width="128" height="180" rx="16" fill="#ffc93c" stroke="#fffbf0" stroke-width="6"/>
+            <path d="M102 56h34" stroke="#ffffff" stroke-width="6" opacity=".7" stroke-linecap="round"/>
+            <ellipse cx="128" cy="120" rx="15" ry="18" fill="#ffffff" stroke="#172140" stroke-width="5"/><ellipse cx="172" cy="120" rx="15" ry="18" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+            <circle cx="132" cy="116" r="7.5" fill="#172140"/><circle cx="176" cy="116" r="7.5" fill="#172140"/>
+            <circle cx="134.5" cy="113" r="2.3" fill="#ffffff"/><circle cx="178.5" cy="113" r="2.3" fill="#ffffff"/>
+            <path d="M112 96q14-4 28 2" fill="none" stroke="#172140" stroke-width="6" stroke-linecap="round"/><path d="M158 90q14-12 28-2" fill="none" stroke="#172140" stroke-width="6" stroke-linecap="round"/>
+            <path d="M136 156q14 9 28-4" fill="none" stroke="#172140" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="110" cy="146" r="8" fill="#ff5a4e" opacity=".4"/><circle cx="190" cy="146" r="8" fill="#ff5a4e" opacity=".4"/>
+          </g>
+          <path d="M210 138q30-10 38-52" fill="none" stroke="#fffbf0" stroke-width="8" stroke-linecap="round"/>
+          <rect x="242" y="50" width="12" height="30" rx="6" fill="#ffffff" stroke="#fffbf0" stroke-width="3"/>
+          <circle cx="248" cy="86" r="12" fill="#ffffff" stroke="#fffbf0" stroke-width="4"/>
+        </svg>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+        <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 25px; letter-spacing: -0.02em">C · Flick, the yellow card</h3>
+        <button type="button" class="press" onClick="{{blowC}}" style="flex: none; background: #172140; color: #ffffff; border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 900; font-size: 14px; box-shadow: 0 4px 0 #0a1024">Blow the whistle</button>
+      </div>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 700">In football a yellow card means "careful". Flick is that card come alive: the brand yellow is the mascot.</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600"><b style="color: #1f9a6b">Good:</b> the simplest shape, a perfect app icon, and football is global. <b style="color: #d6453c">Watch:</b> a card can feel like a punishment, so Flick must stay friendly.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { a: false, b: false, c: false }; }
+  renderVals() {
+    return {
+      a: this.state.a, b: this.state.b, c: this.state.c,
+      blowA: () => this.setState({ a: !this.state.a }),
+      blowB: () => this.setState({ b: !this.state.b }),
+      blowC: () => this.setState({ c: !this.state.c })
+    };
+  }
+}
+</script>
+</body>
+</html>

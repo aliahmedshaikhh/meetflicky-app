@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-look="bright" data-world="creatures">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>Flicky</title>
+<meta name="description" content="Flicky student portal prototype. Made-up data.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffc93c">
+<link rel="icon" href="../assets/flick-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="../js/flicky/i18n.js"></script>
+<link rel="stylesheet" href="../css/flicky-shared.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@600;700;800;900&family=Fredoka:wght@600;700&family=Alfa+Slab+One&family=Big+Shoulders+Display:wght@900&family=Bungee&family=Bowlby+One+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/flick.css">
+<link rel="stylesheet" href="student.css?v=13">
+</head>
+<body>
+<a class="skip" href="#view" data-i18n>Skip to content</a>
+<div class="app">
+  <aside class="rail" aria-label="Main" data-i18n-attr="aria-label">
+    <a class="logo" href="#home"><img src="../assets/flick-icon.svg" alt="" width="40" height="40"><b>flicky</b></a>
+    <nav class="tabs-nav"></nav>
+    <div class="rail-lang" data-lang-slot></div>
+  </aside>
+  <header class="topbar">
+    <a class="logo m-logo" href="#home"><img src="../assets/flick-icon.svg" alt="" width="34" height="34"><span class="sr" data-i18n>Flicky home</span></a>
+    <div class="top-stats"></div>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <aside class="side" aria-label="My week" data-i18n-attr="aria-label"></aside>
+</div>
+<div class="scrim" data-close></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1" inert></div>
+<div class="toast" role="status" aria-live="polite"></div>
+<div class="confetti" aria-hidden="true"></div>
+<script src="../js/flicky/api.js"></script>
+<!-- mock backend: the real adapter replaces these lines -->
+<script src="../mock/seed.js"></script>
+<script src="../mock/adapter.js"></script>
+<script src="../mock/live-engine.js"></script>
+<script src="../mock/live.js"></script>
+<script src="../mock/student.js"></script>
+<script src="../mock/cards.js?v=1"></script>
+<!-- /mock -->
+<script src="flick-art.js?v=1"></script>
+<script src="kids-shared.js?v=3"></script>
+<script src="session-card.js?v=1"></script>
+<script src="student.js?v=22"></script>
+</body>
+</html>

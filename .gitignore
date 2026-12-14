@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+test-results/
+playwright-report/
+.taste-skill/
+server/.data/
+
+# local build tools (Go, the LiveKit server built from source)
+tools/
+_archive/server-data-*/

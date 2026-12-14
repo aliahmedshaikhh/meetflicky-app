@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Competitors compared</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Funnel Sans",system-ui,sans-serif;color:#11302e}
+a{color:#11302e}a:hover{color:#0a1f1e}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1720px; box-sizing: border-box; padding: 64px; background: #f6f4ee; display: flex; flex-direction: column; gap: 40px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 48px">
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 900px">
+      <p style="margin: 0; font-size: 14px; font-weight: 500; color: #566a66">Competitor scan · 9 Dec 2026 · homepages at 1440 wide</p>
+      <h1 style="margin: 0; font-family: 'Funnel Display', sans-serif; font-weight: 500; font-size: 52px; line-height: 1.05; letter-spacing: -0.03em">Everyone sells a personal tutor. Nobody sells a team that argues.</h1>
+    </div>
+    <p style="margin: 0; max-width: 460px; font-size: 17px; line-height: 1.55">Khanmigo and Brilliant already say their AI won't give the answer away. What none of them offer is Juniorbase's mix: a small tribe of kids, logic and ethics battles, and a referee that judges how they reason.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+    <sc-for list="{{cards}}" as="c" hint-placeholder-count="8">
+      <article style="background: #ffffff; border: 1px solid rgba(17,48,46,.12); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+        <img src="{{c.img}}" alt="{{c.alt}}" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid rgba(17,48,46,.10)">
+        <div style="padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+            <h2 style="margin: 0; font-family: 'Funnel Display', sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.02em">{{c.name}}</h2>
+            <span style="font-size: 13px; color: #566a66; white-space: nowrap">{{c.ages}}</span>
+          </div>
+          <p style="margin: 0; font-size: 15px; line-height: 1.45; font-style: italic">{{c.line}}</p>
+          <div style="display: flex; gap: 6px; align-items: center">
+            <span style="width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,.12); background: {{c.c1}}"></span>
+            <span style="width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,.12); background: {{c.c2}}"></span>
+            <span style="width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,.12); background: {{c.c3}}"></span>
+            <span style="font-size: 13px; color: #566a66; margin-left: 6px">{{c.font}}</span>
+          </div>
+          <dl style="margin: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 6px 10px; font-size: 14px; line-height: 1.45">
+            <dt style="color: #566a66">Hero</dt><dd style="margin: 0">{{c.hero}}</dd>
+            <dt style="color: #566a66">Model</dt><dd style="margin: 0">{{c.model}}</dd>
+            <dt style="color: #2c7a4b; font-weight: 500">Take</dt><dd style="margin: 0">{{c.take}}</dd>
+            <dt style="color: #b3412e; font-weight: 500">Skip</dt><dd style="margin: 0">{{c.skip}}</dd>
+          </dl>
+        </div>
+      </article>
+    </sc-for>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; border-top: 1px solid rgba(17,48,46,.15); padding-top: 28px">
+    <div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 18px; font-weight: 500">Violet is crowded</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">Synthesis, Khanmigo, Outschool and today's Juniorbase all lean purple. Teal and yellow would stand apart.</p></div>
+    <div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 18px; font-weight: 500">The product is the hero</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">The strongest heroes show the real app at work: Synthesis's tablet, Brilliant's lesson cards, Kialo's argument map.</p></div>
+    <div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 18px; font-weight: 500">Two buyers, split early</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">Brilliant and Prodigy split learner and parent in the first screen. Juniorbase sells to parents but kids must want it.</p></div>
+    <div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-size: 18px; font-weight: 500">Trust is shown with real proof</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">kidSAFE and COPPA badges, Common Sense ratings, family counts. Juniorbase needs its safety story before it has numbers.</p></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cards: [
+      { name: 'Synthesis Tutor', ages: 'Ages 5 to 11', img: '/_blob/162ee5ef0af44e8fb2b62b268fe59381', alt: 'Synthesis homepage hero: a child on video beside a math game in a tablet frame', line: '“Your child’s personal math tutor.”', c1: '#1b1f5e', c2: '#4a3fc0', c3: '#f3b54a', font: 'Work Sans', hero: 'Real child on video plus the live game, in a tablet', model: 'Subscription, framed as under $1 a day', take: 'Show a real kid using the product; price per day', skip: 'Navy-to-violet gradient wash' },
+      { name: 'Khanmigo', ages: 'Learners, parents, schools', img: '/_blob/dce09b7391e306e3f429ec7e9231d00e', alt: 'Khanmigo homepage hero: chat bubbles and illustrated faces on lavender', line: '“Your always-available tutor.” Typed out live in the headline.', c1: '#d9d1f2', c2: '#1865f2', c3: '#5c1e5b', font: 'Lato', hero: 'Chat bubbles between kids, teachers and the AI', model: 'Paid for families, free for teachers', take: 'Chat bubbles say “AI tutor” instantly; press quotes', skip: 'Three audiences fighting in one hero' },
+      { name: 'Brilliant · Koji', ages: 'Learners and parents', img: '/_blob/39c19d3942da2b3d5ad1cb96266049af', alt: 'Brilliant homepage hero: serif headline over a fan of interactive lesson cards', line: '“A visual, interactive tutor, not a cheating machine.”', c1: '#f4f2ee', c2: '#58c05a', c3: '#111111', font: 'Serif display + grotesk', hero: 'A fan of real lesson cards under a calm headline', model: 'Subscription; kidSAFE and COPPA badges up top', take: 'Learner / parent buttons; calm warm ground; trust badges', skip: 'Same “won’t give the answer” line, so ours must differ' },
+      { name: 'Kialo Edu', ages: 'Classrooms', img: '/_blob/9c42759473262286cf1c38212d04dba5', alt: 'Kialo Edu hero: a pro and con argument wheel with student avatars', line: '“The free tool for training critical thinking.”', c1: '#ffffff', c2: '#2f6fde', c3: '#e8857a', font: 'Roboto', hero: 'Argument map: pros in green, cons in red, kids around it', model: 'Free for schools', take: 'Show reasoning as a visible structure', skip: 'Confetti dots, award carousel, stock blue' },
+      { name: 'Prodigy', ages: 'Grades 1 to 8', img: '/_blob/b4590f67b78493caee294f6d4621b0d0', alt: 'Prodigy homepage with a modal asking if you are a student, educator or parent', line: '“Make Math and English fun for kids.”', c1: '#f6ece2', c2: '#d4552c', c3: '#1f4c43', font: 'Rounded sans', hero: 'Fantasy game world, then a who-are-you modal', model: 'Free game, paid parent membership', take: 'A world kids want to enter; teacher numbers as proof', skip: 'A modal before the page; cartoon overload' },
+      { name: 'Outschool', ages: 'Ages 3 to 18', img: '/_blob/241da87feb30afd3ed6e3f971492baa9', alt: 'Outschool hero: bold headline beside photos of kids learning in pill-shaped frames', line: '“Build the education your kid deserves.”', c1: '#ffffff', c2: '#4b01d4', c3: '#ffd34d', font: 'Heavy geometric display', hero: 'Real photos of kids at home in pill frames', model: 'Pay per live class; 4:1 average class size', take: 'Real kids in real homes; small-group number', skip: 'Coupon bar; violet and yellow pairing' },
+      { name: 'Duolingo', ages: 'Everyone', img: '/_blob/6c5808c691350d36494f2c26372955f5', alt: 'Duolingo hero: the owl mascot on a phone beside one headline and one button', line: '“The most fun way to learn languages, chess, and more.”', c1: '#ffffff', c2: '#58cc02', c3: '#1cb0f6', font: 'Feather Bold / Din Round', hero: 'One mascot, one line, one button', model: 'Freemium', take: 'Ruthless focus: one promise, one action', skip: 'Mascot-led look, which needs years of brand' },
+      { name: 'Juniorbase today', ages: 'Ages 8 to 16', img: '/_blob/87d47e9049d57fd5aa359644d40de0b2', alt: 'Current Juniorbase hero: a capitalised seats promo as the headline on lavender', line: '“Limited seats · Rp99.000/month for the first 200 parents.”', c1: '#f3f1fb', c2: '#5b4ee0', c3: '#1e1b4b', font: 'Grotesk, all caps', hero: 'A promo as the headline, icon tiles below', model: '1-day free trial, then per student', take: 'Its real hook: kids who can judge the AI’s answer', skip: 'Promo as h1, no product shown, violet' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

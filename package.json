@@ -1,0 +1,40 @@
+{
+  "name": "flicky",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Flicky: the apps (vanilla JS) and the server (Node, Postgres). npm start runs everything on this machine.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "serve": "python3 -m http.server 5203 --bind 127.0.0.1",
+    "test": "vitest run",
+    "test:server": "vitest run --config vitest.server.config.mjs",
+    "test:e2e": "playwright test",
+    "livekit": "node scripts/livekit.mjs",
+    "test:server:pg": "FLICKY_TEST_PG=1 vitest run --config vitest.server.config.mjs",
+    "backup": "node scripts/backup.mjs",
+    "create-owner": "node scripts/create-owner.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "embedded-postgres": "16.16.0-beta.19",
+    "jsdom": "^25.0.1",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@electric-sql/pglite": "^0.6.3",
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/static": "^11.0.0",
+    "@fastify/websocket": "^11.3.8",
+    "fastify": "^5.12.9",
+    "livekit-client": "^2.26.3",
+    "livekit-server-sdk": "^2.20.2",
+    "nodemailer": "^10.6.6",
+    "pg": "^8.23.1",
+    "stripe": "^23.3.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

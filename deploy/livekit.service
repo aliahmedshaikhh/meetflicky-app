@@ -1,0 +1,20 @@
+# systemd service for LiveKit. Copy to /etc/systemd/system/livekit.service (INSTALL.md, step 5).
+[Unit]
+Description=LiveKit (Flicky voice)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=livekit
+Group=livekit
+EnvironmentFile=/etc/livekit/livekit.env
+ExecStart=/usr/local/bin/livekit-server --config /etc/livekit/livekit.yaml
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

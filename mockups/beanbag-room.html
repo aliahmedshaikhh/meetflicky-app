@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live room: Bean-bag look (mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #172140; --yel: #ffc93c; --cream: #fffbf0; --muted: #4a5266; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fbefe0; font-family: Figtree, system-ui, sans-serif; color: var(--ink); height: 900px; overflow: hidden; }
+  .top { height: 76px; display: flex; align-items: center; gap: 14px; padding: 0 22px; }
+  .pill { height: 46px; display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; border-radius: 16px; border: 2px solid var(--ink); background: #fff; box-shadow: 0 4px 0 var(--ink); font: 700 17px/1 Fredoka; }
+  .pill.dark { background: var(--ink); color: #fff; }
+  .pill.dark b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--yel); color: var(--ink); }
+  .pill.dark small { font: 600 13px Figtree; opacity: .8; }
+  .pill.red { border-color: #e2453c; box-shadow: 0 4px 0 #e2453c; }
+  .sp { flex: 1; }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 18px; padding: 4px 22px 22px; height: calc(900px - 76px); }
+  .scene { position: relative; border: 3px solid var(--ink); border-radius: 26px; overflow: hidden; box-shadow: 0 6px 0 var(--ink); }
+  .scene svg { display: block; width: 100%; height: 100%; }
+  .meter { position: absolute; left: 18px; top: 16px; background: var(--ink); color: #fff; font: 700 15px/1 Fredoka; padding: 10px 16px; border-radius: 999px; }
+
+  /* right column: the squad chat runs the full height, the answer area sits under it */
+  .side { display: grid; grid-template-rows: minmax(0, 1fr) auto; border: 3px solid var(--ink); border-radius: 26px; overflow: hidden; background: var(--cream); box-shadow: 0 6px 0 var(--ink); }
+  .chat { padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; justify-content: flex-end; }
+  .chat h3 { margin: 0 0 auto; font: 700 21px/1.1 Fredoka; }
+  .chat h3 small { display: block; font: 600 13px Figtree; color: var(--muted); margin-top: 4px; }
+  .msg { display: flex; gap: 10px; align-items: flex-end; }
+  .msg .av { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--ink); }
+  .bub { border: 2px solid var(--ink); border-radius: 16px; background: #fff; padding: 9px 13px; font: 500 15px/1.4 Figtree; }
+  .bub b.n { display: block; font: 700 12px Figtree; color: var(--muted); margin-bottom: 2px; }
+  .bub .plus { display: inline-block; margin-top: 6px; font: 700 12px Figtree; background: var(--yel); border: 2px solid var(--ink); border-radius: 999px; padding: 2px 9px; }
+  .msg.flick .bub { background: #fff6d6; border-color: #e4b62b; }
+  .msg.me { flex-direction: row-reverse; }
+  .msg.me .bub { background: #3d7bf5; color: #fff; border-color: #2a5fc9; }
+  .msg.me .bub b.n { color: #dce8ff; }
+  .ans { border-top: 3px solid var(--ink); background: #fff; padding: 14px 16px 16px; display: grid; gap: 10px; }
+  .ans .k { font: 800 12px/1 Figtree; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips span { font: 700 13px Figtree; border: 2px solid #d5dbe6; border-radius: 999px; padding: 6px 10px; background: #fff; }
+  .row { display: flex; gap: 8px; }
+  .row .in { flex: 1; border: 2px solid var(--ink); border-radius: 14px; padding: 12px 14px; font: 500 15px Figtree; color: var(--muted); }
+  .row .hand { border: 2px solid var(--ink); background: var(--yel); border-radius: 14px; padding: 0 14px; display: grid; place-items: center; font: 700 15px Fredoka; box-shadow: 0 3px 0 var(--ink); }
+  .row .talk { border: 2px solid var(--ink); background: #3d7bf5; color: #fff; border-radius: 14px; padding: 0 16px; display: grid; place-items: center; font: 700 15px Fredoka; box-shadow: 0 3px 0 var(--ink); white-space: nowrap; }
+  .row .send { width: 48px; border-radius: 14px; background: var(--ink); color: var(--yel); display: grid; place-items: center; font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="pill">‹ Leave</span>
+  <span class="pill dark"><b>2</b> Give your reason <small>round 2 of 5</small></span>
+  <span class="sp"></span>
+  <span class="pill">⚡ 5 of 6 to climb</span>
+  <span class="pill">◯ 29:23</span>
+  <span class="pill red">🚩 Tell a grown-up</span>
+  <span class="pill">···</span>
+</div>
+<div class="main">
+  <div class="scene">
+    <svg viewBox="0 0 920 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <!-- one warm wall, one wooden floor, one big round rug -->
+      <rect width="920" height="800" fill="#fdf3e1"/>
+      <rect y="330" width="920" height="470" fill="#efd9b8"/>
+      <line x1="0" y1="330" x2="920" y2="330" stroke="#172140" stroke-width="3"/>
+      <ellipse cx="460" cy="600" rx="420" ry="190" fill="#ffe6ee"/>
+      <ellipse cx="460" cy="600" rx="380" ry="160" fill="none" stroke="#ffc6d6" stroke-width="6" stroke-dasharray="2 16" stroke-linecap="round"/>
+      <!-- a round window, a plant and a shelf: just enough to feel like a room -->
+      <circle cx="96" cy="150" r="58" fill="#cdeafc" stroke="#172140" stroke-width="3"/>
+      <line x1="96" y1="92" x2="96" y2="208" stroke="#172140" stroke-width="3"/><line x1="38" y1="150" x2="154" y2="150" stroke="#172140" stroke-width="3"/>
+      <rect x="770" y="190" width="110" height="12" rx="4" fill="#c99868" stroke="#172140" stroke-width="2.5"/>
+      <rect x="782" y="156" width="16" height="34" rx="3" fill="#7fb2ff" stroke="#172140" stroke-width="2"/><rect x="800" y="164" width="16" height="26" rx="3" fill="#ffc93c" stroke="#172140" stroke-width="2"/><rect x="818" y="150" width="16" height="40" rx="3" fill="#ff8fb8" stroke="#172140" stroke-width="2"/>
+      <path d="M836 300 l 8 30 h 28 l 8 -30 z" fill="#ffa06b" stroke="#172140" stroke-width="2.5"/>
+      <g fill="#6cc26a" stroke="#172140" stroke-width="2"><path d="M858 300 c -30 -20 -34 -50 -26 -64 c 18 10 26 36 26 64z"/><path d="M858 300 c 24 -26 44 -32 54 -28 c -6 18 -30 28 -54 28z"/><path d="M858 300 c 0 -40 8 -60 16 -66 c 8 16 0 44 -16 66z"/></g>
+
+      <!-- the question on a cream board -->
+      <rect x="220" y="40" width="480" height="104" rx="18" fill="#fffaf0" stroke="#172140" stroke-width="3"/>
+      <text x="460" y="78" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="13" letter-spacing="1.5" fill="#8a6a35">TODAY’S QUESTION</text>
+      <text x="460" y="116" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="30" fill="#172140">Should homework be banned?</text>
+
+      <!-- Flick on a little stool, front and centre -->
+      <rect x="430" y="236" width="60" height="16" rx="6" fill="#ffc93c" stroke="#172140" stroke-width="2.5"/>
+      <line x1="440" y1="252" x2="436" y2="276" stroke="#172140" stroke-width="3"/><line x1="480" y1="252" x2="484" y2="276" stroke="#172140" stroke-width="3"/>
+      <image href="../assets/flick-icon.svg" x="432" y="176" width="56" height="60"/>
+
+      <g id="plats"></g>
+      <script>
+        // rows of the Ladder: 1, 2, 3, 4, each kid on a bean bag in their own colour
+        const kids = [
+          ['Kavya', '#8ee05a', 460, 360, 9], ['You', '#ff8fb8', 296, 470, 5, 'me'], ['Hugo', '#7fb2ff', 624, 470, 6],
+          ['Aiko', '#c9a7ff', 240, 590, 4], ['Bea', '#ffd23f', 460, 590, 4, 'talk'], ['Tariq', '#ffa06b', 680, 590, 3],
+          ['Nia', '#ff9fb0', 130, 715, 2], ['Remy', '#6fd6c4', 350, 715, 2], ['Lina', '#ffb84d', 570, 715, 1], ['Jude', '#9fd36b', 790, 715, 0]];
+        const bag = ['#5b8def', '#ff7a59', '#2fb38a', '#a77bf0', '#f2a93b'];
+        const NS = 'http://www.w3.org/2000/svg', g = document.getElementById('plats');
+        const el = (t, a, p = g) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+        kids.forEach(([n, c, x, y, sp, f], i) => {
+          const k = el('g', {});
+          if (f === 'talk') el('circle', { cx: x, cy: y - 30, r: 70, fill: 'url(#glow)' }, k);
+          const b = f === 'me' ? '#ffc93c' : bag[i % bag.length];
+          // the bean bag: a soft blob with a dent where the buddy sits
+          el('ellipse', { cx: x, cy: y + 26, rx: 64, ry: 10, fill: '#172140', opacity: .12 }, k);
+          el('path', { d: `M${x - 60} ${y + 18} C ${x - 70} ${y - 20} ${x - 40} ${y - 30} ${x} ${y - 14} C ${x + 40} ${y - 30} ${x + 70} ${y - 20} ${x + 60} ${y + 18} C ${x + 40} ${y + 32} ${x - 40} ${y + 32} ${x - 60} ${y + 18} Z`, fill: b, stroke: '#172140', 'stroke-width': 2.5 }, k);
+          el('path', { d: `M${x - 34} ${y + 4} q 10 6 18 0`, fill: 'none', stroke: '#fff', 'stroke-width': 2.5, opacity: .45, 'stroke-linecap': 'round' }, k);
+          // the buddy sinking into it
+          el('circle', { cx: x, cy: y - 34, r: 30, fill: c, stroke: f === 'me' ? '#ffc93c' : '#172140', 'stroke-width': f === 'me' ? 5 : 3 }, k);
+          el('circle', { cx: x - 10, cy: y - 38, r: 6.5, fill: '#fff', stroke: '#172140', 'stroke-width': 2 }, k);
+          el('circle', { cx: x + 10, cy: y - 38, r: 6.5, fill: '#fff', stroke: '#172140', 'stroke-width': 2 }, k);
+          el('circle', { cx: x - 9, cy: y - 37, r: 3, fill: '#172140' }, k); el('circle', { cx: x + 11, cy: y - 37, r: 3, fill: '#172140' }, k);
+          el('path', { d: f === 'talk' ? `M${x - 9} ${y - 25} q 9 12 18 0 z` : `M${x - 8} ${y - 25} q 8 8 16 0`, fill: f === 'talk' ? '#172140' : 'none', stroke: '#172140', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, k);
+          // name and Sparks in one tag under the bag
+          const w = n.length * 9 + 74;
+          el('rect', { x: x - w / 2, y: y + 30, width: w, height: 28, rx: 14, fill: f === 'me' ? '#ffc93c' : '#fff', stroke: '#172140', 'stroke-width': 2 }, k);
+          const t = el('text', { x: x - w / 2 + 12, y: y + 49, 'font-family': 'Fredoka', 'font-weight': 700, 'font-size': 15, fill: '#172140' }, k); t.textContent = n;
+          el('rect', { x: x + w / 2 - 50, y: y + 33, width: 46, height: 22, rx: 11, fill: '#172140' }, k);
+          const z = el('text', { x: x + w / 2 - 27, y: y + 49, 'text-anchor': 'middle', 'font-family': 'Fredoka', 'font-weight': 700, 'font-size': 14, fill: '#ffc93c' }, k); z.textContent = '⚡' + sp;
+        });
+        // the speaker's line, above their buddy
+        const B = el('g', {});
+        el('rect', { x: 360, y: 488, width: 200, height: 46, rx: 14, fill: '#fff', stroke: '#172140', 'stroke-width': 2.5 }, B);
+        el('path', { d: 'M452 533 l 8 10 l 8 -10', fill: '#fff', stroke: '#172140', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, B);
+        el('rect', { x: 450, y: 528, width: 20, height: 6, fill: '#fff' }, B);
+        const t1 = el('text', { x: 374, y: 507, 'font-family': 'Figtree', 'font-weight': 700, 'font-size': 13, fill: '#172140' }, B); t1.textContent = 'No, because you forget';
+        const t2 = el('text', { x: 374, y: 525, 'font-family': 'Figtree', 'font-weight': 700, 'font-size': 13, fill: '#172140' }, B); t2.textContent = 'things otherwise…';
+      </script>
+    </svg>
+  </div>
+
+  <div class="side">
+    <div class="chat">
+      <h3>💬 Squad chat <small>Orion squad · with Grace</small></h3>
+      <div class="msg"><span class="av" style="background:#ffa06b"></span><div class="bub"><b class="n">Tariq</b>No, because practising helps you remember. For example, my spelling got better.<br><span class="plus">+3 ⚡</span></div></div>
+      <div class="msg"><span class="av" style="background:#9fd36b"></span><div class="bub"><b class="n">Jude</b>Yes, because it’s boring.</div></div>
+      <div class="msg flick"><span class="av" style="background:#ffd23f"></span><div class="bub"><b class="n">Flick</b>Jude, what makes it boring for you? Can you give an example?</div></div>
+      <div class="msg"><span class="av" style="background:#ffd23f"></span><div class="bub"><b class="n">Bea</b>No, because you forget things otherwise. My cousin forgot his times tables last summer.<br><span class="plus">+3 ⚡</span></div></div>
+      <div class="msg me"><span class="av" style="background:#ff8fb8"></span><div class="bub"><b class="n">You</b>Yes, because kids need time to play.<br><span class="plus" style="color:#172140">+1 ⚡</span></div></div>
+    </div>
+    <div class="ans">
+      <span class="k">Round 2 · Give your reason</span>
+      <div class="chips"><span>I think …, because …</span><span>I agree with …, because …</span><span>I see it differently: …</span><span>What’s your evidence?</span></div>
+      <div class="row"><span class="talk">🎙️ Hold to talk</span><span class="hand">✋</span><span class="in">Or type: yes, because…</span><span class="send">➤</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

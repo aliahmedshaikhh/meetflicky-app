@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Season strip: options A and B (mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #172140; --yel: #ffc93c; --sand: #fff3d1; --band: #d6ebff; --muted: #4a5266; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Figtree, system-ui, sans-serif; color: var(--ink); background: #fff; }
+  .opt { background: var(--band); padding: 40px 80px 64px; }
+  .opt + .opt { border-top: 6px solid #fff; }
+  .tag { display: inline-block; font: 800 13px/1 Figtree; letter-spacing: .04em; text-transform: uppercase; background: var(--ink); color: #fff; padding: 7px 12px; border-radius: 999px; margin-bottom: 28px; }
+  /* a hint of the five round cards above, so the strip is seen in place */
+  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-bottom: 44px; }
+  .cards div { height: 70px; border-radius: 0 0 18px 18px; border: 2px solid var(--ink); border-top: 0; background: #fffbf0; opacity: .55; }
+  .link { font: 600 18px/1.3 Figtree; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--ink); padding-bottom: 2px; white-space: nowrap; }
+  .link::after { content: " →"; }
+
+  /* A: the Season track */
+  .a__line { font: 600 22px/1.4 Figtree; margin: 0 0 30px; max-width: 60ch; }
+  .a__line b { font-weight: 800; }
+  .track { position: relative; height: 92px; margin: 0 6px; }
+  .track__rail { position: absolute; left: 0; right: 44px; top: 54px; height: 4px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--ink) 0 10px, transparent 10px 18px); opacity: .35; }
+  .track__done { position: absolute; left: 0; top: 54px; height: 4px; border-radius: 4px; background: var(--ink); width: calc((100% - 44px) * 2 / 11); }
+  .wk { position: absolute; top: 46px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); }
+  .wk.done { background: var(--yel); }
+  .wk span { position: absolute; top: 28px; left: 50%; transform: translateX(-50%); font: 700 13px/1 Figtree; color: var(--muted); white-space: nowrap; }
+  .trophy { position: absolute; right: 0; top: 30px; width: 52px; height: 52px; border-radius: 50%; background: var(--yel); border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); display: grid; place-items: center; font-size: 26px; }
+  .trophy span { position: absolute; top: 62px; font: 800 13px/1 Figtree; color: var(--ink); }
+  .flick { position: absolute; top: -6px; width: 46px; margin-left: -23px; }
+  .a__foot { display: flex; justify-content: flex-end; margin-top: 34px; }
+
+  /* B: two fact cards and a link */
+  .b { display: flex; gap: 20px; align-items: stretch; }
+  .fact { flex: 1; display: flex; gap: 18px; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 0 5px 0 var(--ink); padding: 20px 22px; }
+  .fact__n { flex: none; width: 74px; height: 74px; border-radius: 16px; background: var(--yel); border: 2px solid var(--ink); display: grid; place-items: center; font: 800 38px/1 'Bricolage Grotesque'; }
+  .fact__n.blue { background: #7fb2ff; }
+  .fact h3 { margin: 0 0 4px; font: 800 22px/1.2 'Bricolage Grotesque'; }
+  .fact p { margin: 0; font: 500 16px/1.4 Figtree; color: var(--muted); }
+  .b__more { flex: none; display: flex; align-items: center; padding: 0 12px; }
+</style>
+</head>
+<body>
+
+<section class="opt">
+  <span class="tag">Option A · Season track</span>
+  <div class="cards"><div></div><div></div><div></div><div></div><div></div></div>
+  <p class="a__line"><b>One Season: 12 weeks, ending in a finale.</b> Flick scores Logic and Character every week.</p>
+  <div class="track" aria-hidden="true">
+    <div class="track__rail"></div><div class="track__done"></div>
+    <!-- 11 week dots, then the finale trophy as week 12; Flick stands on week 3 and would hop along on scroll -->
+    <script>
+      const t = document.currentScript.parentElement;
+      for (let i = 0; i < 11; i++) {
+        const d = document.createElement('i'); d.className = 'wk' + (i < 3 ? ' done' : '');
+        d.style.left = `calc((100% - 44px) * ${i} / 11)`;
+        if ([0, 3, 7].includes(i)) d.innerHTML = `<span>Week ${i + 1}</span>`;
+        t.appendChild(d);
+      }
+      const f = document.createElement('img'); f.className = 'flick'; f.src = '../assets/flick-icon.svg'; f.alt = '';
+      f.style.left = 'calc((100% - 44px) * 2 / 11)'; t.appendChild(f);
+    </script>
+    <div class="trophy">🏆<span>Finale</span></div>
+  </div>
+  <div class="a__foot"><a class="link" href="#">Everything in Flicky</a></div>
+</section>
+
+<section class="opt">
+  <span class="tag">Option B · Two fact cards</span>
+  <div class="cards"><div></div><div></div><div></div><div></div><div></div></div>
+  <div class="b">
+    <div class="fact"><span class="fact__n">12</span><div><h3>weeks in a Season</h3><p>Twice a week, ending in a finale with the top kids from every squad</p></div></div>
+    <div class="fact"><span class="fact__n blue">2</span><div><h3>scores every week</h3><p>Logic for how they reason, Character for how they treat others</p></div></div>
+    <div class="b__more"><a class="link" href="#">Everything in Flicky</a></div>
+  </div>
+</section>
+
+</body>
+</html>

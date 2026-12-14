@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-look="bright">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../js/flicky/i18n.js"></script>
+<title>Get started · Flicky</title>
+<meta name="description" content="Flicky onboarding prototype. Made-up data.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fffbf0">
+<link rel="icon" href="../assets/flick-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@600;700;800;900&family=Fredoka:wght@600;700&family=Alfa+Slab+One&family=Big+Shoulders+Display:wght@900&family=Bungee&family=Bowlby+One+SC&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/flicky-shared.css">
+<link rel="stylesheet" href="../css/flick.css">
+<link rel="stylesheet" href="../student/student.css?v=6">
+<link rel="stylesheet" href="../parent/parent.css?v=3">
+<link rel="stylesheet" href="onboarding.css?v=8">
+</head>
+<body class="parent onb">
+<a class="skip" href="#step" data-i18n>Skip to content</a>
+<header class="onb-top">
+  <button type="button" class="icon-btn" data-act="back" aria-label="Back" data-i18n-attr="aria-label"><svg class="i flip-rtl" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+  <a class="onb-logo" href="#signin" aria-label="Flicky sign-in" data-i18n-attr="aria-label"><img src="../assets/flick-icon.svg" alt="" width="34" height="34"><b>flicky</b></a>
+  <div class="onb-bar" role="progressbar" aria-label="Progress" data-i18n-attr="aria-label" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  <span class="onb-count"></span>
+  <span class="onb-lang" data-lang-slot></span>
+</header>
+<main id="step" tabindex="-1"></main>
+<footer class="onb-foot"></footer>
+<div class="scrim" data-close></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1" inert></div>
+<div class="toast" role="status" aria-live="polite"></div>
+<div class="confetti" aria-hidden="true"></div>
+<script src="../js/flicky/api.js"></script>
+<!-- mock backend: the real adapter replaces these lines -->
+<script src="../mock/seed.js"></script>
+<script src="../mock/adapter.js"></script>
+<script src="../mock/live-engine.js"></script>
+<script src="../mock/live.js"></script>
+<script src="../mock/account.js?v=5"></script>
+<script src="../mock/onboarding.js?v=4"></script>
+<!-- /mock -->
+<script src="../student/flick-art.js?v=1"></script>
+<script src="../student/kids-shared.js?v=3"></script>
+<script src="../account/shared.js?v=1"></script>
+<script src="onboarding.js?v=13"></script>
+</body>
+</html>

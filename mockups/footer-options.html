@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flicky footer options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/flick.css?v=38">
+<style>
+  :root { --ink: #172140; --yel: #ffc93c; --yel-d: #d99a00; --paper: #fffbf0; --muted: #b9bfd6; --fd: 'Bricolage Grotesque', sans-serif; --ft: 'Figtree', sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ece6d4; font-family: var(--ft); color: var(--ink); }
+  .fl { display: block; width: 100%; height: 100%; } .fl svg { width: 100%; height: 100%; overflow: visible; }
+  .label { max-width: 1280px; margin: 0 auto; padding: 56px 40px 18px; display: flex; gap: 14px; align-items: baseline; }
+  .label b { background: var(--ink); color: #fff; border-radius: 99px; padding: 6px 12px; font: 800 14px/1 var(--ft); }
+  .label h2 { margin: 0; font: 800 28px/1.1 var(--fd); letter-spacing: -.02em; }
+  .label p { margin: 0; color: #5b6378; font-size: 16px; }
+  .above { height: 70px; background: #ece3ff; }
+  footer { background: var(--ink); color: #fff; position: relative; }
+  .w { max-width: 1280px; margin: 0 auto; padding: 72px 40px 36px; }
+  .cta { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .cta h3 { margin: 0; font: 800 clamp(34px, 4vw, 52px)/1 var(--fd); letter-spacing: -.03em; }
+  .cta p { margin: 10px 0 0; color: var(--muted); font-size: 17px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--yel); color: var(--ink); border: 2px solid #fff; border-radius: 99px; padding: 14px 24px; font: 800 16px/1 var(--ft); text-decoration: none; box-shadow: 0 4px 0 #fff; transition: transform .1s, box-shadow .1s; cursor: pointer; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #fff; }
+  .links { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 24px; margin-top: 56px; padding-top: 32px; border-top: 1px solid #2e3a5e; font-size: 15px; }
+  .links h4 { margin: 0 0 12px; font: 700 14px/1 var(--ft); color: var(--muted); }
+  .links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .links a { color: #fff; text-decoration: none; }
+  .legal { margin-top: 32px; color: var(--muted); font-size: 14px; }
+
+  /* ---------- 1. Flick on the wordmark ---------- */
+  .word { position: relative; margin: 110px 0 0; font: 800 clamp(120px, 21vw, 290px)/.8 var(--fd); letter-spacing: -.05em; color: #fff; display: flex; user-select: none; }
+  .word span { display: inline-block; transition: transform .3s cubic-bezier(.3,1.8,.5,1), color .2s; transform-origin: 50% 100%; }
+  .word span:hover { transform: translateY(-14%) rotate(-6deg); color: var(--yel); }
+  .word span:nth-child(2):hover { transform: translateY(-10%) rotate(5deg); }
+  .word span.wob { animation: wob 3.6s ease-in-out infinite; }
+  @keyframes wob { 0%, 80%, 100% { transform: none; } 86% { transform: rotate(-5deg) translateY(-6%); } 92% { transform: rotate(4deg); } }
+  .perch { position: absolute; width: 150px; height: 173px; bottom: 57%; pointer-events: none; }
+  .perch > span { position: absolute; inset: 0; transition: opacity .15s; } .perch > span + span { opacity: 0; }
+  .o1.is-cheer .perch > span { opacity: 0; } .o1.is-cheer .perch > span + span { opacity: 1; }
+
+  /* ---------- 2. the front seat ---------- */
+  .seats { margin-top: 44px; background: #fbf3dc; background-image: linear-gradient(#efe4c4 1px, transparent 1px), linear-gradient(90deg, #efe4c4 1px, transparent 1px); background-size: 28px 28px; border-radius: 24px; padding: 30px; color: var(--ink); display: grid; gap: 22px; justify-items: center; }
+  .board { background: #2f6b4f; border: 7px solid #b07a42; border-radius: 12px; color: #fff; font: 800 22px/1.2 var(--fd); padding: 14px 30px; }
+  .rowk { display: flex; gap: 22px; align-items: end; }
+  .d { width: 84px; height: 66px; position: relative; display: grid; justify-items: center; }
+  .d::before { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 32px; background: #e2b778; border: 3px solid var(--ink); border-radius: 9px; }
+  .d i { position: relative; z-index: 1; width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--ink); background: var(--c); font: 800 15px/32px var(--fd); font-style: normal; text-align: center; }
+  .front { width: 150px; height: 110px; border: 0; background: none; cursor: pointer; display: grid; justify-items: center; align-content: end; position: relative; font-family: inherit; }
+  .front::before { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 48px; background: var(--yel); border: 3px solid var(--ink); border-radius: 12px; box-shadow: 0 0 0 0 #ffd766; animation: glow 1.8s ease-in-out infinite; }
+  @keyframes glow { 50% { box-shadow: 0 0 34px 8px #ffd766; } }
+  .front b { position: relative; z-index: 1; font: 800 18px/1 var(--fd); color: var(--ink); margin-bottom: 14px; }
+  .front .ghost { position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 50%; border: 3px dashed var(--ink); background: #fff8; margin-bottom: 6px; display: grid; place-items: center; font-size: 22px; transition: transform .3s cubic-bezier(.3,1.8,.5,1); }
+  .front:hover .ghost { transform: translateY(-8px) scale(1.1); background: #ff8fb8; border-style: solid; }
+  .seats small { font: 700 14px/1 var(--ft); color: #5b6378; }
+
+  /* ---------- 3. points recap ---------- */
+  .recap { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { border-radius: 24px; padding: 28px; display: flex; gap: 22px; align-items: center; }
+  .card--yes { background: var(--yel); color: var(--ink); box-shadow: 0 6px 0 #fff; }
+  .card--no { background: #24305a; color: #fff; border: 2px dashed #3d4a78; }
+  .card .f { width: 120px; height: 138px; flex: none; position: relative; }
+  .card .num { position: absolute; top: -18px; right: -18px; background: var(--ink); color: #fff; border: 3px solid #fff; border-radius: 99px; padding: 8px 12px; font: 800 22px/1 var(--fd); transform: rotate(8deg); animation: bob 2s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: rotate(8deg) translateY(-6px); } }
+  .card h5 { margin: 0 0 6px; font: 800 28px/1.1 var(--fd); letter-spacing: -.02em; }
+  .card p { margin: 0 0 14px; font-size: 16px; line-height: 1.4; }
+  .card .tag { display: inline-block; font: 800 12px/1 var(--ft); letter-spacing: .05em; text-transform: uppercase; opacity: .7; margin-bottom: 10px; }
+  .card--no a { color: var(--yel); font-weight: 800; }
+
+  /* ---------- 4. wavy edge + sticker links ---------- */
+  .o4 { margin-top: 0; }
+  .o4::before { content: ""; position: absolute; left: 0; right: 0; top: -23px; height: 24px; background: var(--ink);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 22'%3E%3Cpath d='M0 22V11C10 11 10 0 20 0s10 11 20 11 10-11 20-11 10 11 20 11v11z'/%3E%3C/svg%3E") 0 0 / 80px 24px repeat-x;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 22'%3E%3Cpath d='M0 22V11C10 11 10 0 20 0s10 11 20 11 10-11 20-11 10 11 20 11v11z'/%3E%3C/svg%3E") 0 0 / 80px 24px repeat-x; }
+  .stick h4 { display: inline-block; background: var(--st); color: var(--ink); border: 2px solid #fff; border-radius: 10px; padding: 7px 10px; transform: rotate(var(--r)); box-shadow: 0 3px 0 #fff; }
+  .stick a { display: inline-block; transition: transform .15s; } .stick a:hover { transform: translateX(4px); color: var(--yel); }
+  .note { max-width: 1280px; margin: 0 auto; padding: 16px 40px 0; color: #5b6378; font-size: 14px; }
+  @media (max-width: 800px) { .w, .label { padding-left: 18px; padding-right: 18px; } .cta { flex-direction: column; align-items: flex-start; } .links { grid-template-columns: 1fr 1fr; } .recap { grid-template-columns: 1fr; } .perch { width: 90px; height: 104px; } .rowk { gap: 10px; } .d { width: 60px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- shared link block, repeated in each option -->
+<template id="links"><div class="links"><div><p style="margin:0;font:700 18px/1.3 var(--fd)">A live thinking club for kids 8–16.</p></div><div><h4>How it works</h4><ul><li><a href="#">A session</a></li><li><a href="#">12 weeks</a></li></ul></div><div><h4>Parents &amp; schools</h4><ul><li><a href="#">Reports</a></li><li><a href="#">Facilitator sign-in</a></li></ul></div><div><h4>Pricing</h4><ul><li><a href="#">Plans</a></li><li><a href="#">Your account</a></li></ul></div><div><h4>Questions</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li></ul></div></div><p class="legal">© 2026 Flicky</p></template>
+
+<div class="label"><b>1</b><div><h2>Flick on the big wordmark</h2><p>Hover the letters. Hover the button and Flick cheers.</p></div></div>
+<div class="above"></div>
+<footer class="o1"><div class="w">
+  <div class="cta"><div><h3>Try a session free today</h3><p>1 free day, no card needed, nothing renews by itself.</p></div><a class="btn" href="#">Start free trial →</a></div>
+  <div class="word" aria-hidden="true"><span>f</span><span>l</span><span class="wob">i</span><span>c</span><span>k</span><span>y</span><span class="perch" id="perch"><span data-pose="idle"></span><span data-pose="cheer"></span></span></div>
+  <div data-links></div>
+</div></footer>
+
+<div class="label"><b>2</b><div><h2>Your seat’s waiting</h2><p>The classroom one last time, with an empty front seat for you.</p></div></div>
+<div class="above"></div>
+<footer><div class="w">
+  <div class="cta"><div><h3>Your seat’s waiting</h3><p>1 free day, no card needed, nothing renews by itself.</p></div></div>
+  <div class="seats">
+    <div class="board">Your first question is ready</div>
+    <button class="front" type="button"><span class="ghost">?</span><b>You</b></button>
+    <div class="rowk"><span class="d"><i style="--c:#c9a7ff">A</i></span><span class="d"><i style="--c:#7fb2ff">H</i></span><span class="d"><i style="--c:#8ee05a">K</i></span><span class="d"><i style="--c:#ffd23f">B</i></span><span class="d"><i style="--c:#ffa36b">T</i></span></div>
+    <small>Tap the front seat to start your free day</small>
+  </div>
+  <div data-links></div>
+</div></footer>
+
+<div class="label"><b>3</b><div><h2>Your points recap</h2><p>Left: if you played on the page. Right: if you didn’t.</p></div></div>
+<div class="above"></div>
+<footer><div class="w">
+  <div class="cta"><div><h3>Try a session free today</h3><p>1 free day, no card needed, nothing renews by itself.</p></div><a class="btn" href="#">Start free trial →</a></div>
+  <div class="recap">
+    <div class="card card--yes"><div class="f"><div data-pose="cheer"></div><span class="num">6 ⚡</span></div><div><span class="tag">If you played</span><h5>You earned 6 ⚡ on this page</h5><p>That was one round and a quiz. Kids earn them for real, live, twice a week.</p><a class="btn" href="#" style="border-color:var(--ink);box-shadow:0 4px 0 var(--ink)">Keep earning →</a></div></div>
+    <div class="card card--no"><div class="f"><div data-pose="wink"></div></div><div><span class="tag">If you didn’t</span><h5>No ⚡ yet</h5><p>Flick’s round at the top takes about a minute. Want to try it?</p><a href="#">Play a round ↑</a></div></div>
+  </div>
+  <div data-links></div>
+</div></footer>
+
+<div class="label"><b>4</b><div><h2>Wavy edge and sticker links</h2><p>Matches the coloured sections above it. Lilac here is the Questions section.</p></div></div>
+<div class="above" style="height:90px"></div>
+<footer class="o4"><div class="w">
+  <div class="cta"><div><h3>Try a session free today</h3><p>1 free day, no card needed, nothing renews by itself.</p></div><a class="btn" href="#">Start free trial →</a></div>
+  <div class="links stick"><div><p style="margin:0;font:700 18px/1.3 var(--fd)">A live thinking club for kids 8–16.</p></div><div><h4 style="--st:#c8f0a8;--r:-3deg">🌱 How it works</h4><ul><li><a href="#">A session</a></li><li><a href="#">12 weeks</a></li></ul></div><div><h4 style="--st:#ffd6e5;--r:2deg">👋 Parents &amp; schools</h4><ul><li><a href="#">Reports</a></li><li><a href="#">Facilitator sign-in</a></li></ul></div><div><h4 style="--st:#ffe58f;--r:-2deg">🎁 Pricing</h4><ul><li><a href="#">Plans</a></li><li><a href="#">Your account</a></li></ul></div><div><h4 style="--st:#ece3ff;--r:3deg">💬 Questions</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li></ul></div></div>
+  <p class="legal">© 2026 Flicky</p>
+</div></footer>
+<p class="note">Mockups only. These can be combined, for example 1 + 3 + 4.</p>
+<div style="height:60px"></div>
+
+<script src="../js/flick-poses.js?v=2"></script>
+<script>
+  document.querySelectorAll('[data-pose]').forEach(function (el) { el.innerHTML = (window.FLICK || {})[el.dataset.pose] || ''; });
+  var t = document.getElementById('links').innerHTML;
+  document.querySelectorAll('[data-links]').forEach(function (el) { el.outerHTML = t; });
+  // Flick sits on top of the "y"
+  function place() { var w = document.querySelector('.o1 .word'), y = w.children[5], p = document.getElementById('perch'); p.style.left = (y.offsetLeft + y.offsetWidth / 2 - p.offsetWidth / 2) + 'px'; }
+  place(); addEventListener('resize', place); document.fonts && document.fonts.ready.then(place);
+  var o1 = document.querySelector('.o1'), b = o1.querySelector('.btn');
+  b.addEventListener('mouseenter', function () { o1.classList.add('is-cheer'); }); b.addEventListener('mouseleave', function () { o1.classList.remove('is-cheer'); });
+</script>
+</body>
+</html>

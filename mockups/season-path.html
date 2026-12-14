@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flicky mockup: the Season as one path</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #172140; --paper: #fffaee; --yel: #ffc93c; --pink: #ff8fb8; --blue: #7fb2ff; --orange: #ffa36b; --font-display: 'Bricolage Grotesque', system-ui, sans-serif; --font-text: 'Figtree', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-text); }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 56px 40px; }
+.path { background: #fff; border: 2px solid var(--ink); border-radius: 24px; box-shadow: 0 6px 0 var(--ink); padding: 28px 28px 30px; }
+.path svg { display: block; width: 100%; height: auto; }
+.path .tall { display: none; }
+.t { font-family: var(--font-text); fill: var(--ink); }
+.wk { font: 600 13px var(--font-text); fill: #6b7184; }
+.legend { list-style: none; margin: 26px 0 0; padding: 22px 0 0; border-top: 2px dashed #e6dfcc; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.legend li { display: flex; gap: 12px; align-items: flex-start; }
+.legend li div { display: grid; gap: 4px; }
+.legend svg { width: 34px; height: 34px; flex: none; }
+.legend b { font: 700 19px/1.2 var(--font-display); }
+.legend span { font: 400 15px/1.45 var(--font-text); color: #4a5266; }
+.note { margin: 28px 0 0; font: 500 14px/1.4 var(--font-text); color: #6b7184; }
+@media (max-width: 760px) {
+  .wrap { padding: 32px 16px; }
+  .path { padding: 18px 16px 22px; }
+  .path .wide { display: none; } .path .tall { display: block; }
+  .legend { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  .legend li { flex-direction: column; gap: 8px; }
+  .legend b { font-size: 17px; } .legend span { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="path">
+
+    <!-- desktop: the Season climbs left to right, Week 1 to the finale -->
+    <svg class="wide" viewBox="0 0 1000 250" role="img" aria-label="A Season: Maya climbs the Ladder from Week 1 to the finale, earning badges and keeping a practice streak">
+      <defs>
+        <path id="flame" d="M0 -14 C3 -8 8 -5 8 2 A8 8 0 0 1 -8 2 C-8 -3 -5 -5 -4 -9 C-2 -6 -1 -5 0 -4 C0 -8 -1 -11 0 -14 Z"/>
+        <g id="dot"><circle r="7" fill="#fff" stroke="#172140" stroke-width="3"/></g>
+      </defs>
+      <!-- the staircase -->
+      <path d="M40 210 H250 V160 H460 V110 H670 V60 H900 V226 H40 Z" fill="#fff4d6"/>
+      <path d="M40 210 H250 V160 H460 V110 H670 V60 H900" fill="none" stroke="#172140" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- sessions (dots) and daily practice (flames) along each step -->
+      <g fill="#ffa36b" stroke="#172140" stroke-width="2.2" stroke-linejoin="round">
+        <use href="#dot" x="70" y="210" fill="none"/><use href="#flame" x="100" y="200"/><use href="#flame" x="124" y="200"/><use href="#dot" x="154" y="210"/><use href="#flame" x="184" y="200"/><use href="#flame" x="208" y="200"/>
+        <use href="#dot" x="282" y="160"/><use href="#flame" x="312" y="150"/><use href="#flame" x="336" y="150"/><use href="#dot" x="366" y="160"/><use href="#flame" x="396" y="150"/><use href="#flame" x="420" y="150"/>
+        <use href="#dot" x="492" y="110"/><use href="#flame" x="522" y="100"/><use href="#flame" x="546" y="100"/>
+      </g>
+      <!-- the steps still ahead: faded -->
+      <g opacity=".35"><use href="#dot" x="636" y="110"/><use href="#dot" x="702" y="60"/><use href="#dot" x="786" y="60"/></g>
+      <!-- badges stuck on the risers -->
+      <g transform="translate(250 128) rotate(-8)"><circle r="23" fill="#fff" stroke="#172140" stroke-width="3"/><circle r="17" fill="none" stroke="#7fb2ff" stroke-width="5"/><text class="t" text-anchor="middle" y="8" font-size="20">🔎</text></g>
+      <g transform="translate(460 78) rotate(7)"><circle r="23" fill="#fff" stroke="#172140" stroke-width="3"/><circle r="17" fill="none" stroke="#7fb2ff" stroke-width="5"/><text class="t" text-anchor="middle" y="8" font-size="20">🔄</text></g>
+      <!-- Maya, mid-Season -->
+      <g transform="translate(590 84)">
+        <circle r="20" fill="#ff8fb8" stroke="#172140" stroke-width="3.5"/><text class="t" text-anchor="middle" y="7" font-size="18" font-weight="800" font-family="Bricolage Grotesque">M</text>
+        <g transform="translate(0 -40)"><rect x="-34" y="-14" width="68" height="24" rx="12" fill="#172140"/><text text-anchor="middle" y="3" font-size="13" font-weight="700" fill="#fff" font-family="Figtree">Maya</text></g>
+      </g>
+      <!-- the finale -->
+      <g transform="translate(860 8)">
+        <path d="M-22 8 H22 V18 C22 36 12 44 0 44 C-12 44 -22 36 -22 18 Z M-7 44 H7 V50 H14 V54 H-14 V50 H-7 Z" fill="#ffc93c" stroke="#172140" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M-22 14 C-34 14 -34 30 -20 30 M22 14 C34 14 34 30 20 30" fill="none" stroke="#172140" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <!-- weeks -->
+      <text class="wk" x="40" y="244">Week 1</text><text class="wk" x="250" y="244">Week 4</text><text class="wk" x="460" y="244">Week 7</text><text class="wk" x="670" y="244">Week 10</text><text class="wk" x="900" y="244" text-anchor="end">Finale</text>
+    </svg>
+
+    <!-- phone: the same climb, taller -->
+    <svg class="tall" viewBox="0 48 340 290" role="img" aria-label="A Season: Maya climbs the Ladder from Week 1 to the finale, earning badges and keeping a practice streak">
+      <defs>
+        <path id="flame2" d="M0 -12 C2.5 -7 7 -4 7 2 A7 7 0 0 1 -7 2 C-7 -3 -4.5 -4 -3.5 -8 C-2 -5 -1 -4 0 -3.5 C0 -7 -1 -9.5 0 -12 Z"/>
+      </defs>
+      <path d="M10 300 H90 V240 H170 V180 H250 V120 H330 V316 H10 Z" fill="#fff4d6"/>
+      <path d="M10 300 H90 V240 H170 V180 H250 V120 H330" fill="none" stroke="#172140" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="#ffa36b" stroke="#172140" stroke-width="2" stroke-linejoin="round">
+        <circle cx="26" cy="300" r="6" fill="#fff" stroke-width="3"/><use href="#flame2" x="48" y="291"/><use href="#flame2" x="68" y="291"/>
+        <circle cx="106" cy="240" r="6" fill="#fff" stroke-width="3"/><use href="#flame2" x="128" y="231"/><use href="#flame2" x="148" y="231"/>
+      </g>
+      <g opacity=".35"><circle cx="270" cy="120" r="6" fill="#fff" stroke="#172140" stroke-width="3"/></g>
+      <g transform="translate(90 206) rotate(-8)"><circle r="19" fill="#fff" stroke="#172140" stroke-width="3"/><circle r="14" fill="none" stroke="#7fb2ff" stroke-width="4"/><text class="t" text-anchor="middle" y="7" font-size="16">🔎</text></g>
+      <g transform="translate(170 146) rotate(7)"><circle r="19" fill="#fff" stroke="#172140" stroke-width="3"/><circle r="14" fill="none" stroke="#7fb2ff" stroke-width="4"/><text class="t" text-anchor="middle" y="7" font-size="16">🔄</text></g>
+      <g transform="translate(213 158)"><circle r="17" fill="#ff8fb8" stroke="#172140" stroke-width="3"/><text class="t" text-anchor="middle" y="6" font-size="15" font-weight="800" font-family="Bricolage Grotesque">M</text>
+        <g transform="translate(0 -34)"><rect x="-28" y="-12" width="56" height="21" rx="10.5" fill="#172140"/><text text-anchor="middle" y="3" font-size="12" font-weight="700" fill="#fff" font-family="Figtree">Maya</text></g></g>
+      <g transform="translate(300 56)">
+        <path d="M-19 8 H19 V16 C19 31 10 38 0 38 C-10 38 -19 31 -19 16 Z M-6 38 H6 V43 H12 V47 H-12 V43 H-6 Z" fill="#ffc93c" stroke="#172140" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M-19 13 C-29 13 -29 27 -17 27 M19 13 C29 13 29 27 17 27" fill="none" stroke="#172140" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <text class="wk" x="10" y="328" font-size="12">Week 1</text><text class="wk" x="324" y="140" text-anchor="end" font-size="12">Finale</text>
+    </svg>
+
+    <ul class="legend">
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 30 H12 V21 H21 V12 H31" fill="none" stroke="#172140" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="16.5" cy="13" r="5.5" fill="#ff8fb8" stroke="#172140" stroke-width="2.5"/></svg><div><b>The Ladder</b><span>Good reasons move you up. Miss a session and you drop one step at most.</span></div></li>
+      <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="#fff" stroke="#172140" stroke-width="3"/><circle cx="17" cy="17" r="8.5" fill="none" stroke="#7fb2ff" stroke-width="4"/></svg><div><b>Badges</b><span>For thinking habits, not right answers.</span></div></li>
+      <li><svg viewBox="-17 -20 34 34" aria-hidden="true"><path d="M0 -16 C3.5 -9 10 -6 10 2 A10 10 0 0 1 -10 2 C-10 -4 -6 -6 -5 -11 C-2.5 -7 -1 -6 0 -5 C0 -10 -1.5 -13 0 -16 Z" fill="#ffa36b" stroke="#172140" stroke-width="2.6" stroke-linejoin="round"/></svg><div><b>Daily practice</b><span>3–5 minute puzzles keep the streak going between sessions.</span></div></li>
+      <li><svg viewBox="-17 -6 34 34" aria-hidden="true"><path d="M-10 0 H10 V5 C10 13 6 17 0 17 C-6 17 -10 13 -10 5 Z M-3 17 H3 V21 H7 V25 H-7 V21 H-3 Z" fill="#ffc93c" stroke="#172140" stroke-width="2.6" stroke-linejoin="round"/></svg><div><b>The finale</b><span>Top kids from every squad meet at the end of the Season.</span></div></li>
+    </ul>
+  </div>
+  <p class="note">Mockup. Dots are sessions, flames are days of practice between them, faded dots are the weeks still to come.</p>
+</div>
+</body>
+</html>

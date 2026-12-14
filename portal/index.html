@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flicky Admin</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#172140">
+<link rel="icon" href="../assets/flick-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="../js/flicky/i18n.js"></script>
+<link rel="stylesheet" href="../css/flicky-shared.css">
+<link rel="stylesheet" href="portal.css?v=15">
+</head>
+<body>
+<!-- Prototype of the Flicky admin portal. Every name, email and score here is made up. -->
+<div id="signin" class="signin" hidden></div>
+<div class="app" hidden>
+  <aside class="side" aria-label="Admin">
+    <a class="brand" href="#overview"><img src="../assets/flick-icon.svg" alt=""><b>flicky</b><em>Admin</em></a>
+    <nav class="nav" aria-label="Sections"></nav>
+    <div class="side-foot">
+      <span data-lang-slot></span>
+      <div class="me"></div>
+    </div>
+  </aside>
+  <main class="main" id="main">
+    <div class="mob-top"><img src="../assets/flick-icon.svg" alt=""><b>flicky</b><span class="mob-lang" data-lang-slot></span><button type="button" class="icon-btn" data-act="search" data-t-label="searchAll" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" class="icon-btn" data-act="bell" data-t-label="notifs" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="bell-count" hidden></span></button></div>
+    <div class="util"><button type="button" class="util-search" data-act="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-t="searchAll">Search anything</span><kbd>⌘K</kbd></button><span class="util-today today"></span><button type="button" class="icon-btn" data-act="bell" data-t-label="notifs" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="bell-count" hidden></span></button></div>
+    <div id="view"><p class="foot-note" role="status">…</p></div>
+    <div id="proto"></div>
+  </main>
+</div>
+<div class="scrim" data-close></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" tabindex="-1"></aside>
+<div class="toast" role="status" aria-live="polite"></div>
+<div class="cmdk" hidden><div class="cmdk-box" role="dialog" aria-modal="true" aria-label="Search"><label class="cmdk-in"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Search</span><input id="cmdk-q" type="search" autocomplete="off" placeholder="Search anything" role="combobox" aria-expanded="true" aria-controls="cmdk-res"></label><div class="cmdk-res" id="cmdk-res" role="listbox"></div></div></div>
+<div class="bell-pop" hidden role="dialog" aria-label="Notifications"></div>
+<script src="../js/flicky/api.js"></script>
+<!-- mock backend: the real adapter replaces these lines -->
+<script src="../mock/seed.js"></script>
+<script src="../mock/adapter.js"></script>
+<script src="../mock/live-engine.js"></script>
+<script src="../mock/live.js"></script>
+<script src="../mock/onboarding.js?v=2"></script>
+<script src="../mock/account.js"></script>
+<script src="../mock/flick-eval.js"></script>
+<script src="../mock/student.js"></script>
+<script src="../mock/facilitator.js"></script>
+<script src="../mock/portal-seed.js?v=5"></script>
+<script src="../mock/portal.js?v=7"></script>
+<!-- /mock -->
+<script src="portal.js?v=13"></script>
+<script src="portal-ops.js?v=11"></script>
+<script src="portal-biz.js?v=8"></script>
+<script src="portal-plus.js?v=5"></script>
+<script src="portal-p37.js?v=3"></script>
+</body>
+</html>

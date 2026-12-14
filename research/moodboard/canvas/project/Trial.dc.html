@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The trial direction</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:#1e2a44}
+a{color:#1e2a44}a:hover{color:#000}
+button{cursor:pointer;font-family:inherit}button:focus-visible{outline:3px solid #e8b23a;outline-offset:3px}
+@keyframes slam{0%{transform:scale(2.4) rotate(-6deg);opacity:0}55%{transform:scale(.94) rotate(-3deg);opacity:1}100%{transform:scale(1) rotate(-3deg)}}
+@keyframes bang{0%,100%{transform:rotate(0)}40%{transform:rotate(-28deg)}60%{transform:rotate(6deg)}}
+.slam{animation:slam .45s cubic-bezier(.2,1.4,.4,1) both}.bang{animation:bang .5s ease;transform-origin:80% 80%}
+.press{transition:transform .08s}.press:active{transform:translateY(4px)}
+@media (prefers-reduced-motion:reduce){.slam,.bang{animation:none}}
+</style>
+</helmet>
+<div style="width: 1600px; height: 960px; box-sizing: border-box; background: #f5ecd9; display: flex; flex-direction: column">
+  <div style="padding: 56px 64px 40px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <span style="align-self: flex-start; font-family: 'Bowlby One SC', sans-serif; font-size: 14px; background: #1e2a44; color: #e8b23a; padding: 8px 14px; border-radius: 6px">Theme · The trial</span>
+      <h1 style="margin: 0; font-family: 'Bowlby One SC', sans-serif; font-weight: 400; font-size: 64px; line-height: 1">Make your case. The jury is listening.</h1>
+      <p style="margin: 0; font-size: 20px; line-height: 1.5; font-weight: 600">A playful courtroom show. One tribe argues for, one against, the other tribes sit on the jury, and Judge Ref keeps it fair. Any kid can shout "Objection!" when someone uses an opinion as evidence.</p>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; font-weight: 700; line-height: 1.45">
+        <span><b style="color: #e63946">Lawyers</b> argue a side, even one they disagree with</span>
+        <span><b style="color: #2a9d8f">Jury</b> weigh both sides and explain their vote</span>
+        <span><b style="color: #b8861b">Witnesses</b> bring facts, for kids who'd rather not argue</span>
+      </div>
+    </div>
+
+    <div style="background: #5a3a22; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 12px 0 #3b2414">
+      <div style="background: #7a5232; border-radius: 16px; padding: 14px 18px; display: flex; align-items: center; gap: 14px; color: #f5ecd9">
+        <svg class="{{bangClass}}" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="10" width="30" height="16" rx="4" transform="rotate(-30 23 18)" fill="#e8b23a" stroke="#1e2a44" stroke-width="3"/><rect x="26" y="24" width="6" height="28" rx="3" transform="rotate(-30 29 38)" fill="#f5ecd9" stroke="#1e2a44" stroke-width="3"/></svg>
+        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Bowlby One SC', sans-serif; font-size: 20px">Judge Ref</span><span style="font-size: 15px; font-weight: 700">Case: Should homework be banned on weekends?</span></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+        <div style="background: #f5ecd9; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; border-top: 8px solid #2a9d8f"><span style="font-family: 'Bowlby One SC', sans-serif; font-size: 16px; color: #2a9d8f">For · Tribe Orion</span><span style="font-size: 16px; font-weight: 800; line-height: 1.4">Kids need rest. A study found tired students remember less.</span></div>
+        <div style="background: #f5ecd9; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; border-top: 8px solid #e63946"><span style="font-family: 'Bowlby One SC', sans-serif; font-size: 16px; color: #e63946">Against · Tribe Kestra</span><span style="font-size: 16px; font-weight: 800; line-height: 1.4">Everyone knows weekend homework is the best way to learn.</span></div>
+      </div>
+      <div style="position: relative; min-height: 96px; display: grid; place-items: center">
+        <sc-if value="{{shown}}" hint-placeholder-val="{{ false }}">
+          <div class="slam" style="{{bannerStyle}}">{{banner}}</div>
+        </sc-if>
+        <sc-if value="{{hidden}}" hint-placeholder-val="{{ true }}">
+          <span style="color: #f5ecd9; font-size: 16px; font-weight: 700; text-align: center">Spot the weak point? Press the button.</span>
+        </sc-if>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center">
+        <button type="button" class="press" onClick="{{object}}" style="flex: none; background: #e63946; color: #ffffff; border: 0; border-radius: 14px; padding: 16px 22px; font-family: 'Bowlby One SC', sans-serif; font-size: 20px; box-shadow: 0 6px 0 #a3222d">Objection!</button>
+        <span style="flex: 1; color: #f5ecd9; font-size: 16px; font-weight: 700; line-height: 1.4">{{ruling}}</span>
+      </div>
+      <div style="background: #7a5232; border-radius: 14px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; color: #f5ecd9">
+        <span style="font-family: 'Bowlby One SC', sans-serif; font-size: 15px">Jury</span>
+        <div style="display: flex; gap: 6px">
+          <sc-for list="{{jury}}" as="j" hint-placeholder-count="8"><span style="width: 26px; height: 26px; border-radius: 50%; background: {{j.c}}; border: 2px solid #f5ecd9"></span></sc-for>
+        </div>
+        <span style="margin-left: auto; font-size: 15px; font-weight: 800">{{tally}}</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 0 64px 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+    <div style="background: #ffffff; border: 3px solid #1e2a44; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: 'Bowlby One SC', sans-serif; font-weight: 400; font-size: 22px">Rookie and Pro</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600"><b>Rookie 8–11:</b> a cartoon courtroom of fairy-tale cases ("Did the wolf really mean to blow the house down?").<br><b>Pro 12–16:</b> a mock-trial league with real-world dilemmas, timed speeches and jury write-ups.</p>
+    </div>
+    <div style="background: #ffffff; border: 3px solid #1e2a44; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: 'Bowlby One SC', sans-serif; font-weight: 400; font-size: 22px">Kit</h2>
+      <div style="display: flex; gap: 8px"><span style="flex: 1; height: 44px; border-radius: 8px; background: #f5ecd9; border: 2px solid #1e2a44"></span><span style="flex: 1; height: 44px; border-radius: 8px; background: #5a3a22"></span><span style="flex: 1; height: 44px; border-radius: 8px; background: #1e2a44"></span><span style="flex: 1; height: 44px; border-radius: 8px; background: #e8b23a"></span><span style="flex: 1; height: 44px; border-radius: 8px; background: #e63946"></span><span style="flex: 1; height: 44px; border-radius: 8px; background: #2a9d8f"></span></div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600">Parchment, walnut, robe navy, gavel gold, objection red and jury teal. Bowlby One SC for headlines, Nunito for reading. The gavel bangs and the banners slam in.</p>
+    </div>
+    <div style="background: #ffffff; border: 3px solid #1e2a44; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-family: 'Bowlby One SC', sans-serif; font-weight: 400; font-size: 22px">Strong and risky</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600"><b style="color: #2a9d8f">Strong:</b> the closest fit to debate and ethics, and "Objection!" is a moment kids will love.<br><b style="color: #e63946">Risk:</b> courts can feel serious or scary to young kids. It needs a playful touch throughout.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":960}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { n: 0 }; }
+  renderVals() {
+    const n = this.state.n;
+    const on = n > 0;
+    const cols = ['#2a9d8f', '#2a9d8f', '#2a9d8f', '#e63946', '#2a9d8f', '#e63946', '#2a9d8f', '#2a9d8f'];
+    const idle = ['#9c8a70', '#9c8a70', '#9c8a70', '#9c8a70', '#9c8a70', '#9c8a70', '#9c8a70', '#9c8a70'];
+    return {
+      shown: on, hidden: !on,
+      banner: 'Objection!',
+      bannerStyle: "font-family: 'Bowlby One SC', sans-serif; font-size: 56px; color: #e8b23a; background: #1e2a44; padding: 10px 28px; border-radius: 12px; border: 4px solid #e8b23a; transform: rotate(-3deg);",
+      bangClass: on ? (n % 2 ? 'bang' : '') : '',
+      ruling: on ? 'Judge Ref: Sustained. “Everyone knows” is not evidence. Kestra, what makes you think so?' : 'Judge Ref: Court is in session.',
+      jury: (on ? cols : idle).map((c) => ({ c })),
+      tally: on ? 'For 6 · Against 2' : 'Waiting for arguments',
+      object: () => this.setState({ n: n + 1 })
+    };
+  }
+}
+</script>
+</body>
+</html>

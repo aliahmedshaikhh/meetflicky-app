@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Play mode direction</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:#172140}
+a{color:#172140}a:hover{color:#0d1430}
+.btn3d{cursor:pointer;border:0;transition:transform .08s,box-shadow .08s}.btn3d:hover{filter:brightness(1.05)}.btn3d:active{transform:translateY(5px);box-shadow:0 0 0 transparent!important}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+@keyframes flick{0%,100%{transform:scaleY(1) rotate(-3deg)}50%{transform:scaleY(1.12) rotate(3deg)}}
+@keyframes fill{0%{width:10%}70%,100%{width:72%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob 2.6s ease-in-out infinite}.shake{animation:shake .45s ease}.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}.flick{animation:flick .9s ease-in-out infinite;transform-origin:50% 90%}.fill{animation:fill 3s ease-in-out infinite alternate}.spin{animation:spin 6s linear infinite}
+@media (prefers-reduced-motion:reduce){.bob,.shake,.pop,.flick,.fill,.spin{animation:none}}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1960px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column">
+
+  <div style="background: #ffc93c; padding: 64px 64px 72px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; position: relative; overflow: hidden">
+    <div style="display: flex; flex-direction: column; gap: 24px; position: relative">
+      <span style="align-self: flex-start; background: #172140; color: #ffc93c; font-weight: 800; font-size: 15px; padding: 8px 16px; border-radius: 999px">Direction B · Play mode</span>
+      <h1 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 92px; line-height: .95; letter-spacing: -0.02em">Reasoning that plays like a game.</h1>
+      <p style="margin: 0; font-size: 22px; line-height: 1.45; font-weight: 600; max-width: 640px">Streaks, XP, tribes and a referee with a whistle. Kids come back because it's fun. Parents stay because the thinking is real.</p>
+      <div style="display: flex; align-items: flex-end; gap: 28px; margin-top: 8px">
+        <div style="position: relative">
+          <svg class="bob" width="200" height="220" viewBox="0 0 200 220" role="img" aria-label="Ref, the Juniorbase mascot: a round yellow referee in a striped shirt with a whistle">
+            <ellipse cx="100" cy="210" rx="58" ry="8" fill="#172140" opacity=".18"/>
+            <defs><clipPath id="shirt"><rect x="38" y="118" width="124" height="84" rx="36"/></clipPath></defs>
+            <g clip-path="url(#shirt)"><rect x="30" y="110" width="140" height="100" fill="#ffffff"/><rect x="48" y="110" width="16" height="100" fill="#172140"/><rect x="80" y="110" width="16" height="100" fill="#172140"/><rect x="112" y="110" width="16" height="100" fill="#172140"/><rect x="144" y="110" width="16" height="100" fill="#172140"/></g>
+            <rect x="38" y="118" width="124" height="84" rx="36" fill="none" stroke="#172140" stroke-width="6"/>
+            <circle cx="100" cy="80" r="66" fill="#ffb21e" stroke="#172140" stroke-width="6"/>
+            <ellipse cx="78" cy="74" rx="15" ry="18" fill="#ffffff" stroke="#172140" stroke-width="4"/><ellipse cx="122" cy="74" rx="15" ry="18" fill="#ffffff" stroke="#172140" stroke-width="4"/>
+            <circle cx="82" cy="78" r="7" fill="#172140"/><circle cx="126" cy="78" r="7" fill="#172140"/>
+            <path d="M84 106q16 12 32 0" fill="none" stroke="#172140" stroke-width="6" stroke-linecap="round"/>
+            <path d="M100 118v22" stroke="#ff6b5b" stroke-width="4"/>
+            <rect x="88" y="136" width="30" height="16" rx="8" fill="#c7d0e0" stroke="#172140" stroke-width="4"/>
+            <path d="M60 22q40-30 80 0" fill="none" stroke="#172140" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pop" style="background: #ffffff; border: 4px solid #172140; border-radius: 24px 24px 24px 6px; padding: 16px 22px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; box-shadow: 0 6px 0 #172140; margin-bottom: 120px">Think again!</div>
+      </div>
+      <p style="margin: 0; font-size: 15px; font-weight: 700; opacity: .75">Meet Ref: the referee mascot who never gives the answer, only nudges.</p>
+    </div>
+
+    <div style="display: flex; justify-content: center; position: relative">
+      <div class="spin" style="position: absolute; width: 520px; height: 520px; top: 50%; left: 50%; margin: -260px 0 0 -260px; border-radius: 50%; background: repeating-conic-gradient(#ffd766 0 10deg, transparent 10deg 20deg); opacity: .9"></div>
+      <div class="{{phoneClass}}" style="position: relative; width: 380px; background: #ffffff; border: 4px solid #172140; border-radius: 40px; box-shadow: 0 14px 0 #172140; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 16px">
+          <span style="display: flex; align-items: center; gap: 4px; color: #ff8a1f"><svg class="flick" width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1c2 5 9 8 9 15a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 5 3 5-1-5 0-9 2-12z" fill="#ff8a1f"/><path d="M11 12c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 2 2-1-2 0-4 0-6z" fill="#ffc93c"/></svg>7</span>
+          <span style="flex: 1; height: 16px; background: #e8edf5; border-radius: 999px; overflow: hidden"><span class="fill" style="display: block; height: 100%; background: #14c8b0; border-radius: 999px; box-shadow: inset 0 -4px 0 rgba(0,0,0,.12)"></span></span>
+          <span style="display: flex; align-items: center; gap: 4px; color: #3d8bff"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l8 5v8l-8 5-8-5V6z" fill="#3d8bff"/><path d="M10 1l8 5-8 5-8-5z" fill="#7db3ff"/></svg>{{xp}}</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: #5b6685"><span>Logic Battle · Round 3</span><span>Orion 2 : 1 Kestra</span></div>
+        <p style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2">All cats in town are black. Milo is black. Is Milo a cat?</p>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <sc-for list="{{answers}}" as="a" hint-placeholder-count="3">
+            <button class="btn3d" type="button" onClick="{{a.pick}}" style="{{a.style}}">{{a.label}}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{showRef}}" hint-placeholder-val="{{ false }}">
+          <div class="pop" style="{{refStyle}}">{{refText}}</div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 56px 64px 64px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 48px 24px">
+
+    <div style="grid-column: span 7; display: flex; flex-direction: column; gap: 18px">
+      <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 40px; line-height: 1">Colours that shout</h2>
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px">
+        <sc-for list="{{swatches}}" as="s" hint-placeholder-count="6">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <div style="height: 120px; border-radius: 22px; background: {{s.hex}}; box-shadow: inset 0 -10px 0 rgba(0,0,0,.14); border: 3px solid #172140"></div>
+            <span style="font-weight: 900; font-size: 15px">{{s.name}}</span>
+            <span style="font-size: 13px; font-weight: 700; color: #5b6685">{{s.hex}}<br>{{s.use}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 600">Many bright colours, each with one job. Teal is the button colour, yellow belongs to Ref, coral means "think again". There's no green, so it doesn't look like Duolingo, and no violet, so it doesn't look like Synthesis.</p>
+    </div>
+
+    <div style="grid-column: 9 / span 4; display: flex; flex-direction: column; gap: 18px">
+      <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 40px; line-height: 1">Chunky type</h2>
+      <div style="background: #f4f7fb; border: 3px solid #172140; border-radius: 28px; box-shadow: 0 8px 0 #172140; padding: 26px; display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 60px; line-height: .95; color: #14c8b0">Aa Think!</p>
+        <p style="margin: 0; font-size: 18px; font-weight: 900">Baloo 2 ExtraBold for headlines</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 600">Nunito for everything else: rounded and easy to read, so 8-year-olds can manage it and teens won't find it babyish.</p>
+      </div>
+    </div>
+
+    <div style="grid-column: span 12; display: flex; flex-direction: column; gap: 18px">
+      <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 40px; line-height: 1">Pieces of the game</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: stretch">
+        <div style="background: #f4f7fb; border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+          <span style="font-weight: 900; font-size: 15px; color: #5b6685">3D buttons (press them)</span>
+          <button class="btn3d" type="button" style="background: #14c8b0; color: #ffffff; font: 900 18px 'Nunito'; padding: 16px; border-radius: 18px; box-shadow: 0 6px 0 #0c9784">Start a battle</button>
+          <button class="btn3d" type="button" style="background: #ffffff; color: #172140; font: 900 18px 'Nunito'; padding: 14px; border-radius: 18px; border: 3px solid #d3dbe8; box-shadow: 0 6px 0 #d3dbe8">Ask my tribe</button>
+          <button class="btn3d" type="button" style="background: #ff6b5b; color: #ffffff; font: 900 18px 'Nunito'; padding: 16px; border-radius: 18px; box-shadow: 0 6px 0 #d84b3c">Think again</button>
+        </div>
+        <div style="background: #f4f7fb; border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+          <span style="font-weight: 900; font-size: 15px; color: #5b6685">Tribe card</span>
+          <div style="background: #3d8bff; color: #ffffff; border-radius: 22px; padding: 18px; box-shadow: 0 6px 0 #2563c9; display: flex; flex-direction: column; gap: 12px">
+            <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 26px; line-height: 1">Tribe Orion</span>
+            <div style="display: flex">
+              <sc-for list="{{tribe}}" as="t" hint-placeholder-count="5">
+                <span style="width: 42px; height: 42px; margin-right: -8px; border-radius: 50%; border: 3px solid #ffffff; background: {{t.c}}; color: #172140; display: grid; place-items: center; font-weight: 900; font-size: 14px">{{t.i}}</span>
+              </sc-for>
+            </div>
+            <span style="font-weight: 800; font-size: 15px">#2 in the Silver league this week</span>
+          </div>
+        </div>
+        <div style="background: #f4f7fb; border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+          <span style="font-weight: 900; font-size: 15px; color: #5b6685">Badges and streaks</span>
+          <div style="display: flex; gap: 14px; align-items: center">
+            <svg width="78" height="86" viewBox="0 0 78 86" role="img" aria-label="Sharp thinker badge"><path d="M39 3l34 19v42L39 83 5 64V22z" fill="#ffc93c" stroke="#172140" stroke-width="4"/><path d="M39 14l25 14v30L39 72 14 58V28z" fill="#ffb21e"/><path d="M28 44l8 8 15-17" fill="none" stroke="#172140" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg width="78" height="86" viewBox="0 0 78 86" role="img" aria-label="Fair debater badge"><path d="M39 3l34 19v42L39 83 5 64V22z" fill="#ff6b5b" stroke="#172140" stroke-width="4"/><path d="M39 14l25 14v30L39 72 14 58V28z" fill="#ff8a7d"/><path d="M24 46h30M39 30v32M28 36h22" stroke="#172140" stroke-width="5" stroke-linecap="round"/></svg>
+          </div>
+          <span class="pop" style="background: #172140; color: #ffc93c; font-weight: 900; font-size: 18px; padding: 10px 16px; border-radius: 16px">+15 XP · 7-day streak</span>
+        </div>
+        <div style="background: #172140; color: #ffffff; border-radius: 28px; padding: 26px; display: flex; flex-direction: column; gap: 14px; justify-content: space-between">
+          <span style="font-weight: 900; font-size: 15px; color: #9fb0d6">Battle card</span>
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <span style="width: 64px; height: 64px; border-radius: 20px; background: #3d8bff; display: grid; place-items: center; font: 800 24px 'Baloo 2'">OR</span>
+            <span class="pop" style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 44px; color: #ffc93c">VS</span>
+            <span style="width: 64px; height: 64px; border-radius: 20px; background: #ff6b5b; display: grid; place-items: center; font: 800 24px 'Baloo 2'">KE</span>
+          </div>
+          <span style="font-weight: 800; font-size: 16px; line-height: 1.4">Ethics round: is it fair to copy a friend's idea if you improve it?</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="grid-column: span 6; display: flex; flex-direction: column; gap: 18px">
+      <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 40px; line-height: 1">Icons: chunky, two-tone</h2>
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px">
+        <sc-for list="{{icons}}" as="ic" hint-placeholder-count="6">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+            <span style="width: 76px; height: 76px; border-radius: 22px; background: {{ic.bg}}; display: grid; place-items: center; box-shadow: inset 0 -6px 0 rgba(0,0,0,.1)">
+              <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="{{ic.d1}}" fill="{{ic.c1}}"/><path d="{{ic.d2}}" fill="{{ic.c2}}"/></svg>
+            </span>
+            <span style="font-size: 13px; font-weight: 800">{{ic.name}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 18px">
+      <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 40px; line-height: 1">Motion: bouncy, quick, rewarding</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; font-size: 16px; line-height: 1.45; font-weight: 600">
+        <span><b style="font-weight: 900">Buttons press down</b> 5px and spring back</span>
+        <span><b style="font-weight: 900">Wrong answer:</b> a quick shake, then Ref pops in</span>
+        <span><b style="font-weight: 900">Right answer:</b> XP bursts out, confetti, chime</span>
+        <span><b style="font-weight: 900">Ref bobs</b> while waiting, blows a whistle to start</span>
+        <span><b style="font-weight: 900">Streak flame</b> flickers; the progress bar fills with a shine</span>
+        <span><b style="font-weight: 900">On the site:</b> the hero battle is playable, try the phone above</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1960}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { picked: null, n: 0 }; }
+  renderVals() {
+    const picked = this.state.picked;
+    const base = "width: 100%; text-align: left; font: 800 18px 'Nunito', sans-serif; padding: 16px 18px; border-radius: 18px;";
+    const opts = [
+      { id: 'a', label: 'Yes, definitely', ok: false },
+      { id: 'b', label: 'Not necessarily', ok: true },
+      { id: 'c', label: 'No, never', ok: false }
+    ];
+    const answers = opts.map((o) => {
+      let style = base + ' background: #ffffff; color: #172140; border: 3px solid #d3dbe8; box-shadow: 0 5px 0 #d3dbe8;';
+      if (picked === o.id) style = base + (o.ok
+        ? ' background: #dff8f3; color: #0c7f70; border: 3px solid #14c8b0; box-shadow: 0 5px 0 #14c8b0;'
+        : ' background: #ffe8e5; color: #c43a2c; border: 3px solid #ff6b5b; box-shadow: 0 5px 0 #ff6b5b;');
+      return { label: o.label, style, pick: () => this.setState({ picked: o.id, n: this.state.n + 1 }) };
+    });
+    const sel = opts.find((o) => o.id === picked);
+    const ok = sel && sel.ok;
+    return {
+      answers,
+      xp: ok ? 1255 : 1240,
+      showRef: !!sel,
+      phoneClass: sel && !ok ? (this.state.n % 2 ? 'shake' : '') : '',
+      refText: ok ? 'Sharp! Something black isn’t always a cat. +15 XP' : 'Think again! Could something be black and not be a cat?',
+      refStyle: "border-radius: 18px; padding: 14px 16px; font-weight: 800; font-size: 16px; line-height: 1.35; " + (ok ? 'background: #14c8b0; color: #ffffff;' : 'background: #ffc93c; color: #172140;'),
+      swatches: [
+        { name: 'Ref yellow', hex: '#FFC93C', use: 'mascot, hero' },
+        { name: 'Arena teal', hex: '#14C8B0', use: 'buttons, right' },
+        { name: 'Tribe blue', hex: '#3D8BFF', use: 'tribes, XP' },
+        { name: 'Think coral', hex: '#FF6B5B', use: 'wrong, rivals' },
+        { name: 'Flame orange', hex: '#FF8A1F', use: 'streaks' },
+        { name: 'Night ink', hex: '#172140', use: 'text, outlines' }
+      ],
+      tribe: [{ i: 'AM', c: '#ffc93c' }, { i: 'LK', c: '#14c8b0' }, { i: 'SR', c: '#ff6b5b' }, { i: 'JD', c: '#ffffff' }, { i: 'NY', c: '#ff8a1f' }],
+      icons: [
+        { name: 'Streak', bg: '#fff1dd', c1: '#ff8a1f', c2: '#ffc93c', d1: 'M20 3c3 7 13 11 13 21a13 13 0 0 1-26 0c0-6 3-9 6-12 0 4 2 7 4 7-1-7 0-12 3-16z', d2: 'M20 19c2 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 3 3-1-3 0-6 0-8z' },
+        { name: 'Battle', bg: '#ffe8e5', c1: '#ff6b5b', c2: '#ffc93c', d1: 'M23 2L8 22h10l-3 16 17-22H21z', d2: 'M23 2l-6 12h4l3-12z' },
+        { name: 'Tribe', bg: '#e3eeff', c1: '#3d8bff', c2: '#7db3ff', d1: 'M14 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM3 34c0-7 5-12 11-12s11 5 11 12z', d2: 'M28 19a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM25 23c6-1 12 4 12 11H27c0-4-1-8-2-11z' },
+        { name: 'Trophy', bg: '#fff6d6', c1: '#ffb21e', c2: '#ffc93c', d1: 'M10 4h20v10a10 10 0 0 1-20 0zM17 24h6v6h-6zM12 32h16v5H12z', d2: 'M4 6h6v7a3 3 0 0 1-6 0zM30 6h6v7a3 3 0 0 1-6 0z' },
+        { name: 'Safe', bg: '#dff8f3', c1: '#14c8b0', c2: '#ffffff', d1: 'M20 3l15 6v10c0 9-6 16-15 19C11 35 5 28 5 19V9z', d2: 'M13 20l5 5 9-10-2-2-7 8-3-3z' },
+        { name: 'Think', bg: '#ffeae6', c1: '#ff6b5b', c2: '#ffffff', d1: 'M20 4a14 14 0 0 1 8 25v5H12v-5A14 14 0 0 1 20 4zM14 36h12v2H14z', d2: 'M17 14a4 4 0 0 1 7 2c0 3-4 3-4 6h-1c0-4 3-4 3-6a2 2 0 0 0-4-1z' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

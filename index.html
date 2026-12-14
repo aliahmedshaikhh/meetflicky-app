@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sand" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="js/flicky/i18n.js"></script>
+<title data-config="title">Flicky: the thinking sport for kids 8–16</title>
+<meta name="description" data-config="description" data-config-attr="content" content="Twice a week your child argues a real question with a small squad, and Flick scores every reason. They learn to give reasons, back them with examples and judge what AI tells them.">
+<meta property="og:type" content="website">
+<meta property="og:title" data-config="title" data-config-attr="content" content="Flicky: the thinking sport for kids 8–16">
+<meta property="og:description" data-i18n-attr="content" content="A thinking sport for kids: they learn to give reasons, back them with examples and judge what AI tells them, with a small squad.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/flick-icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fffbf0">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/flicky-shared.css">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/moments/word-highlight/moment.css">
+<link rel="stylesheet" href="css/flick.css?v=38">
+<link rel="stylesheet" href="css/home.css?v=50">
+<style>
+:root {
+  --p-bg: #fffbf0; --p-surface: #fff3d1; --p-ink: #172140; --p-muted: #4a5266;
+  --p-accent: #ffc93c; --p-accent-ink: #111111; --p-action: #ffc93c; --p-action-ink: #172140;
+  --p-inv-bg: #172140; --p-inv-surface: #242e4c; --p-inv-ink: #fffbf0; --p-inv-muted: #9ea1aa;
+  --p-inv-accent: #ffc93c; --p-inv-accent-ink: #111111; --p-inv-action: #ffc93c; --p-inv-action-ink: #111111;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 700;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --display-stretch: 96%;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<style>
+  /* the hero window: a sample round in a browser frame, rising out of a warm lit ground */
+  .hero--centred .hero__window { background: radial-gradient(80% 90% at 50% 100%, #ffd766 0, #ffe9a6 45%, transparent 80%), var(--p-surface); }
+  .shot { background: #172140; border-radius: 16px; padding: 0 6px 6px; box-shadow: 0 30px 60px -30px rgb(23 33 64 / .55), 0 0 0 1px rgb(23 33 64 / .12); }
+  .shot__bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; color: #aab0c2; font: 500 12px/1 var(--font-text); }
+  .shot__bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a4566; }
+  .shot__bar span { margin-inline-start: 10px; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 11px; }
+  .hero-flick { width: 1.05em; height: 1.05em; display: inline-block; vertical-align: -0.12em; }
+  /* week 1 and week 12: two reasons as the report prints them */
+  .reason { border-radius: 18px; padding: 20px 22px; background: #fff; box-shadow: 0 0 0 1px rgb(23 33 64 / .1); display: grid; gap: 10px; }
+  .reason--after { box-shadow: 0 0 0 2px #ffc93c; background: #fffdf5; }
+  .reason small { font: 500 13px/1 var(--font-mono); color: var(--muted); }
+  .reason q { font: 400 20px/1.4 var(--font-display); quotes: none; }
+  .reason .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .reason .tags span { font: 500 13px/1 var(--font-text); padding: 6px 10px; border-radius: 99px; background: #f3efe2; }
+  .reason--after .tags span { background: #e5f6ea; color: #17633a; }
+  .reasons { display: grid; gap: 14px; margin-top: var(--s-6); }
+  #season .frame { aspect-ratio: 5 / 4; background: var(--p-surface); overflow: hidden; }
+  #season .frame img, #who .panel img { position: absolute; left: 56px; top: 56px; width: 980px; max-width: none; border-radius: 14px; box-shadow: 0 24px 50px -24px rgb(23 33 64 / .45), 0 0 0 1px rgb(23 33 64 / .1); }
+  #who .panel { --p-h: 340px; background: var(--p-surface); }
+  #who .panel img { left: 40px; top: 40px; width: 820px; }
+  .mo-pc__visual img { border-radius: 14px; }
+  /* the app's own chunky buttons: ink edge and a pressed-down shadow */
+  .btn--primary { border: 2px solid #172140; box-shadow: 0 4px 0 #172140; font-weight: 700; }
+  .btn--secondary { border: 2px solid #172140; box-shadow: 0 4px 0 #172140; font-weight: 700; background: #fff; }
+  .card--plan.is-featured { border: 2px solid #172140; box-shadow: 0 6px 0 #172140; }
+  .pill { border: 2px solid #172140; background: #fff; font-weight: 600; }
+  :focus-visible { outline: 3px solid #172140 !important; outline-offset: 3px; }
+  .ground-inverse :focus-visible { outline-color: #ffc93c !important; }
+    /* a website, not slides: every section is as tall as its content, with one even gap between them */
+  main > :is(section, .section):not(.hero):not(.is-live), footer.closing { height: auto !important; min-height: 0 !important; padding: clamp(72px, 8vw, 120px) 0 !important; }
+  main > :is(section, .section):not(.hero) > .wrap { height: auto !important; }
+  main > section.band { background: var(--p-surface); }
+  #why .mo-wh__text { max-width: 22em; }
+  /* the five rounds: one row of cards, the drawn scene on top */
+  #session .mo-pc__steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; list-style: none; margin: 48px 0 0; padding: 0; }
+  #session .mo-pc__step { display: flex; flex-direction: column; gap: 8px; }
+  #session .mo-pc__step h3 { font-size: 20px; }
+  #session .mo-pc__step p { color: var(--muted); }
+  #session .mo-pc__visual { order: -1; margin: 0 0 12px; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 2px #172140, 0 5px 0 #172140; }
+  #session .mo-pc__visual img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; }
+  
+  @media (max-width: 1199px) { #session .mo-pc__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 860px) { #session .mo-pc__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { #session .mo-pc__steps { gap: 28px 16px; margin-top: 32px; }  #session .mo-pc__step h3 { font-size: 18px; } #session .mo-pc__step p { font-size: 15px; } }
+  /* without scripts (the page opened as a file) the five rounds stay a plain list and never run into the next section */
+  #session:not(.is-live) { height: auto; }
+  .plan-ic { width: 44px; height: 44px; }
+  .plan-faces { display: flex; } .plan-faces i { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #172140; display: grid; place-items: center; font: 700 15px/1 var(--font-display); font-style: normal; margin-inline-end: -8px; }
+  .t-label { font-weight: 700; color: #8a6200; }
+  .nav__logo { font-weight: 700; }
+  .card > h3, .card--plan h3, .mo-pc__step h3 { font-family: var(--font-display); font-weight: 700; }
+  @media (max-width: 639px) {
+    #season .frame { aspect-ratio: 1; }
+    #season .frame img { left: 24px; top: 24px; width: 640px; }
+    #who .panel { --p-h: 156px; }
+    #who .panel img { left: 20px; top: 20px; width: 560px; }
+    .reason q { font-size: 18px; }
+    .hero--centred .pill .muted { display: none; }
+    .hero--centred .btn--secondary { border: 0; box-shadow: none; background: none; }
+    .hero--centred .shot { width: min(300px, calc(100% - 32px)); left: 50%; transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+<!-- type: software (a thinking sport for kids 8–16, scored by Flick)
+     deal: hero centred, nav nav-mega, close close-word, footer footer-dark, rhythm space, buttons solid, mark dots
+           (the client's own Flick icon replaces the dealt mark), palette: client's brand through start.mjs brand, type bricolage
+     sections (simplified 11 Dec 2026, one idea each): the hero with a playable sample round, the problem (#problem),
+     how Flicky works with the five rounds one at a time (#session), parents and safety (#who), plans (#pricing),
+     five questions (#faq). The Season and the two scores live on about/everything.html (old sections in _archive/). -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo logo-c" href="#top" aria-label="Flicky home" data-i18n-attr="aria-label"><span class="logo-c__f" aria-hidden="true"><span data-flick-pose="idle"></span><span data-flick-pose="cheer"></span></span><span class="logo-c__name">flicky</span></a>
+    <nav class="nav__links" aria-label="Main" data-i18n-attr="aria-label">
+      <div class="nav__item">
+        <a class="nav__link" href="#session"><span data-i18n>Flicky</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label" data-i18n>In a session</p>
+              <a href="#session" data-config="menu-session">A live session<span>Five rounds, 30 or 45 minutes</span></a>
+              <a href="about/everything.html#ladder" data-i18n>The Ladder and Face-offs<span>Win a Face-off, climb a step</span></a>
+              <a href="about/everything.html#looks" data-i18n>Room looks<span>A clubhouse, a treehouse and more</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label" data-i18n>How Flick scores</p>
+              <a href="about/everything.html#season" data-config="menu-season">The Season<span>12 weeks, the Ladder, a finale</span></a>
+              <a href="about/everything.html#scores" data-i18n>Logic and Character<span>Two scores, every week</span></a>
+              <a href="about/everything.html#never" data-i18n>What Flick never does<span>It never gives the answer</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="#for-parents"><span data-i18n>Parents</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label" data-i18n>Your child</p>
+              <a href="#for-kids" data-i18n>What your child sees<span>Their live classroom</span></a>
+              <a href="#for-parents" data-config="menu-report">The Saturday report<span>One short read a week</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label" data-i18n>Safety</p>
+              <a href="about/safety.html" data-i18n>How we keep kids safe<span>Rules that never switch off</span></a>
+              <a href="about/privacy.html" data-i18n>Privacy<span>What we keep, and for how long</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="about/schools.html"><span data-i18n>Schools</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label" data-i18n>Schools</p>
+              <a href="about/schools.html" data-i18n>Run Flicky as a club<span>A thinking club, ready to run</span></a>
+              <a href="mailto:schools@meetflicky.com" data-i18n>Talk to us<span>We reply within two school days</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label" data-i18n>Facilitators</p>
+              <a href="about/facilitate.html" data-i18n>Become a facilitator<span>Lead squads live</span></a>
+              <a href="facilitator/#signin" data-i18n>Facilitator sign-in<span>Your console and today’s squads</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#pricing" data-i18n>Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq" data-i18n>Questions</a></div>
+      <div class="nav__item nav__item--contact"><a class="nav__link" href="mailto:hello@meetflicky.com" data-i18n>Contact</a></div>
+    </nav>
+    <div class="nav__actions">
+      <span class="nav__lang" data-lang-slot="lang-switch--nav"></span>
+      <a class="nav__link" href="onboarding/#signin" data-i18n>Sign in</a>
+      <a class="btn btn--primary" href="onboarding/" data-i18n>Try a free session</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu" data-i18n-attr="aria-label">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#session"><span data-config="ages-pill">Ages 8–16</span></a>
+        <h1 id="hero-h" data-config="hero-h1">The <span class="squig">thinking sport</span> for kids growing up with AI</h1>
+        <p class="hero__lead" data-config="hero-lead">Twice a week, kids argue real questions in a small online squad. Flick scores their reasons and asks why. It never gives the answer.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="onboarding/" data-i18n>Try a free session</a></div>
+        <p class="hero__terms" data-config="trial-short">First session free. No card needed.</p>
+      </div>
+      <div class="hero__window play-wrap">
+        <div class="play" id="play" role="region" aria-label="Try a sample round" data-i18n-attr="aria-label">
+          <div class="big-flick" id="play-flick-big" aria-hidden="true"></div>
+          <div class="play__bar"><i></i><i></i><i></i><span data-i18n>Try a sample round</span><span class="play__step" id="play-step">Round 1 · Take a stand</span></div>
+          <div class="play__body">
+            <div class="room" aria-hidden="true">
+              <div class="board" data-i18n>Should homework be banned?</div>
+              <p class="lad__k" data-i18n>Your squad’s Ladder</p>
+              <ol class="lad lad--room" id="play-lad"></ol>
+              <div class="burst"></div>
+              <div class="toast" id="play-toast"></div>
+            </div>
+            <div class="dock">
+              <div class="meter"><span data-i18n>⚡ Sparks</span><i></i><i></i><i></i><b id="play-pts">0/3</b></div>
+              <div class="flickline"><div class="fl-holder" id="play-flick"></div><p class="say" id="play-say" aria-live="polite"></p></div>
+              <div class="opts" id="play-opts"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- the problem: answers are easy to get, judgement isn't. The four figures and their sources come from config (js/home.js, problem()). -->
+  <section class="section" id="problem" aria-labelledby="problem-h">
+    <div class="wrap">
+      <div class="prob">
+        <div class="prob__text">
+          <h2 id="problem-h" data-i18n>Kids get answers from AI in seconds. Few learn to <span class="squig">check</span> them.</h2>
+          <p class="prob__lead" data-i18n>AI can sound sure and still be wrong. It makes up sources and leans one way without saying so. Flicky trains kids to ask “how do you know?”</p>
+        </div>
+        <figure class="prob__flick">
+          <div class="fl-holder" data-flick-pose="think" aria-hidden="true"></div>
+          <figcaption class="prob__say"><span class="sr-only" data-i18n>Flick asks:</span> <span data-i18n>So who checks the answer?</span></figcaption>
+        </figure>
+      </div>
+      <ul class="prob-stats" id="problem-stats" aria-label="What the research says" data-i18n-attr="aria-label"></ul>
+      <p class="prob__src" id="problem-sources"></p>
+    </div>
+  </section>
+
+
+  <!-- What Flicky is: the statement only (brought back 11 Dec 2026; the tap-the-answers demo stays in _archive/) -->
+  <section class="section statement band" id="why" data-moment="word-highlight" aria-label="What Flicky is" data-i18n-attr="aria-label">
+    <div class="wrap">
+      <p class="sticker" style="--rot:-2deg;--st:#fff" data-i18n>What Flicky is</p>
+      <p class="mo-wh__text" data-i18n>Flicky is a thinking sport. In a small squad, with Flick asking the questions, kids practise giving a reason, backing it with an example, hearing the other side and <strong>changing their mind</strong> when the reasons are better.</p>
+    </div>
+  </section>
+
+  <section class="section" id="session" aria-labelledby="session-h">
+    <div class="peek peek--session" data-flick-pose="popin" aria-hidden="true"></div>
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="session-h" data-i18n>How <span class="squig">Flicky</span> works</h2>
+        <p class="t-lead muted" style="margin-top:12px" data-config="session-lead">Twice a week, a small squad plays one question in five rounds. Good reasons earn ⚡ Sparks and move kids up the Ladder.</p>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step" tabindex="0">
+            <h3 data-i18n>1. Take a stand</h3>
+            <p data-i18n>Flick asks a real question, like “Should homework be banned?” Everyone picks yes, no or it depends.</p>
+            <figure class="mo-pc__visual scene s1" aria-hidden="true"><span class="s1__top"><span class="s1__board" data-i18n>Should homework be banned?</span><span class="sfl" data-flick-pose="popin"></span></span><span class="s1__chips"><span class="sc" data-i18n>Yes</span><span class="sc is-pick" data-i18n>No</span><span class="sc" data-i18n>It depends</span></span></figure>
+          </li>
+          <li class="mo-pc__step" tabindex="0">
+            <h3 data-i18n>2. Give your reason</h3>
+            <p data-i18n>Back it with an example. Flick asks one question back, like “What makes you sure?”</p>
+            <figure class="mo-pc__visual scene s2" aria-hidden="true"><span class="sfl sfl--corner" data-flick-pose="wonder"></span><span class="s2__bubble" data-i18n>No, <mark>because</mark> it helps you remember. <mark class="m2">For example</mark>, my times tables got faster.</span><span class="s2__meter">⚡<i></i><i></i><i></i><b data-config="s2-plus">+3</b></span></figure>
+          </li>
+          <li class="mo-pc__step" tabindex="0">
+            <h3 data-i18n>3. Face-off</h3>
+            <p data-i18n>The strongest reasons on each side go head to head. The squad votes, and the winner moves up the Ladder.</p>
+            <figure class="mo-pc__visual scene s3" aria-hidden="true"><span class="s3__faceoff"><span class="s3__card is-win"><b>Maya</b><span data-i18n>“It helps you remember. For example…”</span><span class="s3__votes"><i style="--c:#8ee05a">K</i><i style="--c:#ffd23f">B</i><i style="--c:#7fb2ff">H</i></span></span><span class="s3__vs">VS</span><span class="s3__card"><b>Aiko</b><span data-i18n>“Kids need time to play.”</span><span class="s3__votes"><i style="--c:#ffa36b">T</i></span></span></span></figure>
+          </li>
+          <li class="mo-pc__step" tabindex="0">
+            <h3 data-i18n>4. Catch Flick</h3>
+            <p data-i18n>Flick hides a flaw in an argument. The first to spot it and explain it wins.</p>
+            <figure class="mo-pc__visual scene s5" aria-hidden="true"><span class="sfl sfl--corner" data-flick-pose="wink"></span><span class="s5__bubble" data-i18n>Homework is useless. <mark>9 out of 10 scientists</mark> say so!</span><span class="s5__catch" data-config="s5-catch">🔎 A made-up fact! +2 ⚡</span></figure>
+          </li>
+          <li class="mo-pc__step" tabindex="0">
+            <h3 data-i18n>5. Rethink</h3>
+            <p data-i18n>Change your mind for a good reason, and earn a Humility point.</p>
+            <figure class="mo-pc__visual scene s4" aria-hidden="true"><span class="s4__row"><span class="sc s4__no" data-i18n>No</span><svg class="s4__arrow" viewBox="0 0 100 40"><path d="M6 30 C 30 2, 70 2, 92 26" /><path d="M80 24 L 92 26 L 90 14" /></svg><span class="sc is-pick s4__yes" data-i18n>Yes</span></span><span class="sfl sfl--corner" data-flick-pose="cheer"></span><span class="s4__badge" data-config="s4-badge">+2 ⚡ and a Humility point</span></figure>
+          </li>
+        </ol>
+        <div class="st__cta"><a class="btn btn--primary btn--lg" href="about/everything.html" data-i18n>See everything in Flicky</a></div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="section" id="who" aria-labelledby="who-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="who-h" data-i18n>What <span class="squig">you see</span>, and how we keep kids safe</h2>
+      </div>
+      <div class="who-bar"><div class="who-flick" data-flick-pose="wink" aria-hidden="true"></div>
+      <div class="who-tabs" role="tablist" aria-label="Who it’s for" data-i18n-attr="aria-label">
+        <button type="button" role="tab" id="tab-kid" aria-controls="pan-kid" aria-selected="true" data-hash="for-kids" data-i18n>For kids</button>
+        <button type="button" role="tab" id="tab-par" aria-controls="pan-par" aria-selected="false" tabindex="-1" data-hash="for-parents" data-i18n>For parents</button>
+        <button type="button" role="tab" id="tab-safe" aria-controls="pan-safe" aria-selected="false" tabindex="-1" data-hash="safety" data-i18n>Safety</button>
+        <button type="button" role="tab" id="tab-sch" aria-controls="pan-sch" aria-selected="false" tabindex="-1" data-hash="for-schools" data-i18n>For schools</button>
+      </div></div>
+      <!-- the real app: a child's screen in a live Squad session (iPad, landscape), in the Classroom look, captured 12 Dec 2026 from the demo squad -->
+      <div class="who-panel" id="pan-kid" role="tabpanel" aria-labelledby="tab-kid">
+        <div>
+          <h3 data-i18n>Their own classroom, live</h3>
+          <p data-i18n>A small squad, one big question, and Flick scoring every reason.</p>
+          <ul><li data-i18n>Sparks for every good reason, shown by their name</li><li data-i18n>Win a Face-off to climb the Ladder</li><li data-i18n>Pick their room’s look and Flick’s outfit</li><li data-i18n>Sentence starters when they’re stuck</li></ul>
+          <div class="who-actions"><a class="btn btn--secondary" href="onboarding/" data-i18n>Try a free session</a><a class="link" href="about/everything.html" data-i18n>Everything in Flicky</a></div>
+        </div>
+        <div class="who-shot who-shot--wide"><img src="img/home/child-classroom-tablet-1600.jpg?v=2" srcset="img/home/child-classroom-tablet-900.jpg?v=2 900w, img/home/child-classroom-tablet-1600.jpg?v=2 1600w" sizes="(max-width: 900px) 92vw, 720px" width="1600" height="1112" loading="lazy" alt="Maya’s screen in a live session on a tablet: today’s question on the board, her squad of 10 with the Sparks each has made, and the squad chat" data-i18n-attr="alt"></div>
+      </div
+>
+      <div class="who-panel" id="pan-par" role="tabpanel" aria-labelledby="tab-par" hidden>
+        <div>
+          <h3 data-config="report-h">A report every Saturday</h3>
+          <p data-i18n>One short read that shows how your child is thinking, week by week.</p>
+          <ul><li data-i18n>Logic and Character scores, week by week</li><li data-i18n>Their best reason of the week, word for word</li><li data-i18n>A Character highlight</li><li data-i18n>One question to ask them at dinner</li></ul>
+          <div class="who-actions"><a class="btn btn--secondary" href="#pricing" data-i18n>See plans</a></div>
+        </div>
+        <div class="who-shot"><picture><source media="(max-width: 640px)" srcset="img/home/parent-report-v3-phone.jpg"><img src="img/home/parent-report-v3-1280.jpg" srcset="img/home/parent-report-v3-800.jpg 800w, img/home/parent-report-v3-1280.jpg 1280w, img/home/parent-report-v3.jpg 2560w" sizes="(max-width: 900px) 100vw, 680px" alt="A parent’s weekly report for Maya, week 6" data-i18n-attr="alt" width="1280" height="800"></picture></div>
+      </div>
+      <div class="who-panel" id="pan-safe" role="tabpanel" aria-labelledby="tab-safe" hidden>
+        <div>
+          <h3 data-i18n>Built for kids from the start</h3>
+          <p data-i18n>Safety rules that never switch off.</p>
+          <ul><li data-i18n>No direct messages between kids and no public profiles</li><li data-i18n>A grown-up watches every Squad Live session</li><li data-i18n>Every safety flag reaches a person on our team</li><li data-i18n>A parent gives verified consent before a child account exists</li></ul>
+          <div class="who-actions"><a class="btn btn--secondary" href="about/safety.html" data-i18n>How we keep kids safe</a><a class="link" href="about/privacy.html" data-i18n>Privacy policy</a></div>
+        </div>
+        <div class="who-shot safe-card" aria-hidden="true">
+          <p class="safe-card__k" data-i18n>What other families see</p>
+          <div class="safe-card__kid"><b class="kid" style="--c:#ff8fb8">M</b><span>Maya</span></div>
+          <ul class="safe-card__no"><li data-i18n>Surname</li><li data-i18n>School</li><li data-i18n>Photo</li><li data-i18n>Where she lives</li></ul>
+          <p class="safe-card__say" data-i18n>A first name and an avatar. That’s all.</p>
+        </div>
+      </div>
+      <div class="who-panel" id="pan-sch" role="tabpanel" aria-labelledby="tab-sch" hidden>
+        <div>
+          <h3 data-i18n>A thinking club, ready to run</h3>
+          <p data-i18n>Certified facilitators run each squad live from one console. Schools can run Flicky as a club.</p>
+          <ul><li data-i18n>See every kid’s stand, reason, Sparks and Ladder step as it happens</li><li data-i18n>Spotlight a reason or award a Character point</li><li data-i18n>Report a safety concern in one tap</li><li data-i18n>Facilitators pass a background check and safeguarding training</li></ul>
+          <div class="who-actions"><a class="btn btn--secondary" href="mailto:schools@meetflicky.com" data-i18n>Talk to us about schools</a><a class="link" href="facilitator/#signin" data-i18n>Facilitator sign-in</a></div>
+        </div>
+        <div class="who-shot"><picture><source media="(max-width: 640px)" srcset="img/home/facilitator-today-v2-phone.jpg"><img src="img/home/facilitator-today-v2-1280.jpg" srcset="img/home/facilitator-today-v2-800.jpg 800w, img/home/facilitator-today-v2-1280.jpg 1280w, img/home/facilitator-today-v2.jpg 2560w" sizes="(max-width: 900px) 100vw, 680px" alt="The facilitator’s Today screen for the Orion squad" data-i18n-attr="alt" width="1280" height="800"></picture></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap grid">
+      <div class="span-4 stack-4">
+        <div class="price-flick" data-flick-pose="idle" aria-hidden="true"></div>
+        <h2 id="pricing-h" data-i18n><span class="squig">Plans</span></h2>
+        <p class="t-lead muted" data-config="plans-lead">Both plans: ages 8–16, the 12-week Season and the Ladder, a parent report every Saturday and small private squads.</p>
+      </div>
+      <article class="card card--plan span-4 start-5" data-plan="playground">
+        <img class="plan-ic" src="assets/flick-icon.svg" alt="" width="44" height="44">
+        <h3 data-config="plan-name">Playground</h3>
+        <p class="muted" data-config="plan-led">Flick runs the session</p>
+        <p class="price"><span class="t-stat" data-config="plan-price">$19</span><span class="muted" data-i18n>per child a month</span></p>
+        <a class="btn btn--secondary" href="onboarding/" data-config="plan-try">Try Playground</a>
+        <ul class="checks"><li data-config="plan-mode">Text sessions, 30 minutes</li><li data-config="plan-squad">Squads of up to 12, twice a week</li><li data-i18n>Flick scores every reason and asks a question back</li></ul>
+      </article>
+      <article class="card card--plan is-featured span-4 start-9" data-plan="squadlive">
+        <div class="plan-faces" aria-hidden="true"><i style="background:#8ee05a">K</i><i style="background:#c9a7ff">A</i><i style="background:#7fb2ff">H</i><i style="background:#ffd23f">B</i></div>
+        <h3 data-config="plan-name">Squad Live</h3>
+        <p class="muted" data-config="plan-led">A certified facilitator plus Flick</p>
+        <p class="price"><span class="t-stat" data-config="plan-price">$79</span><span class="muted" data-i18n>per child a month</span></p>
+        <a class="btn btn--primary" href="onboarding/" data-config="plan-try">Try Squad Live</a>
+        <ul class="checks"><li data-config="plan-mode">Voice and video, 45 minutes</li><li data-config="plan-squad">Squads of 10, twice a week</li><li data-i18n>A grown-up watches every session</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid">
+      <div class="span-5 stack-4">
+        <div class="faq-head"><h2 id="faq-h" data-i18n><span class="squig">Questions</span></h2><div class="faq-flick" data-flick-pose="wonder" aria-hidden="true"></div></div>
+        <p class="t-lead muted" data-i18n>Something else? We answer within a day.</p>
+        <a class="link" href="mailto:hello@meetflicky.com" data-i18n>Write to us</a>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item"><h3 data-i18n>Does Flick give the answers?</h3><p data-i18n>Never. Flick scores the reasons and asks one short question back. The kids do the thinking.</p></div>
+        <div class="faq__item"><h3 data-i18n>Is it safe for my child?</h3><p data-i18n>Yes. Squads are small and private, kids can’t message each other, a grown-up watches every Squad Live session and every safety flag reaches a person.</p></div>
+        <div class="faq__item"><h3 data-i18n>Can my child make Flicky their own?</h3><p data-i18n>Yes. Kids choose the look of their live room: a classroom, a space station, a jungle, a detective’s office and five more. They can also pick Flick’s outfit. Each child shows up as a round buddy character, never a photo, so nobody in the squad sees their face.</p></div>
+        <div class="faq__item"><h3 data-i18n>What do you know about my child?</h3><p data-i18n>Their first name, age band, language and values pack. We never ask for religion, ethnicity or health information.</p></div>
+        <div class="faq__item"><h3 data-i18n>Can I read my child’s chats?</h3><p data-i18n>You see reasons, scores and a weekly report. Chats stay private, except what was said in a safety incident involving your child.</p></div>
+        <div class="faq__item"><h3 data-i18n>Can we cancel any time?</h3><p data-i18n>Yes. Nothing renews unless you pick a plan, and payment only happens on our provider’s secure page.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="close-row">
+      <div class="fword" aria-hidden="true"><span>f</span><span>l</span><span class="wob">i</span><span>c</span><span>k</span><span class="fword__y">y</span><span class="perch"><span data-flick-pose="idle"></span><span data-flick-pose="cheer"></span></span></div>
+        <div class="close-side"><h2 id="close-h" data-i18n>Try a session free today</h2><p class="t-lead" data-config="trial-terms">Your first session is free, no card needed. Nothing renews unless you pick a plan.</p><a class="btn btn--primary" href="onboarding/"><span data-i18n>Try a free session</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <p class="footer__lede" data-config="footer-lede">A thinking sport for kids 8–16.</p>
+<a class="footer__mail" href="mailto:hello@meetflicky.com">hello@meetflicky.com</a>
+        </div>
+        <div class="span-2 footer__col"><h3 data-i18n>Sign in</h3><ul><li><a data-i18n href="onboarding/#signin-kid">Kids: family code</a></li><li><a data-i18n href="onboarding/#signin">Parents</a></li><li><a data-i18n href="facilitator/#signin">Facilitators</a></li><li><a data-i18n href="portal/">Staff portal</a></li></ul></div>
+<div class="span-2 footer__col"><h3 data-i18n>Flicky</h3><ul><li><a data-i18n href="#session">How a session works</a></li><li><a data-i18n href="about/everything.html#season">How a Season works</a></li><li><a data-i18n href="#pricing">Plans and prices</a></li><li><a data-i18n href="about/everything.html">How Flick scores</a></li><li><a data-i18n href="about/schools.html">For schools</a></li><li><a data-i18n href="about/facilitate.html">Become a facilitator</a></li></ul></div>
+<div class="span-2 footer__col"><h3 data-i18n>Safety &amp; privacy</h3><ul><li><a data-i18n href="about/safety.html">Keeping kids safe</a></li><li><a data-i18n href="about/privacy.html">Privacy policy</a></li><li><a data-i18n href="about/terms.html">Terms</a></li><li><a data-i18n href="about/cookies.html">Cookies</a></li></ul></div>
+<div class="span-2 footer__col"><h3 data-i18n>Help</h3><ul><li><a data-i18n href="#faq">Questions</a></li><li><a data-i18n href="mailto:hello@meetflicky.com">Contact us</a></li><li><a data-i18n href="about/safety.html#concern">Report a concern</a></li><li><a data-i18n href="account/">Your account</a></li></ul></div>
+</div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Flicky</span>
+        <span class="footer__lang" data-lang-slot="lang-switch--footer"></span>
+        
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/flick-poses.js?v=2"></script>
+<script src="js/flicky/api.js"></script>
+<!-- mock backend: replace with the real adapter -->
+<script src="mock/seed.js"></script>
+<script src="mock/adapter.js"></script>
+<!-- /mock -->
+<!-- home.js boots Flicky (config + translations), fills and translates the page, then imports the kit modules
+     (assets/system.js, assets/motion/motion.js, assets/layout/layout.js) in this order, so their word splitting
+     (hero h1, the word-highlight moment) works on the translated text. -->
+<script src="js/flicky/season-stops.js"></script>
+<script src="js/home.js?v=22"></script>
+</body>
+</html>

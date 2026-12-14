@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flicky mockup: minimal trophy cards with header, footer and rarity border</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:#ece7dc;font-family:Nunito,sans-serif;color:#172140}
+.grid{display:grid;grid-template-columns:repeat(4,290px);gap:28px}
+.lab{font:900 12px Nunito;letter-spacing:.08em;text-transform:uppercase;color:#7a7468;margin:0 0 8px}
+.frame{width:290px;height:440px;border-radius:30px;padding:8px;position:relative}
+.frame.common{background:#c9c2b4}
+.frame.bright{background:var(--glow);box-shadow:0 0 0 3px #fff,0 0 24px 4px var(--glow)}
+.frame.rare{background:conic-gradient(from 210deg,#ffd84a,#ff8fb1,#9b6dff,#5ec8ff,#5be3b0,#ffd84a)}
+.frame.rare::after{content:"";position:absolute;inset:0;border-radius:30px;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.55) 46%,transparent 60%);pointer-events:none}
+.card{position:relative;z-index:1;height:100%;border-radius:23px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--tx)}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#141a33;color:#f6efdc}
+.logo{font:800 21px "Bricolage Grotesque";letter-spacing:-.03em}
+.meta{display:flex;align-items:center;gap:7px;font:900 12.5px Nunito}
+.tier{border-radius:999px;padding:2px 9px;font-size:11px;color:#172140;background:var(--glow)}
+.rare .tier{background:linear-gradient(135deg,#ffd84a,#ff8fb1,#9b6dff)}
+.body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 20px 0}
+.obj{width:150px;height:150px;margin-bottom:10px}
+.title{font:800 27px/1 "Bricolage Grotesque";letter-spacing:-.02em;margin:0}
+.who{font:900 14px Nunito;margin:10px 0 0}
+.q{font:700 12.5px Nunito;margin:3px 0 0;opacity:.72}
+.ft{display:flex;justify-content:space-between;margin:0 16px;padding:11px 0 13px;border-top:1.5px solid var(--line);font:900 11.5px Nunito;letter-spacing:.02em;opacity:.8}
+.note{margin-top:26px;font:700 14px/1.55 Nunito;color:#4a463d;max-width:1240px}
+</style>
+</head>
+<body>
+<div class="grid" id="g"></div>
+<p class="note">Minimal trophy in the middle, one per achievement, flat and simple. Dark header (logo, rarity, card number), thin footer (date, week, flicky.app), rarity border: plain (common), glowing (bright), holographic foil (★ rare). The metal follows rarity too: bronze, silver, gold. First name and squad only.</p>
+<script>
+const K = '#172140';
+const METAL = { bronze: ['#d08a52', '#a9662f', '#f0b989'], silver: ['#c9d1dc', '#8e99aa', '#eef2f7'], gold: ['#f2c43b', '#d39b17', '#ffe48a'] };
+const ribbon = `<path d="M52 6h18l14 40H66z" fill="#ff5a4e"/><path d="M98 6H80L66 46h18z" fill="#3d7bff"/>`;
+const shine = (d) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>`;
+const OBJ = {
+  /* gold cup with a bolt */
+  cup: (m) => `<path d="M30 30c-16 0-16 30 8 34M120 30c16 0 16 30-8 34" fill="none" stroke="${m[1]}" stroke-width="9" stroke-linecap="round"/>
+    <path d="M38 18h74v30c0 26-16 42-37 42S38 74 38 48z" fill="${m[0]}"/>${shine('M48 28v22')}
+    <path d="M78 32 66 60h11l-5 20 16-30H77l6-18z" fill="${K}"/>
+    <rect x="68" y="90" width="14" height="18" fill="${m[1]}"/><rect x="52" y="106" width="46" height="10" rx="3" fill="${m[1]}"/>
+    <rect x="44" y="118" width="62" height="22" rx="5" fill="${K}"/><text x="75" y="134" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="${m[0]}" letter-spacing="1.5">MAYA</text>`,
+  /* round medal with an icon */
+  medal: (m, icon) => `${ribbon}<circle cx="75" cy="96" r="44" fill="${m[1]}"/><circle cx="75" cy="96" r="36" fill="${m[0]}"/>${shine('M54 74a32 32 0 0 1 30-10')}${icon}`,
+  /* star badge with an icon */
+  star: (m, icon) => `<path d="M75 8l19 40 44 5-33 30 9 44-39-22-39 22 9-44-33-30 44-5z" fill="${m[0]}" stroke="${m[1]}" stroke-width="6" stroke-linejoin="round"/>${shine('M60 50l8-16')}${icon}`,
+  /* shield with an icon */
+  shield: (m, icon) => `<path d="M75 8l56 18v40c0 38-26 62-56 74-30-12-56-36-56-74V26z" fill="${m[0]}" stroke="${m[1]}" stroke-width="6" stroke-linejoin="round"/><path d="M75 20l44 14v32c0 30-20 50-44 60-24-10-44-30-44-60V34z" fill="none" stroke="#fff" stroke-width="2.5" opacity=".45"/>${icon}`,
+  /* rosette with an icon */
+  rosette: (m, icon) => `<path d="M58 100l-14 44 18-8 10 14 8-46zM92 100l14 44-18-8-10 14-8-46z" fill="${m[1]}"/>
+    <path d="M75 12l10 10 14-4 4 14 14 4-4 14 10 10-10 10 4 14-14 4-4 14-14-4-10 10-10-10-14 4-4-14-14-4 4-14-10-10 10-10-4-14 14-4 4-14 14 4z" fill="${m[0]}"/>
+    <circle cx="75" cy="66" r="30" fill="#fff" opacity=".35"/>${icon}`,
+};
+/* icons centred near (75, 96) for medals, (75, 70) for star/shield/rosette */
+const ic = {
+  magnifier: (y) => `<circle cx="70" cy="${y - 6}" r="15" fill="none" stroke="${K}" stroke-width="7"/><path d="M81 ${y + 5}l14 14" stroke="${K}" stroke-width="9" stroke-linecap="round"/>`,
+  rethink: (y) => `<path d="M90 ${y - 12}a20 20 0 1 0 4 18" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/><path d="M84 ${y - 26}l12 12-16 4z" fill="${K}"/>`,
+  up: (y) => `<path d="M75 ${y - 26}l20 22H83v24H67V${y - 4}H55z" fill="${K}"/>`,
+  because: (y) => `<path d="M50 ${y - 18}h50v28H76l-14 12V${y + 10}H50z" fill="${K}"/><circle cx="64" cy="${y - 4}" r="4" fill="#fff"/><circle cx="75" cy="${y - 4}" r="4" fill="#fff"/><circle cx="86" cy="${y - 4}" r="4" fill="#fff"/>`,
+  pin: (y) => `<rect x="54" y="${y - 16}" width="42" height="34" rx="3" fill="#fff" stroke="${K}" stroke-width="5"/><path d="M62 ${y - 4}h26M62 ${y + 6}h18" stroke="${K}" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="${y - 18}" r="7" fill="#ff5a4e" stroke="${K}" stroke-width="3.5"/>`,
+  ear: (y) => `<path d="M66 ${y + 22}q-10-8-10-24a19 19 0 1 1 38 0q0 10-8 15t-7 14q-2 7-11 7" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/><path d="M68 ${y - 2}a7 7 0 1 1 14 0" fill="none" stroke="${K}" stroke-width="6" stroke-linecap="round"/>`,
+  fake: (y) => `<path d="M52 ${y - 12}q23-8 46 0 1 20-8 29-8 8-15 8t-15-8Q51 ${y + 8} 52 ${y - 12}z" fill="${K}"/><ellipse cx="66" cy="${y - 1}" rx="5" ry="4" fill="#fff"/><ellipse cx="84" cy="${y - 1}" rx="5" ry="4" fill="#fff"/><path d="M76 ${y - 18}l-5 12 6 6-5 12" fill="none" stroke="#ff5a4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+};
+const CARDS = [
+  { t: 'Face-off champion', r: 'rare', metal: 'gold', bg: '#141a33', tx: '#fff', glow: '#ffd36b', o: m => OBJ.cup(m), q: 'Is a white lie ever kind?', n: 3 },
+  { t: 'Caught Flick', r: 'bright', metal: 'silver', bg: '#fbf6ec', tx: K, glow: '#8fd2ff', o: m => OBJ.medal(m, ic.magnifier(98)), q: 'Should phones be allowed at lunch?', n: 4 },
+  { t: 'Brave rethink', r: 'bright', metal: 'silver', bg: '#ffc93c', tx: K, glow: '#c9a8ff', o: m => OBJ.star(m, ic.rethink(80)), q: 'Is it fair to keep animals in zoos?', n: 5 },
+  { t: 'Climbed a step', r: 'common', metal: 'bronze', bg: '#e3f4ea', tx: K, glow: '#7ee0a8', o: m => OBJ.medal(m, ic.up(98)), q: 'Should homework be banned?', n: 6 },
+  { t: 'Gave a reason', r: 'common', metal: 'bronze', bg: '#e6ecff', tx: K, glow: '#9db4ff', o: m => OBJ.rosette(m, ic.because(68)), q: 'Can a robot be a good friend?', n: 7 },
+  { t: 'Real example', r: 'common', metal: 'bronze', bg: '#1f6f63', tx: '#fff', glow: '#8fe9da', o: m => OBJ.shield(m, ic.pin(72)), q: 'Is it okay to copy a friend’s idea?', n: 8 },
+  { t: 'Fair listener', r: 'bright', metal: 'silver', bg: '#ffe3ee', tx: K, glow: '#ff9fc7', o: m => OBJ.rosette(m, ic.ear(66)), q: 'Should kids get a vote?', n: 9 },
+  { t: 'Spotted the fake', r: 'rare', metal: 'gold', bg: '#2a2140', tx: '#fff', glow: '#ffd2a6', o: m => OBJ.shield(m, ic.fake(70)), q: 'Can you trust a photo online?', n: 10 },
+];
+document.getElementById('g').innerHTML = CARDS.map(c => `<div><p class="lab">${c.t} · ${c.r} · ${c.metal}</p>
+  <div class="frame ${c.r}" style="--glow:${c.glow}"><div class="card" style="--bg:${c.bg};--tx:${c.tx};--line:${c.tx === '#fff' ? 'rgba(255,255,255,.2)' : 'rgba(23,33,64,.15)'}">
+  <div class="hd"><span class="logo">flicky</span><span class="meta">${c.r === 'common' ? '' : `<span class="tier">${c.r === 'rare' ? '★ Rare' : 'Bright'}</span>`}${c.n} / 12</span></div>
+  <div class="body"><svg class="obj" viewBox="0 0 150 150" aria-hidden="true">${c.o(METAL[c.metal])}</svg>
+  <p class="title">${c.t}</p><p class="who">Maya · Orion squad</p><p class="q">${c.q}</p></div>
+  <div class="ft"><span>Dec 4, 2026 · Week ${c.n + 2}</span><span>flicky.app</span></div></div></div></div>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# The local LiveKit server for development (npm run livekit). Keys come from .env (LIVEKIT_KEYS is set by the launcher),
+# never from this file. Your own server gets its own config: see docs/install (B6).
+port: 7880
+bind_addresses:
+  - 127.0.0.1
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50200
+  use_external_ip: false
+  node_ip: 127.0.0.1
+room:
+  # Rooms are made by Flicky's server only: a token alone cannot open a new room.
+  auto_create: false
+  empty_timeout: 300
+  departure_timeout: 20
+  max_participants: 16
+logging:
+  level: info

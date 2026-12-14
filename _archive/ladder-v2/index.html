@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Ladder · Flicky</title>
+<meta name="description" content="Flicky live session prototype: the Ladder. Made-up data.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#172140">
+<link rel="icon" href="../assets/flick-icon.svg" type="image/svg+xml">
+<script src="../js/flicky/i18n.js"></script>
+<link rel="stylesheet" href="../css/flicky-shared.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/flick.css">
+<link rel="stylesheet" href="ladder.css?v=40">
+</head>
+<body>
+<a class="skip" href="#dock" data-i18n>Skip to your turn</a>
+<div class="netbar" id="net" role="status" aria-live="polite" hidden></div>
+<div class="game">
+  <header class="g-top">
+    <div class="gt-id">
+      <a class="icon-btn" href="../student/#home" aria-label="Back to home" data-i18n-attr="aria-label"><svg class="flip-rtl" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a>
+      <div class="g-title"><b data-i18n>The Ladder</b><span id="who-sub"></span></div>
+      <button type="button" class="flag-btn" data-act="report" aria-label="Tell a grown-up" data-i18n-attr="aria-label"><span aria-hidden="true">🚩</span><em class="fl-long" data-i18n>Tell a grown-up</em><em class="fl-short" aria-hidden="true" data-i18n>Help</em></button>
+    </div>
+    <ol class="steps" id="steps" aria-label="Rounds" data-i18n-attr="aria-label"></ol>
+    <div class="gt-tools">
+      <div class="power" id="power" aria-label="Your Character points and power-ups" data-i18n-attr="aria-label"></div>
+      <button type="button" class="look-btn" data-act="look" aria-label="Room look" data-i18n-attr="aria-label"><span aria-hidden="true">🎨</span><em data-i18n>Room look</em></button>
+      <button type="button" class="help-btn" data-act="rules" aria-label="How the Ladder works" data-i18n-attr="aria-label"><span aria-hidden="true">?</span><em data-i18n>How to play</em></button>
+    </div>
+    <p class="sr" id="round" aria-live="polite"></p>
+  </header>
+
+  <section class="qbar" aria-label="Today’s question" data-i18n-attr="aria-label"><span class="qk" aria-hidden="true">💭</span><p id="q"></p></section>
+
+  <section class="stage-wrap" aria-label="The Ladder" data-i18n-attr="aria-label">
+    <p class="watching" id="watching" hidden></p>
+    <div class="teams" id="teams" hidden role="group" aria-label="Squad scores" data-i18n-attr="aria-label"></div>
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <section class="call" id="call" aria-label="Voice call" data-i18n-attr="aria-label" hidden></section>
+  <section class="talk" aria-live="polite" id="talk"></section>
+  <section class="dock" id="dock" tabindex="-1"></section>
+</div>
+
+<div class="scrim" data-close></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1" inert></div>
+<div class="faceoff" id="faceoff" tabindex="-1" role="dialog" aria-modal="true" aria-label="Face-off" data-i18n-attr="aria-label" hidden></div>
+<div class="lobby" id="lobby" role="region" aria-label="Waiting room" data-i18n-attr="aria-label" hidden></div>
+<div class="reveal" id="reveal" role="dialog" aria-modal="true" aria-label="Session results" data-i18n-attr="aria-label" hidden></div>
+<div class="toast" role="status" aria-live="polite"></div>
+<div class="confetti" aria-hidden="true"></div>
+<script src="../js/flicky/api.js"></script>
+<!-- mock backend: the real adapter replaces these lines -->
+<script src="../mock/seed.js"></script>
+<script src="../mock/adapter.js"></script>
+<script src="../mock/live-engine.js"></script>
+<script src="../mock/live.js"></script>
+<script src="../mock/student.js"></script>
+<script src="../mock/cards.js"></script>
+<script src="../mock/ladder.js"></script>
+<!-- /mock -->
+<script src="../student/flick-art.js?v=1"></script>
+<script src="../student/kids-shared.js?v=2"></script>
+<script src="ladder.js?v=40"></script>
+</body>
+</html>

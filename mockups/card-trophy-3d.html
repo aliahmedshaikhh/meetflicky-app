@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flicky mockup: 3D achievement badges and world backgrounds</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:#e9e4d6;font-family:Nunito,sans-serif;color:#172140}
+.grid{display:grid;grid-template-columns:repeat(4,300px);gap:26px}
+.lab{font:900 12px Nunito;letter-spacing:.08em;text-transform:uppercase;color:#7a7468;margin:0 0 8px}
+.frame{width:300px;height:470px;border-radius:30px;padding:9px;position:relative}
+.frame.common{background:var(--edge)}
+.frame.bright{background:var(--edge);box-shadow:0 0 0 3px #fff,0 0 26px 6px var(--glow)}
+.frame.rare{background:conic-gradient(from 210deg,#ffd84a,#ff8fb1,#9b6dff,#5ec8ff,#5be3b0,#ffd84a)}
+.frame.rare::after{content:"";position:absolute;inset:0;border-radius:30px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);pointer-events:none}
+.card{position:relative;z-index:1;height:100%;border-radius:22px;border:3.5px solid #1d1a16;overflow:hidden;display:flex;flex-direction:column}
+.hd{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:11px 15px;background:#1d1a16;color:#f6efdc}
+.logo{font:800 22px "Bricolage Grotesque";letter-spacing:-.03em}
+.meta{display:flex;align-items:center;gap:7px;font:900 13px Nunito}
+.tier{border-radius:999px;padding:2px 9px;font-size:11.5px;color:#172140;background:var(--glow)}
+.rare .tier{background:linear-gradient(135deg,#ffd84a,#ff8fb1,#9b6dff)}
+.bg{position:absolute;inset:0;z-index:0}
+.body{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 16px 2px}
+.badge{width:206px;height:206px;margin-bottom:-4px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.35))}
+.badge img{width:100%;height:100%;display:block}
+.body p{text-shadow:0 1px 8px rgba(0,0,0,.18)}
+.title{font:800 24px/1.02 "Bricolage Grotesque";letter-spacing:-.02em;margin:2px 0 0;color:var(--tx)}
+.who{font:900 14px Nunito;margin:6px 0 0;color:var(--tx)}
+.q{font:700 12px Nunito;margin:2px 0 0;color:var(--tx);opacity:.78}
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:12px 12px 0}
+.stats div{background:rgba(20,18,24,.86);color:#f6efdc;border-radius:12px;text-align:center;padding:7px 3px 6px;font:800 10.5px Nunito;white-space:nowrap;backdrop-filter:blur(4px)}
+.stats b{display:block;color:#fff;font:900 18px Nunito;line-height:1.15}
+.ft{position:relative;z-index:1;display:flex;justify-content:space-between;padding:9px 15px 11px;font:900 12px Nunito;color:var(--tx)}
+.note{margin-top:24px;font:700 14px/1.55 Nunito;color:#4a463d;max-width:1280px}
+</style>
+</head>
+<body>
+<div class="grid" id="g"></div>
+<p class="note">Badges are real 3D models (bevelled metal rim, enamel face, raised parts), rendered once per card. Each room look has its own painted background. Border = rarity. First name and squad only.</p>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ---------- world backgrounds (painted with CSS/SVG, one per room look) ---------- */
+const BG = {
+  detective: { tx: '#fff6e0', css: `radial-gradient(260px 220px at 50% 34%,rgba(255,214,140,.75),transparent 70%),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 36px),linear-gradient(#5a3b26,#2c1c14 75%)`,
+    svg: `<rect x="20" y="40" width="70" height="52" fill="#f6efdc" opacity=".16" transform="rotate(-8 55 66)"/><rect x="200" y="30" width="62" height="70" fill="#f6efdc" opacity=".14" transform="rotate(6 231 65)"/><path d="M50 66 L150 120 L232 62" stroke="#c0281f" stroke-width="2" fill="none" opacity=".55"/><circle cx="55" cy="44" r="5" fill="#c0281f" opacity=".7"/><circle cx="231" cy="34" r="5" fill="#c0281f" opacity=".7"/>` },
+  club: { tx: '#ffffff', css: `radial-gradient(120px 140px at 18% 6%,rgba(255,255,230,.8),transparent 70%),radial-gradient(120px 140px at 82% 6%,rgba(255,255,230,.8),transparent 70%),repeating-linear-gradient(90deg,#1f8a57 0 34px,#1b7c4e 34px 68px)`,
+    svg: `${Array.from({ length: 22 }, (_, i) => `<circle cx="${10 + i * 13}" cy="${20 + (i % 3) * 7}" r="3" fill="#fff" opacity=".35"/>`).join('')}` },
+  creatures: { tx: '#06302b', css: `linear-gradient(#8fe3d6,#3fb7a5 60%,#2a8f80)`,
+    svg: `<path d="M120 0 Q110 120 140 260 L170 260 Q150 120 170 0z" fill="#fff" opacity=".35"/><ellipse cx="34" cy="150" rx="30" ry="8" fill="#5be36f" stroke="#1d5a32" stroke-width="2"/><ellipse cx="252" cy="120" rx="28" ry="7" fill="#5be36f" stroke="#1d5a32" stroke-width="2"/>${[30, 70, 210, 250, 190].map((x, i) => `<circle cx="${x}" cy="${60 + i * 34}" r="${4 + i % 3 * 2}" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>`).join('')}` },
+  show: { tx: '#ffffff', css: `conic-gradient(from 200deg at 50% -10%,transparent 0 12deg,rgba(255,240,180,.45) 12deg 22deg,transparent 22deg 38deg,rgba(255,170,230,.4) 38deg 48deg,transparent 48deg),radial-gradient(circle at 50% 40%,#7a35c9,#2a1450 70%)`,
+    svg: `${Array.from({ length: 14 }, (_, i) => `<circle cx="${12 + i * 20}" cy="12" r="5" fill="#ffd84a" opacity=".9"/>`).join('')}<rect x="0" y="300" width="280" height="80" fill="#1a0b33" opacity=".6"/>` },
+  space: { tx: '#ffffff', css: `radial-gradient(160px 160px at 80% 18%,rgba(140,120,255,.5),transparent 70%),radial-gradient(200px 160px at 10% 80%,rgba(60,180,255,.35),transparent 70%),linear-gradient(#0b1030,#1b2160)`,
+    svg: `${Array.from({ length: 60 }, (_, i) => `<circle cx="${(i * 47) % 280}" cy="${(i * 83) % 380}" r="${i % 7 ? 1 : 2}" fill="#fff" opacity="${.4 + (i % 5) / 10}"/>`).join('')}<circle cx="236" cy="66" r="26" fill="#ff9f6b" stroke="#1d1a16" stroke-width="2"/><ellipse cx="236" cy="66" rx="42" ry="9" fill="none" stroke="#ffd84a" stroke-width="3" transform="rotate(-16 236 66)"/>` },
+  ocean: { tx: '#ffffff', css: `conic-gradient(from 170deg at 30% -20%,transparent 0 6deg,rgba(255,255,255,.25) 6deg 10deg,transparent 10deg 18deg,rgba(255,255,255,.2) 18deg 21deg,transparent 21deg),linear-gradient(#3fb4f0,#1468b8 70%,#0c3f7a)`,
+    svg: `<path d="M0 360 Q40 340 70 360 T140 360 T210 360 T280 360 V380 H0z" fill="#ff8f7a" opacity=".7"/>${[50, 90, 230, 250].map((x, i) => `<circle cx="${x}" cy="${90 + i * 50}" r="${3 + i}" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>`).join('')}` },
+  jungle: { tx: '#ffffff', css: `radial-gradient(200px 180px at 50% 30%,rgba(255,250,190,.55),transparent 70%),linear-gradient(#5aa63a,#2d6b20 70%,#1c4a14)`,
+    svg: `${[[0, 0, 30], [280, 10, -150], [0, 300, 40], [280, 320, -130]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0 Q60 -10 110 20 Q60 40 0 0z" fill="#1f5a17" opacity=".85"/><path d="M0 0 Q70 30 120 80 Q50 70 0 0z" fill="#3d8a2a" opacity=".85"/></g>`).join('')}<path d="M140 0 Q120 120 150 380" stroke="#6b4a2b" stroke-width="5" fill="none" opacity=".5"/>` },
+  trial: { tx: '#1d1a16', css: `radial-gradient(200px 160px at 50% 30%,rgba(255,240,210,.9),transparent 70%),linear-gradient(#efe9df,#cfc6b6)`,
+    svg: `${[24, 76, 204, 256].map(x => `<rect x="${x - 12}" y="40" width="24" height="300" fill="#fff" stroke="#a89f90" stroke-width="2"/><rect x="${x - 17}" y="32" width="34" height="10" fill="#e2dccf" stroke="#a89f90" stroke-width="2"/>`).join('')}<path d="M0 32 L140 4 L280 32z" fill="#e2dccf" stroke="#a89f90" stroke-width="2"/><rect x="0" y="340" width="280" height="40" fill="#bdb3a2"/>` },
+};
+
+/* ---------- badge geometry: outline shapes and the parts that stand out ---------- */
+const SHAPES = {
+  shield: 'M86 6 152 28v54c0 44-30 70-66 84C50 152 20 126 20 82V28z',
+  circle: 'M86 6a80 80 0 1 1-.1 0z',
+  hex: 'M86 4 158 44v84L86 168 14 128V44z',
+  star: 'M86 2l22 44 48 6-35 34 9 48-44-23-44 23 9-48-35-34 48-6z',
+  burst: 'M86 2l16 22 26-8 4 27 27 6-9 26 21 18-23 15 7 26-27 1-8 26-24-13-20 18-14-23-27 3 3-27-25-11 15-22-17-21 26-9-1-27 27 3z',
+};
+/* each part: [svg path, colour, height, material] ; material m = metal, e = enamel, i = ink */
+const P = (d, c, h = 1, m = 'e') => ({ d, c, h, m });
+const BADGES = {
+  faceoff: { shape: 'shield', rim: '#f0b429', face: '#e8432f', parts: [
+    P('M70 38 52 92h20l-12 44 44-60H80l14-38z', '#ffffff', 2.4), P('M110 38 92 92h20l-12 44 44-60h-24l14-38z', '#ffd84a', 2.0, 'm') ] },
+  catch: { shape: 'circle', rim: '#3aa0e8', face: '#e9f6ff', parts: [
+    P('M48 54h44v58H48z', '#ffc93c', 1.6), P('M58 72a5 5 0 1 0 .1 0zM78 72a5 5 0 1 0 .1 0z', '#1d1a16', 2.2, 'i'),
+    P('M96 58a30 30 0 1 0 .1 0zm0 9a21 21 0 1 1-.1 0z', '#d0d6e0', 2.6, 'm'), P('M114 112l8-8 24 24-8 8z', '#ff5a4e', 2.6),
+    P('M126 34h10l-3 26h-4zM128 66a5 5 0 1 0 .1 0z', '#ff5a4e', 2.2) ] },
+  rethink: { shape: 'hex', rim: '#8a4fe0', face: '#fff1c2', parts: [
+    P('M86 46a26 26 0 0 0-14 48v12h28V94a26 26 0 0 0-14-48z', '#ffffff', 2.2), P('M72 110h28v8H72zM76 122h20v6H76z', '#9aa3b2', 2.0, 'm'),
+    P('M78 70l6 8 12-14 5 4-17 20-11-14z', '#22b36b', 2.6),
+    P('M124 58a46 46 0 0 1-10 70l-6-6a38 38 0 0 0 8-58z', '#9b6dff', 2.0), P('M100 122l20 16 2-24z', '#9b6dff', 2.0) ] },
+  climb: { shape: 'star', rim: '#2fb36a', face: '#e6fff0', parts: [
+    P('M52 120h22v-16h22V88h22v32z', '#ffffff', 2.0), P('M112 58a12 12 0 1 0 .1 0z', '#ff8fb1', 2.6),
+    P('M60 100 92 68l6 6-32 32z', '#1d1a16', 2.2, 'i'), P('M82 62h22v22l-8-8z', '#1d1a16', 2.2, 'i') ] },
+  reason: { shape: 'circle', rim: '#f0b429', face: '#3d6ef0', parts: [
+    P('M40 54h92v56H88l-26 22v-22H40z', '#ffffff', 2.2), P('M64 82a7 7 0 1 0 .1 0zM86 82a7 7 0 1 0 .1 0zM108 82a7 7 0 1 0 .1 0z', '#3d6ef0', 2.8) ] },
+  example: { shape: 'shield', rim: '#22b3a0', face: '#f2fffb', parts: [
+    P('M48 54h76v62H48z', '#fffaf0', 1.6), P('M58 104l16-20 10 12 8-8 18 16z', '#5be3b0', 2.2), P('M102 64a7 7 0 1 0 .1 0z', '#ffd84a', 2.2, 'm'),
+    P('M86 40a10 10 0 1 0 .1 0z', '#ff5a4e', 2.8), P('M124 100a18 18 0 1 0 .1 0z', '#22b36b', 2.4), P('M114 118l4-4 5 5 10-12 4 4-14 16z', '#ffffff', 3.0) ] },
+  listen: { shape: 'burst', rim: '#ff5aa0', face: '#fff0f6', parts: [
+    P('M70 120q-10-8-10-26a28 28 0 1 1 56 0q0 14-12 22t-10 20q-2 10-16 10z', '#ffd2b8', 2.0),
+    P('M126 58q10 16 0 34l-6-3q8-14 0-28zM138 46q18 28 0 58l-6-3q14-26 0-52z', '#ff4fa3', 2.2), P('M46 52c-6-8 4-16 9-8 5-8 15 0 9 8l-9 9z', '#ff4fa3', 2.6) ] },
+  fake: { shape: 'hex', rim: '#f08a2a', face: '#3a3150', parts: [
+    P('M46 66q40-14 80 0 2 34-14 50-14 14-26 14t-26-14Q44 100 46 66z', '#ffffff', 2.0),
+    P('M61 84a9 7 0 1 0 .1 0zM93 84a9 7 0 1 0 .1 0z', '#1d1a16', 2.6, 'i'), P('M86 58l4 2-7 16 10 10-8 18-4-2 7-15-10-10z', '#ff5a4e', 2.8),
+    P('M98 116l50-10 4 20-50 10z', '#ff5a4e', 2.4) ] },
+};
+
+const W = 420, renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(W, W); renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMappingExposure = 1.45;
+const pmrem = new THREE.PMREMGenerator(renderer), env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const loader = new SVGLoader();
+const shapesOf = d => loader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}"/></svg>`).paths.flatMap(p => SVGLoader.createShapes(p));
+const mat = (c, kind) => kind === 'm' ? new THREE.MeshStandardMaterial({ color: c, metalness: .7, roughness: .25 })
+  : kind === 'i' ? new THREE.MeshStandardMaterial({ color: c, metalness: .1, roughness: .5 })
+  : new THREE.MeshPhysicalMaterial({ color: c, metalness: 0, roughness: .28, clearcoat: 1, clearcoatRoughness: .12 });
+function extrude(d, depth, bevel, material, z, scale = 1) {
+  const g = new THREE.ExtrudeGeometry(shapesOf(d), { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * .8, bevelSegments: 4, curveSegments: 24 });
+  g.translate(-86, -86, 0); g.scale(scale, scale, 1); const m = new THREE.Mesh(g, material); m.position.z = z; return m;
+}
+function sparkle(x, y, s) { const d = `M${x} ${y - s}L${x + s * .3} ${y - s * .3}L${x + s} ${y}L${x + s * .3} ${y + s * .3}L${x} ${y + s}L${x - s * .3} ${y + s * .3}L${x - s} ${y}L${x - s * .3} ${y - s * .3}z`; return d; }
+function render(id) {
+  const b = BADGES[id], scene = new THREE.Scene(); scene.environment = env;
+  const grp = new THREE.Group();
+  grp.add(extrude(SHAPES[b.shape], 14, 5, new THREE.MeshStandardMaterial({ color: b.rim, metalness: .55, roughness: .28, emissive: b.rim, emissiveIntensity: .12 }), 0));
+  grp.add(extrude(SHAPES[b.shape], 4, 2, mat(b.face, 'e'), 14, .8));
+  b.parts.forEach(p => grp.add(extrude(p.d, p.h * 3, 1.6, mat(p.c, p.m), 19)));
+  [[30, 36, 10], [150, 140, 8], [146, 28, 6]].forEach(([x, y, s]) => grp.add(extrude(sparkle(x, y, s), 3, 1.2, new THREE.MeshStandardMaterial({ color: '#ffe27a', metalness: .6, roughness: .2, emissive: '#ffd84a', emissiveIntensity: .25 }), 18)));
+  grp.scale.set(1, -1, 1); grp.rotation.set(-.32, .38, 0.04);
+  scene.add(grp);
+  const key = new THREE.DirectionalLight('#ffffff', 2.6); key.position.set(-120, 200, 300); scene.add(key); const fill = new THREE.DirectionalLight('#ffffff', 1.2); fill.position.set(200, -60, 260); scene.add(fill);
+  scene.add(new THREE.AmbientLight('#ffffff', .35));
+  const cam = new THREE.PerspectiveCamera(30, 1, 1, 2000); cam.position.set(0, 0, 400); cam.lookAt(0, 0, 0);
+  renderer.render(scene, cam); return renderer.domElement.toDataURL('image/png');
+}
+
+const LOOK_EDGE = { detective: ['#8a6a45', '#ffd36b'], club: ['#1d7a4f', '#7ee0a8'], creatures: ['#2bb3a3', '#8fe9da'], show: ['#7a3fd0', '#c9a8ff'], space: ['#3d4fb0', '#9db4ff'], ocean: ['#1e7fc0', '#8fd2ff'], jungle: ['#4f7f22', '#b6e07a'], trial: ['#6b6458', '#ffd2a6'] };
+const CARDS = [
+  ['faceoff', 'Face-off champion', 'rare', 'detective', 'Is a white lie ever kind?', 3, ['+6 ⚡', 'Sparks'], ['⬆ 3', 'To step 3'], ['💛', 'Kindness']],
+  ['catch', 'Caught Flick', 'bright', 'club', 'Should phones be allowed at lunch?', 4, ['+5 ⚡', 'Sparks'], ['= 4', 'Held step 4'], ['🤝', 'Honesty']],
+  ['rethink', 'Brave rethink', 'bright', 'creatures', 'Is it fair to keep animals in zoos?', 5, ['+4 ⚡', 'Sparks'], ['⬆ 4', 'To step 4'], ['🌱', 'Humility']],
+  ['climb', 'Climbed a step', 'common', 'show', 'Should homework be banned?', 6, ['+6 ⚡', 'Sparks'], ['⬆ 5', 'To step 5'], ['🫶', 'Fairness']],
+  ['reason', 'Gave a reason', 'common', 'space', 'Can a robot be a good friend?', 7, ['+3 ⚡', 'Sparks'], ['= 5', 'Held step 5'], ['💛', 'Kindness']],
+  ['example', 'Real example', 'common', 'ocean', 'Is it okay to copy a friend’s idea?', 8, ['+4 ⚡', 'Sparks'], ['= 5', 'Held step 5'], ['🤝', 'Honesty']],
+  ['listen', 'Fair listener', 'bright', 'jungle', 'Should kids get a vote?', 9, ['+3 ⚡', 'Sparks'], ['⬆ 4', 'To step 4'], ['🫶', 'Fairness']],
+  ['fake', 'Spotted the fake', 'rare', 'trial', 'Can you trust a photo online?', 10, ['+5 ⚡', 'Sparks'], ['⬆ 3', 'To step 3'], ['🤝', 'Honesty']],
+];
+document.getElementById('g').innerHTML = CARDS.map(([ic, title, tier, look, q, n, s1, s2, s3]) => { const [edge, glow] = LOOK_EDGE[look], B = BG[look];
+  return `<div><p class="lab">${title} · ${tier} · ${look}</p><div class="frame ${tier}" style="--edge:${edge};--glow:${glow}"><div class="card" style="--tx:${B.tx}">
+  <div class="bg" style="background:${B.css}"><svg viewBox="0 0 280 380" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">${B.svg}</svg></div>
+  <div class="hd"><span class="logo">flicky</span><span class="meta">${tier === 'common' ? '' : `<span class="tier">${tier === 'rare' ? '★ Rare' : 'Bright'}</span>`}${n} / 12</span></div>
+  <div class="body"><div class="badge"><img alt="" src="${render(ic)}"></div><p class="title">${title}</p><p class="who">Maya · Orion squad</p><p class="q">${q}</p></div>
+  <div class="stats">${[s1, s2, s3].map(([b, l]) => `<div><b>${b}</b>${l}</div>`).join('')}</div>
+  <div class="ft"><span>Dec 4, 2026 · Week ${n + 2}</span><span>flicky.app</span></div></div></div></div>`; }).join('');
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

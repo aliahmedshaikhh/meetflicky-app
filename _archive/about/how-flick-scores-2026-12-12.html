@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="round" data-ground="sand" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="../js/flicky/i18n.js"></script>
+<title data-i18n>How Flick scores · Flicky</title>
+<meta name="description" data-i18n-attr="content" content="How Flick scores children’s reasons: Sparks, the Logic and Character scores, how a Season works, what Flick never does, the safety filter and how to challenge Flick.">
+<link rel="icon" href="../assets/flick-icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#fffbf0">
+<meta name="site-kind" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Figtree:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/flicky-shared.css">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../css/flick.css?v=38">
+<link rel="stylesheet" href="../css/home.css?v=38">
+<link rel="stylesheet" href="about.css?v=3">
+</head>
+<body class="about about--how-flick-scores">
+<!-- The header and footer are copied from index.html (paths fixed for about/). Keep them in step with it. -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="nav__logo logo-c" href="../index.html" aria-label="Flicky home" data-i18n-attr="aria-label"><span class="logo-c__f" aria-hidden="true"><span data-flick-pose="idle"></span><span data-flick-pose="cheer"></span></span><span class="logo-c__name">flicky</span></a>
+    <nav class="nav__links" aria-label="Main" data-i18n-attr="aria-label">
+      <div class="nav__item">
+        <a class="nav__link" href="../index.html#session"><span data-i18n>Flicky</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label" data-i18n>In a session</p>
+              <a href="../index.html#session" data-config="menu-session">A live session<span>Five rounds, 30 or 45 minutes</span></a>
+              <a href="everything.html#ladder" data-i18n>The Ladder and Face-offs<span>Win a Face-off, climb a step</span></a>
+              <a href="everything.html#looks" data-i18n>Room looks<span>A classroom, a space station and more</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label" data-i18n>How Flick scores</p>
+              <a href="everything.html#season" data-config="menu-season">The Season<span>12 weeks, the Ladder, a finale</span></a>
+              <a href="everything.html#scores" data-i18n>Logic and Character<span>Two scores, every week</span></a>
+              <a href="everything.html#never" data-i18n>What Flick never does<span>It never gives the answer</span></a>
+            </div>
+            <a class="menu-card span-4 start-9" href="everything.html">
+              <div class="panel"><img class="frame__img" src="../img/home/child-classroom-tablet-900.jpg?v=2" alt="" width="900" height="626" loading="lazy" decoding="async"></div>
+              <span class="t-card" data-i18n>Everything in Flicky</span>
+              <span class="t-small muted" data-i18n>Every feature, on one page</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="../index.html#for-parents"><span data-i18n>Parents</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label" data-i18n>Your child</p>
+              <a href="../index.html#for-kids" data-i18n>What your child sees<span>Their live classroom</span></a>
+              <a href="../index.html#for-parents" data-config="menu-report">The Saturday report<span>One short read a week</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label" data-i18n>Safety</p>
+              <a href="safety.html" data-i18n>How we keep kids safe<span>Rules that never switch off</span></a>
+              <a href="privacy.html" data-i18n>Privacy<span>What we keep, and for how long</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="schools.html"><span data-i18n>Schools</span> <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label" data-i18n>Schools</p>
+              <a href="schools.html" data-i18n>Run Flicky as a club<span>A thinking club, ready to run</span></a>
+              <a href="mailto:schools@meetflicky.com" data-i18n>Talk to us<span>We reply within two school days</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label" data-i18n>Facilitators</p>
+              <a href="facilitate.html" data-i18n>Become a facilitator<span>Lead squads live</span></a>
+              <a href="../facilitator/#signin" data-i18n>Facilitator sign-in<span>Your console and today’s squads</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#pricing" data-i18n>Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="../index.html#faq" data-i18n>Questions</a></div>
+      <div class="nav__item nav__item--contact"><a class="nav__link" href="mailto:hello@meetflicky.com" data-i18n>Contact</a></div>
+    </nav>
+    <div class="nav__actions">
+      <span class="nav__lang" data-lang-slot="lang-switch--nav"></span>
+      <a class="nav__link" href="../onboarding/#signin" data-i18n>Sign in</a>
+      <a class="btn btn--primary" href="../onboarding/" data-i18n>Start free trial</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu" data-i18n-attr="aria-label">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="doc-page">
+<article class="doc">
+<p class="draft-note" role="note" data-i18n>Draft — to be reviewed before launch.</p>
+<p class="sticker" style="--rot:-2deg;--st:#ffe066" data-i18n>⚡ How Flick scores</p>
+<h1 data-i18n>How Flick scores</h1>
+<p class="t-lead" data-i18n>Flick is the AI character in every Flicky session. It doesn’t judge who is right. It looks at how well a child explains their thinking, and gives Sparks for clear reasons and real examples.</p>
+<div class="doc-summary" role="note" aria-labelledby="summary-h">
+<h2 id="summary-h" data-i18n>In short</h2>
+<ul class="list"><li data-i18n>Sparks go to clear reasons and real examples. Every side of a question can score the same.</li><li data-i18n>Each week your child gets two scores: <b>Logic</b> for how they reason, <b>Character</b> for how they treat others.</li><li data-i18n>Flick never gives the answer, and every safety flag reaches a person on our team.</li></ul>
+</div>
+<div class="folds">
+<section id="rounds">
+<details class="fold" open><summary><h2 data-i18n>The five rounds</h2></summary><div class="fold__body">
+<p data-i18n>Every session works through one question, in five rounds:</p>
+<ol class="steps" data-config="flick-rounds"></ol>
+</div></details>
+</section>
+<section id="season">
+<details class="fold"><summary><h2 data-i18n>How a Season works</h2></summary><div class="fold__body">
+<p data-config="flick-season"></p>
+<p data-config="flick-ladder"></p>
+<p data-i18n>Here is one child’s answer as it grows over a Season:</p>
+<ol class="season-steps" data-config="flick-season-weeks"></ol>
+<p data-i18n>Top kids from every squad meet at the end of the Season.</p>
+</div></details>
+</section>
+<section id="scores">
+<details class="fold"><summary><h2 data-i18n>Two scores: Logic and Character</h2></summary><div class="fold__body">
+<p data-i18n>Being right isn’t the point. Flicky scores how your child reasons and how they treat others while they do it.</p>
+<p data-i18n><b>Logic</b> shows how well your child reasons:</p>
+<ul class="list"><li data-i18n><b>Reasons:</b> says why, not just what</li><li data-i18n><b>Examples:</b> backs a reason with something real</li><li data-i18n><b>The other side:</b> answers the best case against them</li><li data-i18n><b>Weak arguments:</b> spots them, even when Flick makes them</li></ul>
+<p data-i18n><b>Character</b> shows how they treat others while they reason. Flick, and on Squad Live the facilitator, give Character points for:</p>
+<ul class="list"><li data-i18n><b>Honesty:</b> admitting what you don’t know</li><li data-i18n><b>Fairness:</b> giving the other side a real hearing</li><li data-i18n><b>Humility:</b> changing your mind for a good reason</li><li data-i18n><b>Kindness:</b> disagreeing without attacking the person</li></ul>
+<p data-config="flick-fairplay"></p>
+<p data-config="flick-pack-note"></p>
+<p data-i18n>Your Saturday report shows both scores week by week.</p>
+</div></details>
+</section>
+<section id="points">
+<details class="fold"><summary><h2 data-i18n>What earns Sparks</h2></summary><div class="fold__body">
+<p data-i18n>Flick reads each answer and matches it to one line of this list. The Sparks come from the list, never from a guess, and they are the same whichever side a child picks.</p>
+<div class="rubric" data-rubric></div>
+</div></details>
+</section>
+<section id="badges">
+<details class="fold"><summary><h2 data-i18n>Badges and daily practice</h2></summary><div class="fold__body">
+<p data-i18n>Badges reward thinking habits, not winning:</p>
+<ul class="list" data-config="flick-badges"></ul>
+<p data-config="flick-practice"></p>
+</div></details>
+</section>
+<section id="never">
+<details class="fold"><summary><h2 data-i18n>What Flick never does</h2></summary><div class="fold__body">
+<ul class="list"><li data-i18n>Flick never gives the answer. It asks one short question that helps a child find a better reason themselves.</li><li data-i18n>Flick never decides who is right. “Yes”, “no” and “it depends” can all score the same.</li><li data-i18n>Flick never compares your child with other children in your reports. Your child is only compared with themselves.</li><li data-i18n>Flick never sees faces. It only reads what children write or say, and Playground is text only.</li><li data-i18n>Flick never makes the last call on safety. Anything worrying goes to a trained grown-up.</li></ul>
+</div></details>
+</section>
+<section id="safety-filter">
+<details class="fold"><summary><h2 data-i18n>The safety filter</h2></summary><div class="fold__body">
+<p data-i18n>Every message goes through a safety filter before other children see it. It hides:</p>
+<ul class="list" data-config="flick-safety-list"></ul>
+<p data-i18n>A hidden message is never shown to other children. The child who wrote it sees a kind note from Flick saying why.</p>
+<p data-i18n>If a child writes that they feel sad or unsafe, Flick replies kindly and a grown-up from our team checks in with them. Every flag reaches a person.</p>
+<p data-config="safety-chat-days"></p>
+</div></details>
+</section>
+<section id="challenge">
+<details class="fold"><summary><h2 data-i18n>How to challenge Flick</h2></summary><div class="fold__body">
+<p data-i18n>Flick can get it wrong. Children are taught to say so:</p>
+<ol class="steps"><li data-i18n>Any time in a session, the child taps <b>Challenge Flick</b> next to their reason and says why it deserves more.</li><li data-i18n>On Squad Live, the facilitator decides. On Playground, a second, more careful AI review decides.</li></ol>
+<p data-config="flick-disputes"></p>
+<p data-i18n>If you think Flick got something wrong in a report, tell us under <b>Messages</b> in the parent app.</p>
+</div></details>
+</section>
+<section id="tested">
+<details class="fold"><summary><h2 data-i18n>How we check Flick</h2></summary><div class="fold__body">
+<p data-config="flick-accuracy"></p>
+<p data-i18n>We also check that Flick scores the same way across languages and opinions.</p>
+</div></details>
+</section>
+</div>
+<section id="more">
+<h2 data-i18n>Read more</h2>
+<ul class="list"><li data-i18n><a href="safety.html">Keeping kids safe</a>: squads, who sees what and how to raise a concern.</li><li data-i18n><a href="privacy.html">Privacy policy</a>: what we keep, who sees it and for how long.</li></ul>
+</section>
+</article>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="close-row">
+      <div class="fword" aria-hidden="true"><span>f</span><span>l</span><span class="wob">i</span><span>c</span><span>k</span><span class="fword__y">y</span><span class="perch"><span data-flick-pose="idle"></span><span data-flick-pose="cheer"></span></span></div>
+        <div class="close-side"><h2 id="close-h" data-i18n>Try a session free today</h2><p class="t-lead" data-config="trial-terms">1 free day, no card needed, nothing renews by itself.</p><a class="btn btn--primary" href="../onboarding/"><span data-i18n>Start free trial</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <p class="footer__lede" data-config="footer-lede">A live thinking club for kids 8–16.</p>
+<a class="footer__mail" href="mailto:hello@meetflicky.com">hello@meetflicky.com</a>
+        </div>
+        <div class="span-2 footer__col"><h3 data-i18n>Sign in</h3><ul><li><a data-i18n href="../onboarding/#signin-kid">Kids: family code</a></li><li><a data-i18n href="../onboarding/#signin">Parents</a></li><li><a data-i18n href="../facilitator/#signin">Facilitators</a></li><li><a data-i18n href="../portal/">Staff portal</a></li></ul></div>
+<div class="span-2 footer__col"><h3 data-i18n>Flicky</h3><ul><li><a data-i18n href="../index.html#session">How a session works</a></li><li><a data-i18n href="../index.html#pricing">Plans and prices</a></li><li><a data-i18n href="schools.html">For schools</a></li><li><a data-i18n href="facilitate.html">Become a facilitator</a></li><li><a data-i18n href="how-flick-scores.html">How Flick scores</a></li></ul></div>
+<div class="span-2 footer__col"><h3 data-i18n>Safety &amp; privacy</h3><ul><li><a data-i18n href="safety.html">Keeping kids safe</a></li><li><a data-i18n href="privacy.html">Privacy policy</a></li><li><a data-i18n href="terms.html">Terms</a></li><li><a data-i18n href="cookies.html">Cookies</a></li></ul></div>
+<div class="span-2 footer__col"><h3 data-i18n>Help</h3><ul><li><a data-i18n href="../index.html#faq">Questions</a></li><li><a data-i18n href="mailto:hello@meetflicky.com">Contact us</a></li><li><a data-i18n href="safety.html#concern">Report a concern</a></li><li><a data-i18n href="../account/">Your account</a></li></ul></div>
+</div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Flicky</span>
+        <span class="footer__lang" data-lang-slot="lang-switch--footer"></span>
+        
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/flick-poses.js?v=2"></script>
+<script src="../js/flicky/api.js"></script>
+<!-- mock backend: replace with the real adapter -->
+<script src="../mock/seed.js"></script>
+<script src="../mock/adapter.js"></script>
+<script src="../mock/account.js?v=4"></script>
+<!-- /mock -->
+<script src="about.js?v=4"></script>
+</body>
+</html>

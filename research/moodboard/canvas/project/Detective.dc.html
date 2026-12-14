@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Detective agency direction</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Special+Elite&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:#1d1a16}
+a{color:#1d1a16}a:hover{color:#000}
+button{cursor:pointer;font-family:inherit}button:focus-visible{outline:3px solid #d7263d;outline-offset:3px}
+@keyframes stamp{0%{transform:scale(2.2) rotate(-14deg);opacity:0}60%{transform:scale(.92) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+@keyframes swing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.stamp{animation:stamp .45s cubic-bezier(.2,1.4,.4,1) both}.swing{animation:swing 4s ease-in-out infinite;transform-origin:50% 0}
+@media (prefers-reduced-motion:reduce){.stamp,.swing{animation:none}}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1180px; box-sizing: border-box; background: #f3e6c4; display: flex; flex-direction: column">
+  <div style="padding: 56px 64px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start">
+    <div style="display: flex; flex-direction: column; gap: 20px">
+      <span style="align-self: flex-start; font-family: 'Special Elite', monospace; font-size: 16px; border: 2px dashed #1d1a16; padding: 6px 12px">Theme · The detective agency</span>
+      <h1 style="margin: 0; font-family: 'Alfa Slab One', serif; font-weight: 400; font-size: 76px; line-height: .98">Every question is a case to crack.</h1>
+      <p style="margin: 0; font-size: 20px; line-height: 1.5; font-weight: 600">Kids join a squad of junior detectives. They read the clues, test the theories and decide what really holds up. The Chief never solves it for them: "Is that proof, or a guess?"</p>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-family: 'Special Elite', monospace; font-size: 16px; line-height: 1.45">
+        <span>▸ Logic battles become mysteries to solve</span>
+        <span>▸ Ethics questions become cases of conscience</span>
+        <span>▸ Tribes become squads, progress becomes rank</span>
+      </div>
+    </div>
+
+    <div style="position: relative; height: 640px; background: #c69a6a; border: 10px solid #7a5230; border-radius: 10px; box-shadow: inset 0 0 60px rgba(0,0,0,.25), 0 12px 0 #5a3c22">
+      <svg width="100%" height="100%" viewBox="0 0 860 620" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0"><path d="M150 110L430 70M150 110L250 380M430 70L640 150M640 150L520 400M250 380L520 400" stroke="#d7263d" stroke-width="3" fill="none"/></svg>
+      <div class="swing" style="position: absolute; left: 40px; top: 30px; width: 230px; background: #fffaf0; padding: 14px; box-shadow: 0 6px 14px rgba(0,0,0,.3); transform: rotate(-3deg); display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Special Elite', monospace; font-size: 13px; color: #d7263d">CASE 014</span><span style="font-family: 'Alfa Slab One', serif; font-size: 22px; line-height: 1.1">Who knocked over the class plant?</span></div>
+      <div style="position: absolute; left: 340px; top: 30px; width: 190px; background: #ffffff; padding: 10px 10px 14px; box-shadow: 0 6px 14px rgba(0,0,0,.3); transform: rotate(4deg)"><div style="height: 90px; background: #6b7f5a; display: grid; place-items: center; color: #f3e6c4; font-family: 'Special Elite', monospace; font-size: 13px">Clue A</div><p style="margin: 8px 0 0; font-family: 'Special Elite', monospace; font-size: 14px; line-height: 1.3">Muddy paw prints by the window</p></div>
+      <div style="position: absolute; left: 560px; top: 110px; width: 190px; background: #ffffff; padding: 10px 10px 14px; box-shadow: 0 6px 14px rgba(0,0,0,.3); transform: rotate(-5deg)"><div style="height: 90px; background: #5b6b8a; display: grid; place-items: center; color: #f3e6c4; font-family: 'Special Elite', monospace; font-size: 13px">Clue B</div><p style="margin: 8px 0 0; font-family: 'Special Elite', monospace; font-size: 14px; line-height: 1.3">Leo was the last one in the room</p></div>
+      <div style="position: absolute; left: 160px; top: 330px; width: 190px; background: #ffffff; padding: 10px 10px 14px; box-shadow: 0 6px 14px rgba(0,0,0,.3); transform: rotate(-2deg)"><div style="height: 90px; background: #8a6b5b; display: grid; place-items: center; color: #f3e6c4; font-family: 'Special Elite', monospace; font-size: 13px">Clue C</div><p style="margin: 8px 0 0; font-family: 'Special Elite', monospace; font-size: 14px; line-height: 1.3">The window was open all day</p></div>
+      <div style="position: absolute; left: 400px; top: 330px; width: 400px; background: #fffaf0; padding: 16px; box-shadow: 0 8px 18px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 10px">
+        <span style="font-family: 'Special Elite', monospace; font-size: 14px">Your theory:</span>
+        <sc-for list="{{theories}}" as="t" hint-placeholder-count="2">
+          <button type="button" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+        </sc-for>
+        <sc-if value="{{picked}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span class="stamp" style="{{stampStyle}}">{{stampText}}</span>
+            <span style="font-size: 14px; font-weight: 800; line-height: 1.35">{{chief}}</span>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: #1d1a16; color: #f3e6c4; padding: 48px 64px 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; flex: 1">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-family: 'Alfa Slab One', serif; font-weight: 400; font-size: 28px">Detective ID</h2>
+      <div style="background: #f3e6c4; color: #1d1a16; border-radius: 10px; padding: 16px; display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 12px; align-items: center">
+        <span style="width: 70px; height: 84px; background: #2b59c3; border-radius: 6px; display: grid; place-items: center; color: #f3e6c4; font-family: 'Alfa Slab One', serif; font-size: 26px">MK</span>
+        <span style="display: flex; flex-direction: column; gap: 4px; font-family: 'Special Elite', monospace; font-size: 14px; line-height: 1.3"><b style="font-family: 'Alfa Slab One', serif; font-weight: 400; font-size: 20px">Maya K.</b>Rank: Junior Inspector<br>Squad: Night Owls<br>Cases closed: 23</span>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: #d9ccaa">Ranks go up by solving, not by beating other kids.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-family: 'Alfa Slab One', serif; font-weight: 400; font-size: 28px">Stamps</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <span style="border: 3px solid #2fa36b; color: #2fa36b; padding: 6px 12px; font-family: 'Alfa Slab One', serif; font-size: 18px; transform: rotate(-4deg)">Case closed</span>
+        <span style="border: 3px solid #d7263d; color: #d7263d; padding: 6px 12px; font-family: 'Alfa Slab One', serif; font-size: 18px; transform: rotate(3deg)">Needs evidence</span>
+        <span style="border: 3px solid #ffb347; color: #ffb347; padding: 6px 12px; font-family: 'Alfa Slab One', serif; font-size: 18px; transform: rotate(-2deg)">Just a guess?</span>
+      </div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600; color: #d9ccaa">The feedback is a stamp landing on the case file, with a thud sound.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-family: 'Alfa Slab One', serif; font-weight: 400; font-size: 28px">Rookie and Pro</h2>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 14px; line-height: 1.4; font-weight: 700">
+        <div style="background: #ffd166; color: #1d1a16; border-radius: 14px; padding: 12px"><b style="font-weight: 900">Rookie 8–11</b><br>Bright cartoon agency, a magnifier cursor, mysteries at school and home.</div>
+        <div style="background: #0b0b0d; border: 1px solid #ffb347; border-radius: 4px; padding: 12px"><b style="font-weight: 900; color: #ffb347">Pro 12–16</b><br>“Cold cases”: noir lamp light and true-crime podcast style.</div>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-family: 'Alfa Slab One', serif; font-weight: 400; font-size: 28px">Kit</h2>
+      <div style="display: flex; gap: 8px">
+        <span style="flex: 1; height: 56px; border-radius: 6px; background: #f3e6c4"></span><span style="flex: 1; height: 56px; border-radius: 6px; background: #c69a6a"></span><span style="flex: 1; height: 56px; border-radius: 6px; background: #d7263d"></span><span style="flex: 1; height: 56px; border-radius: 6px; background: #2b59c3"></span><span style="flex: 1; height: 56px; border-radius: 6px; background: #ffb347"></span>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; font-weight: 700">Manila, cork, red string, inspector blue, lamp amber. Alfa Slab One for headlines, Special Elite for case notes, Nunito for reading.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; font-weight: 600; color: #d9ccaa"><b style="color: #2fa36b">Strong:</b> checking evidence is the skill itself, and solving suits quiet kids. <b style="color: #d7263d">Risk:</b> must stay playful, never scary, for 8-year-olds.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pick: null }; }
+  renderVals() {
+    const pick = this.state.pick;
+    const opts = [
+      { id: 'leo', label: 'Leo did it, he was there last', ok: false },
+      { id: 'cat', label: 'An animal came in through the window', ok: true }
+    ];
+    const theories = opts.map((o) => ({
+      label: o.label, pick: () => this.setState({ pick: o.id }),
+      style: "text-align: left; font: 800 16px 'Nunito', sans-serif; padding: 12px 14px; border-radius: 8px; color: #1d1a16; " + (pick === o.id ? (o.ok ? 'background: #e3f5ea; border: 2px solid #2fa36b;' : 'background: #fde4e6; border: 2px solid #d7263d;') : 'background: #ffffff; border: 2px solid #1d1a16;')
+    }));
+    const sel = opts.find((o) => o.id === pick);
+    const ok = sel && sel.ok;
+    return {
+      theories, picked: !!sel,
+      stampText: ok ? 'Holds up' : 'Just a guess?',
+      stampStyle: "flex: none; border: 3px solid " + (ok ? '#2fa36b; color: #2fa36b;' : '#d7263d; color: #d7263d;') + " padding: 6px 10px; font-family: 'Alfa Slab One', serif; font-size: 18px; transform: rotate(-8deg);",
+      chief: ok ? 'The Chief: Two clues point the same way. Nice work, detective.' : 'The Chief: Being there last isn’t proof. What do the paw prints say?'
+    };
+  }
+}
+</script>
+</body>
+</html>

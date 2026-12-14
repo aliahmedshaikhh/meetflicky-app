@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flick character sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:#172140}
+button{cursor:pointer;font-family:inherit}button:focus-visible{outline:3px solid #172140;outline-offset:3px}
+.press{transition:transform .08s}.press:active{transform:translateY(4px)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes toot{0%,100%{opacity:.2;transform:translateX(0)}50%{opacity:1;transform:translateX(5px)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+.bob{animation:bob 2.6s ease-in-out infinite}.pop{animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}.toot{animation:toot .7s ease-in-out infinite}.jump{animation:jump 1.1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bob,.pop,.toot,.jump{animation:none}}
+</style>
+</helmet>
+<div style="width: 1600px; height: 1000px; box-sizing: border-box; background: #fffbf0; padding: 56px 64px 64px; display: flex; flex-direction: column; gap: 28px">
+
+  <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 48px">
+    <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 64px; line-height: 1; letter-spacing: -0.03em">Meet Flick, the yellow card</h2>
+    <p style="margin: 0; max-width: 700px; font-size: 18px; line-height: 1.5; font-weight: 700">Now a chunky card with a thick edge so he pops on brand yellow, with white gloves, coral trainers and a real whistle he actually blows. Four expressions cover everything Ref needs to say.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; flex: 1">
+
+    <div style="position: relative; background: #ffc93c; border: 3px solid #172140; border-radius: 28px; display: grid; place-items: center; overflow: hidden">
+      <sc-if value="{{said}}" hint-placeholder-val="{{ false }}"><span class="pop" style="position: absolute; top: 26px; left: 28px; background: #ffffff; border: 3px solid #172140; border-radius: 20px 20px 20px 4px; padding: 10px 18px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 28px">Think again!</span></sc-if>
+      <svg class="bob" width="420" height="485" viewBox="0 0 260 300" role="img" aria-label="Flick, a yellow card character, blowing a whistle and raising a finger">
+        <ellipse cx="121" cy="286" rx="70" ry="8" fill="#172140" opacity=".2"/>
+        <path d="M104 192v58M140 192v58" stroke="#172140" stroke-width="9" stroke-linecap="round"/>
+        <g transform="translate(98 264)"><path d="M-20 0q0-14 16-14h6q16 0 16 14z" fill="#ff5a4e" stroke="#172140" stroke-width="5" stroke-linejoin="round"/><rect x="-22" y="-2" width="42" height="8" rx="4" fill="#ffffff" stroke="#172140" stroke-width="4"/></g>
+        <g transform="translate(146 264) scale(-1 1)"><path d="M-20 0q0-14 16-14h6q16 0 16 14z" fill="#ff5a4e" stroke="#172140" stroke-width="5" stroke-linejoin="round"/><rect x="-22" y="-2" width="42" height="8" rx="4" fill="#ffffff" stroke="#172140" stroke-width="4"/></g>
+        <path d="M66 140q-30 6-26 34q2 6 10 2" fill="none" stroke="#172140" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M176 118q30-4 36-46" fill="none" stroke="#172140" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="54" cy="176" r="12" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+        <rect x="206" y="30" width="12" height="32" rx="6" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+        <circle cx="212" cy="70" r="13" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+        <g transform="rotate(-6 120 116)">
+          <rect x="70" y="40" width="116" height="160" rx="18" fill="#d99a00" stroke="#172140" stroke-width="7"/>
+          <rect x="62" y="34" width="116" height="160" rx="18" fill="#ffc93c" stroke="#172140" stroke-width="7"/>
+          <path d="M80 62v-4q0-8 8-8h22" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+          <ellipse cx="100" cy="100" rx="16" ry="19" fill="#ffffff" stroke="#172140" stroke-width="5"/><ellipse cx="140" cy="100" rx="16" ry="19" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+          <circle cx="103" cy="97" r="8.5" fill="#172140"/><circle cx="143" cy="97" r="8.5" fill="#172140"/>
+          <circle cx="105.5" cy="94" r="2.6" fill="#ffffff"/><circle cx="145.5" cy="94" r="2.6" fill="#ffffff"/>
+          <path d="M86 72q14-10 28 0M126 72q14-10 28 0" fill="none" stroke="#172140" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="88" cy="140" r="13" fill="#ff5a4e" opacity=".45"/>
+          <ellipse cx="120" cy="146" rx="7" ry="6" fill="#172140"/>
+          <g transform="translate(185 129) scale(-.8 .8)"><circle cx="10" cy="14" r="6" fill="none" stroke="#172140" stroke-width="6"/><path d="M30 12H80a4 4 0 0 1 4 4V26a4 4 0 0 1-4 4H51.6A22 22 0 1 1 30 12Z" fill="#ff5a4e" stroke="#172140" stroke-width="6" stroke-linejoin="round"/><rect x="36" y="12" width="12" height="7" fill="#172140"/><path d="M17 32a14 14 0 0 1 9-11" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/></g>
+        </g>
+        <g class="toot" stroke="#172140" stroke-width="5" stroke-linecap="round"><path d="M202 140l16-7"/><path d="M204 156h18"/><path d="M202 172l16 7"/></g>
+      </svg>
+      <button type="button" class="press" onClick="{{say}}" style="position: absolute; right: 24px; bottom: 24px; background: #172140; color: #ffffff; border: 0; border-radius: 14px; padding: 12px 18px; font-weight: 900; font-size: 16px; box-shadow: 0 5px 0 #0a1024">Blow the whistle</button>
+    </div>
+
+    <div style="display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 24px">
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+
+        <div style="background: #ffffff; border: 3px solid #172140; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <svg width="230" height="265" viewBox="0 0 260 300" role="img" aria-label="Flick thinking, hand on chin">
+            <ellipse cx="121" cy="286" rx="70" ry="8" fill="#172140" opacity=".15"/>
+            <path d="M104 192v58M140 192v58" stroke="#172140" stroke-width="9" stroke-linecap="round"/>
+            <g transform="translate(98 264)"><path d="M-20 0q0-14 16-14h6q16 0 16 14z" fill="#ff5a4e" stroke="#172140" stroke-width="5" stroke-linejoin="round"/><rect x="-22" y="-2" width="42" height="8" rx="4" fill="#ffffff" stroke="#172140" stroke-width="4"/></g>
+            <g transform="translate(146 264) scale(-1 1)"><path d="M-20 0q0-14 16-14h6q16 0 16 14z" fill="#ff5a4e" stroke="#172140" stroke-width="5" stroke-linejoin="round"/><rect x="-22" y="-2" width="42" height="8" rx="4" fill="#ffffff" stroke="#172140" stroke-width="4"/></g>
+            <path d="M64 146q-20 18-20 46" fill="none" stroke="#172140" stroke-width="9" stroke-linecap="round"/>
+            <g transform="translate(14 202) scale(.5)"><circle cx="10" cy="14" r="6" fill="none" stroke="#172140" stroke-width="6"/><path d="M30 12H80a4 4 0 0 1 4 4V26a4 4 0 0 1-4 4H51.6A22 22 0 1 1 30 12Z" fill="#ff5a4e" stroke="#172140" stroke-width="6" stroke-linejoin="round"/><rect x="36" y="12" width="12" height="7" fill="#172140"/></g>
+            <circle cx="44" cy="196" r="12" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+            <g transform="rotate(4 120 116)">
+              <rect x="70" y="40" width="116" height="160" rx="18" fill="#d99a00" stroke="#172140" stroke-width="7"/>
+              <rect x="62" y="34" width="116" height="160" rx="18" fill="#ffc93c" stroke="#172140" stroke-width="7"/>
+              <path d="M80 62v-4q0-8 8-8h22" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+              <ellipse cx="100" cy="100" rx="16" ry="19" fill="#ffffff" stroke="#172140" stroke-width="5"/><ellipse cx="140" cy="100" rx="16" ry="19" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+              <circle cx="95" cy="93" r="8.5" fill="#172140"/><circle cx="135" cy="93" r="8.5" fill="#172140"/>
+              <path d="M84 70q16-10 30-2" fill="none" stroke="#172140" stroke-width="7" stroke-linecap="round"/><path d="M126 74q16-6 30 0" fill="none" stroke="#172140" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="86" cy="134" r="9" fill="#ff5a4e" opacity=".35"/><circle cx="154" cy="134" r="9" fill="#ff5a4e" opacity=".35"/>
+              <path d="M106 148q6-6 12 0t12 0" fill="none" stroke="#172140" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <path d="M174 150q26 22-26 30" fill="none" stroke="#172140" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="146" cy="178" r="13" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+            <text x="200" y="62" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="60" fill="#172140">?</text>
+          </svg>
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">Hmm…</span>
+          <span style="font-size: 14px; font-weight: 700; text-align: center; line-height: 1.35">While a kid is thinking. Never rushes them.</span>
+        </div>
+
+        <div style="background: #ffffff; border: 3px solid #172140; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <svg class="jump" width="230" height="265" viewBox="0 0 260 300" role="img" aria-label="Flick celebrating with both arms up">
+            <ellipse cx="121" cy="286" rx="62" ry="7" fill="#172140" opacity=".15"/>
+            <path d="M104 192l-12 26l8 26M140 192l12 26l-8 26" fill="none" stroke="#172140" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+            <g transform="translate(98 258)"><path d="M-20 0q0-14 16-14h6q16 0 16 14z" fill="#ff5a4e" stroke="#172140" stroke-width="5" stroke-linejoin="round"/><rect x="-22" y="-2" width="42" height="8" rx="4" fill="#ffffff" stroke="#172140" stroke-width="4"/></g>
+            <g transform="translate(146 258) scale(-1 1)"><path d="M-20 0q0-14 16-14h6q16 0 16 14z" fill="#ff5a4e" stroke="#172140" stroke-width="5" stroke-linejoin="round"/><rect x="-22" y="-2" width="42" height="8" rx="4" fill="#ffffff" stroke="#172140" stroke-width="4"/></g>
+            <path d="M66 112q-30-14-30-58M174 112q30-14 30-58" fill="none" stroke="#172140" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="36" cy="48" r="13" fill="#ffffff" stroke="#172140" stroke-width="5"/><circle cx="204" cy="48" r="13" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+            <g transform="rotate(-2 120 116)">
+              <rect x="70" y="40" width="116" height="160" rx="18" fill="#d99a00" stroke="#172140" stroke-width="7"/>
+              <rect x="62" y="34" width="116" height="160" rx="18" fill="#ffc93c" stroke="#172140" stroke-width="7"/>
+              <path d="M80 62v-4q0-8 8-8h22" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+              <path d="M86 76q14-6 28 0M126 76q14-6 28 0" fill="none" stroke="#172140" stroke-width="7" stroke-linecap="round"/>
+              <path d="M86 106q14-18 28 0M126 106q14-18 28 0" fill="none" stroke="#172140" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="86" cy="128" r="10" fill="#ff5a4e" opacity=".45"/><circle cx="154" cy="128" r="10" fill="#ff5a4e" opacity=".45"/>
+              <path d="M98 130q22 36 44 0z" fill="#172140" stroke="#172140" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse cx="120" cy="143" rx="9" ry="4" fill="#ff5a4e"/>
+            </g>
+            <g fill="#ffc93c" stroke="#172140" stroke-width="3" stroke-linejoin="round"><path d="M24 110l4 9l9 4l-9 4l-4 9l-4-9l-9-4l9-4z"/><path d="M226 116l4 9l9 4l-9 4l-4 9l-4-9l-9-4l9-4z"/><path d="M120 2l4 9l9 4l-9 4l-4 9l-4-9l-9-4l9-4z"/></g>
+          </svg>
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">Nice thinking!</span>
+          <span style="font-size: 14px; font-weight: 700; text-align: center; line-height: 1.35">When a kid finds the reason themselves.</span>
+        </div>
+
+        <div style="background: #ffffff; border: 3px solid #172140; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+          <svg width="230" height="265" viewBox="0 0 260 300" role="img" aria-label="Flick winking with a thumbs up">
+            <ellipse cx="121" cy="286" rx="70" ry="8" fill="#172140" opacity=".15"/>
+            <path d="M104 192v58M140 192v58" stroke="#172140" stroke-width="9" stroke-linecap="round"/>
+            <g transform="translate(98 264)"><path d="M-20 0q0-14 16-14h6q16 0 16 14z" fill="#ff5a4e" stroke="#172140" stroke-width="5" stroke-linejoin="round"/><rect x="-22" y="-2" width="42" height="8" rx="4" fill="#ffffff" stroke="#172140" stroke-width="4"/></g>
+            <g transform="translate(146 264) scale(-1 1)"><path d="M-20 0q0-14 16-14h6q16 0 16 14z" fill="#ff5a4e" stroke="#172140" stroke-width="5" stroke-linejoin="round"/><rect x="-22" y="-2" width="42" height="8" rx="4" fill="#ffffff" stroke="#172140" stroke-width="4"/></g>
+            <path d="M64 146q-16 20-14 46" fill="none" stroke="#172140" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="50" cy="196" r="12" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+            <path d="M176 140q26-2 32-30" fill="none" stroke="#172140" stroke-width="9" stroke-linecap="round"/>
+            <rect x="202" y="70" width="13" height="28" rx="6.5" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+            <circle cx="208" cy="106" r="14" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+            <g transform="rotate(-3 120 116)">
+              <rect x="70" y="40" width="116" height="160" rx="18" fill="#d99a00" stroke="#172140" stroke-width="7"/>
+              <rect x="62" y="34" width="116" height="160" rx="18" fill="#ffc93c" stroke="#172140" stroke-width="7"/>
+              <path d="M80 62v-4q0-8 8-8h22" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+              <path d="M86 80q14-4 28 2M126 74q16-10 30-1" fill="none" stroke="#172140" stroke-width="7" stroke-linecap="round"/>
+              <path d="M86 102q14 10 28 0" fill="none" stroke="#172140" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="140" cy="100" rx="16" ry="19" fill="#ffffff" stroke="#172140" stroke-width="5"/>
+              <circle cx="141" cy="98" r="8.5" fill="#172140"/><circle cx="143.5" cy="95" r="2.6" fill="#ffffff"/>
+              <circle cx="88" cy="132" r="10" fill="#ff5a4e" opacity=".4"/><circle cx="154" cy="132" r="10" fill="#ff5a4e" opacity=".4"/>
+              <path d="M100 138q20 22 40 0" fill="none" stroke="#172140" stroke-width="7" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">You've got this</span>
+          <span style="font-size: 14px; font-weight: 700; text-align: center; line-height: 1.35">After a second try, and for quiet kids.</span>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 24px">
+        <div style="background: #172140; color: #fffbf0; border-radius: 24px; padding: 20px 22px; display: flex; align-items: center; gap: 20px">
+          <span style="width: 120px; height: 120px; border-radius: 30px; background: #172140; border: 3px solid #33407a; display: grid; place-items: center; flex: none">
+            <svg width="104" height="104" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-6 60 60)"><rect x="31" y="19" width="64" height="88" rx="11" fill="#d99a00"/><rect x="26" y="14" width="64" height="88" rx="11" fill="#ffc93c"/><ellipse cx="47" cy="52" rx="9" ry="11" fill="#ffffff" stroke="#172140" stroke-width="3.5"/><ellipse cx="69" cy="52" rx="9" ry="11" fill="#ffffff" stroke="#172140" stroke-width="3.5"/><circle cx="49" cy="50" r="4.8" fill="#172140"/><circle cx="71" cy="50" r="4.8" fill="#172140"/><path d="M38 37q9-4 18 1M60 34q9-8 18-2M48 76q9 7 19-3" fill="none" stroke="#172140" stroke-width="4.5" stroke-linecap="round"/></g></svg>
+          </span>
+          <span style="width: 64px; height: 64px; border-radius: 16px; background: #172140; border: 2px solid #33407a; display: grid; place-items: center; flex: none">
+            <svg width="56" height="56" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-6 60 60)"><rect x="31" y="19" width="64" height="88" rx="11" fill="#d99a00"/><rect x="26" y="14" width="64" height="88" rx="11" fill="#ffc93c"/><ellipse cx="47" cy="52" rx="9" ry="11" fill="#ffffff" stroke="#172140" stroke-width="3.5"/><ellipse cx="69" cy="52" rx="9" ry="11" fill="#ffffff" stroke="#172140" stroke-width="3.5"/><circle cx="49" cy="50" r="4.8" fill="#172140"/><circle cx="71" cy="50" r="4.8" fill="#172140"/><path d="M38 37q9-4 18 1M60 34q9-8 18-2M48 76q9 7 19-3" fill="none" stroke="#172140" stroke-width="4.5" stroke-linecap="round"/></g></svg>
+          </span>
+          <span style="width: 34px; height: 34px; border-radius: 9px; background: #172140; border: 1px solid #33407a; display: grid; place-items: center; flex: none">
+            <svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-6 60 60)"><rect x="31" y="19" width="64" height="88" rx="11" fill="#d99a00"/><rect x="26" y="14" width="64" height="88" rx="11" fill="#ffc93c"/><ellipse cx="47" cy="52" rx="9" ry="11" fill="#ffffff" stroke="#172140" stroke-width="3.5"/><ellipse cx="69" cy="52" rx="9" ry="11" fill="#ffffff" stroke="#172140" stroke-width="3.5"/><circle cx="49" cy="50" r="4.8" fill="#172140"/><circle cx="71" cy="50" r="4.8" fill="#172140"/><path d="M38 37q9-4 18 1M60 34q9-8 18-2M48 76q9 7 19-3" fill="none" stroke="#172140" stroke-width="4.5" stroke-linecap="round"/></g></svg>
+          </span>
+          <span style="font-size: 15px; font-weight: 700; line-height: 1.4">App icon at 120, 64 and 32 px.</span>
+        </div>
+        <div style="background: #ffffff; border: 3px solid #172140; border-radius: 24px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; font-weight: 700">
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">Rules for drawing Flick</span>
+          <span><b style="font-weight: 900; color: #1f9a6b">Always:</b> thick ink outline, the darker edge, a slight tilt, white gloves, coral trainers and whistle.</span>
+          <span><b style="font-weight: 900; color: #d6453c">Never:</b> angry, holding himself up at a kid like a booking, and no red cards, ever.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1600,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { said: false }; }
+  renderVals() {
+    return { said: this.state.said, say: () => this.setState({ said: !this.state.said }) };
+  }
+}
+</script>
+</body>
+</html>

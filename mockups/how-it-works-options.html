@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Flicky works: three design options (mockup, 11 Dec 2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#172140; --cream:#fffaf0; --mint:#d4f4bd; --y:#ffc93c; --pink:#ff8fb8; --blue:#7fb2ff; --green:#8ee05a; --muted:#56607a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.5 Figtree, system-ui, sans-serif; color:var(--ink); background:#eee8da; }
+  h1,h2,h3 { font-family:"Bricolage Grotesque", sans-serif; margin:0; line-height:1.1; }
+  .label { max-width:1200px; margin:48px auto 12px; padding:0 24px; font-weight:700; font-size:15px; color:var(--muted); }
+  .label b { color:var(--ink); font-size:20px; margin-right:8px; }
+  section { background:var(--mint); padding:72px 24px; }
+  .wrap { max-width:1200px; margin:0 auto; }
+  .h2 { font-size:clamp(34px,4vw,52px); }
+  .lead { margin:14px 0 0; max-width:640px; font-size:19px; }
+  .box { background:#fff; border:2px solid var(--ink); border-radius:20px; box-shadow:0 5px 0 var(--ink); }
+  .chip { display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border:2px solid var(--ink); border-radius:999px; background:#fff; font-weight:700; font-size:14px; }
+  .n { display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--ink); color:#fff; font-size:13px; font-weight:700; flex:none; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  .more { margin-top:28px; font-size:16px; }
+  .more a { color:var(--ink); font-weight:700; }
+
+  /* ---------- A. three steps ---------- */
+  .a-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:40px; }
+  .a-card { padding:26px; display:flex; flex-direction:column; gap:14px; }
+  .a-card h3 { font-size:25px; }
+  .a-card p { margin:0; color:var(--muted); }
+  .a-pic { height:150px; border-radius:14px; border:2px solid var(--ink); display:grid; place-items:center; }
+  .a-pic.p1 { background:#e9f1ff; } .a-pic.p2 { background:#fff3cf; } .a-pic.p3 { background:#ffe3ee; }
+  .squad { display:flex; flex-wrap:wrap; width:170px; gap:8px; justify-content:center; }
+  .kid { width:34px; height:34px; border-radius:50%; border:2px solid var(--ink); background:var(--blue); }
+  .kid:nth-child(3n) { background:var(--y); } .kid:nth-child(4n) { background:var(--pink); } .kid:nth-child(5n) { background:var(--green); }
+  .rounds { display:flex; flex-direction:column; gap:3px; }
+  .rounds span { font-size:12px; padding:1px 10px; }
+  .ladder { display:flex; align-items:flex-end; gap:10px; height:110px; }
+  .ladder i { width:30px; border:2px solid var(--ink); border-radius:6px 6px 0 0; background:#fff; }
+  .ladder i.me { background:var(--y); position:relative; }
+  .ladder i.me::after { content:"⚡ +3"; position:absolute; top:-30px; left:50%; transform:translateX(-50%); font:700 13px Figtree; white-space:nowrap; }
+
+  /* ---------- B. the round path ---------- */
+  .b-path { position:relative; display:grid; grid-template-columns:repeat(5,1fr); margin-top:44px; }
+  .b-path::before { content:""; position:absolute; left:10%; right:10%; top:31px; border-top:4px dashed var(--ink); opacity:.35; }
+  .b-stop { position:relative; display:flex; flex-direction:column; align-items:center; gap:10px; background:none; border:0; padding:0; }
+  .b-stop .dot { width:64px; height:64px; border-radius:50%; border:2px solid var(--ink); background:#fff; display:grid; place-items:center; font:800 24px "Bricolage Grotesque"; box-shadow:0 4px 0 var(--ink); transition:transform .15s; }
+  .b-stop:hover .dot { transform:translateY(-2px); }
+  .b-stop[aria-selected="true"] .dot { background:var(--y); transform:scale(1.12); }
+  .b-stop .t { font-weight:700; font-size:16px; }
+  .b-detail { margin-top:30px; display:grid; grid-template-columns:1.1fr 1fr; gap:0; overflow:hidden; }
+  .b-detail .txt { padding:34px; }
+  .b-detail .txt .k { font-weight:700; color:var(--muted); font-size:14px; }
+  .b-detail h3 { font-size:32px; margin:6px 0 10px; }
+  .b-detail p { margin:0; font-size:18px; }
+  .b-detail .scene { background:#fff3cf; border-left:2px solid var(--ink); display:grid; place-items:center; padding:28px; }
+  .q { background:#fff; border:2px solid var(--ink); border-radius:14px; padding:16px 18px; max-width:340px; box-shadow:0 4px 0 var(--ink); }
+  .q small { font-weight:700; color:#c0392b; font-size:12px; }
+  .q b { display:block; font:800 21px "Bricolage Grotesque"; margin:4px 0 12px; }
+  .q .btns { display:flex; gap:8px; }
+  .q .btns span { flex:1; text-align:center; border:2px solid var(--ink); border-radius:10px; padding:7px 4px; font-weight:700; font-size:14px; }
+  .b-nav { display:flex; justify-content:space-between; align-items:center; margin-top:18px; }
+  .b-nav button { border:2px solid var(--ink); border-radius:999px; background:#fff; padding:10px 20px; font-weight:700; box-shadow:0 3px 0 var(--ink); }
+  .b-nav button.go { background:var(--y); }
+
+  /* ---------- C. phone + list ---------- */
+  .c-grid { display:grid; grid-template-columns:380px 1fr; gap:56px; align-items:center; margin-top:40px; }
+  .phone { width:340px; height:620px; margin:0 auto; border:3px solid var(--ink); border-radius:44px; background:var(--ink); padding:12px; box-shadow:0 8px 0 rgba(23,33,64,.25); }
+  .screen { height:100%; border-radius:33px; background:var(--cream); padding:22px 16px; display:flex; flex-direction:column; gap:12px; overflow:hidden; }
+  .screen .top { display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:13px; }
+  .screen .board { flex:1; border:2px solid var(--ink); border-radius:16px; background:#e9d3ac; padding:12px; display:flex; flex-direction:column; gap:10px; }
+  .screen .say { background:#fff; border:2px solid var(--ink); border-radius:12px; padding:10px; font-size:13px; }
+  .screen .say b { display:block; font-size:11px; color:var(--muted); }
+  .screen .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:auto; }
+  .screen .cards i { aspect-ratio:3/4; border:2px solid var(--ink); border-radius:6px; background:#fff; }
+  .screen .cards i.me { background:var(--y); }
+  .screen .act { display:flex; gap:6px; }
+  .screen .act span { flex:1; text-align:center; border:2px solid var(--ink); border-radius:10px; padding:8px 0; font-weight:700; font-size:13px; background:#fff; }
+  .c-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .c-item button { width:100%; text-align:left; display:flex; gap:14px; align-items:flex-start; padding:16px 18px; background:transparent; border:2px solid transparent; border-radius:16px; }
+  .c-item button:hover { background:rgba(255,255,255,.5); }
+  .c-item button[aria-expanded="true"] { background:#fff; border-color:var(--ink); box-shadow:0 4px 0 var(--ink); }
+  .c-item h3 { font-size:22px; }
+  .c-item p { margin:6px 0 0; color:var(--muted); display:none; }
+  .c-item button[aria-expanded="true"] p { display:block; }
+  .c-item .n { margin-top:1px; }
+  .c-item button[aria-expanded="true"] .n { background:var(--y); color:var(--ink); border:2px solid var(--ink); }
+
+  /* phones */
+  .narrow { width:390px; margin:0 auto; border:2px dashed #b9b09b; }
+  .narrow section { padding:48px 18px; }
+  .narrow .h2 { font-size:32px; }
+  .narrow .a-grid, .narrow .c-grid, .narrow .b-detail { grid-template-columns:1fr; }
+  .narrow .b-path { grid-template-columns:repeat(5,1fr); }
+  .narrow .b-stop .dot { width:48px; height:48px; font-size:19px; }
+  .narrow .b-path::before { top:23px; }
+  .narrow .b-stop .t { display:none; }
+  .narrow .b-detail .scene { border-left:0; border-top:2px solid var(--ink); }
+  .narrow .phone { width:280px; height:440px; }
+  .narrow .c-grid { gap:24px; }
+  @media (max-width:900px) { .a-grid, .c-grid, .b-detail { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<p class="label"><b>Option A · Three steps</b> The whole idea in three cards. The five rounds become one small list inside step 2. Nothing to click.</p>
+<section id="a"><div class="wrap">
+  <h2 class="h2">How Flicky works</h2>
+  <p class="lead">Twice a week, in a small squad, online.</p>
+  <div class="a-grid">
+    <article class="box a-card">
+      <div class="a-pic p1"><div class="squad"><i class="kid"></i><i class="kid"></i><i class="kid"></i><i class="kid"></i><i class="kid"></i><i class="kid"></i><i class="kid"></i><i class="kid"></i></div></div>
+      <span class="n">1</span><h3>Join your squad</h3>
+      <p>Up to 12 kids on Playground, or 8 with a live coach on Squad Live. Same kids every week.</p>
+    </article>
+    <article class="box a-card">
+      <div class="a-pic p2"><div class="rounds"><span class="chip">1 Take a stand</span><span class="chip">2 Give your reason</span><span class="chip">3 Face-off</span><span class="chip">4 Catch Flick</span><span class="chip">5 Rethink</span></div></div>
+      <span class="n">2</span><h3>Argue one real question</h3>
+      <p>Five quick rounds. Flick asks “why?” and never gives the answer.</p>
+    </article>
+    <article class="box a-card">
+      <div class="a-pic p3"><div class="ladder"><i style="height:40%"></i><i style="height:60%"></i><i class="me" style="height:78%"></i><i style="height:52%"></i><i style="height:30%"></i></div></div>
+      <span class="n">3</span><h3>Climb the Ladder</h3>
+      <p>Good reasons earn ⚡ Sparks. Parents get a short report every Saturday.</p>
+    </article>
+  </div>
+  <p class="more">A Season lasts 12 weeks and ends in a finale. <a href="#">How Flick scores</a></p>
+</div></section>
+
+<p class="label"><b>Option B · The round path</b> The five rounds as stops on one line, like a game board. Tap a stop, or press Next. One round shows at a time.</p>
+<section id="b"><div class="wrap">
+  <h2 class="h2">How Flicky works</h2>
+  <p class="lead">Twice a week, a small squad plays one question in five rounds.</p>
+  <div class="b-path" role="tablist" aria-label="The five rounds"></div>
+  <div class="box b-detail"><div class="txt"><span class="k"></span><h3></h3><p></p></div><div class="scene"><div class="q"><small>TODAY’S QUESTION</small><b>Should homework be banned?</b><div class="btns"><span>👍 Yes</span><span>👎 No</span><span>🤔 It depends</span></div></div></div></div>
+  <div class="b-nav"><button class="back">Back</button><button class="go">Next round</button></div>
+</div></section>
+
+<p class="label"><b>Option C · Phone and list</b> The real app on a phone on the left. The five rounds as a list on the right; the open one has one line of detail, and the phone follows it.</p>
+<section id="c"><div class="wrap">
+  <h2 class="h2">How Flicky works</h2>
+  <p class="lead">Twice a week, a small squad plays one question in five rounds.</p>
+  <div class="c-grid">
+    <div class="phone"><div class="screen"><div class="top"><span class="chip c-now">1 Take a stand</span><span>7:53</span></div>
+      <div class="board"><div class="say"><b>FLICK</b><span class="c-flick"></span></div><div class="cards"><i></i><i class="me"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="act"><span>👍 Yes</span><span>👎 No</span><span>🤔 Depends</span></div></div></div>
+    <ul class="c-list"></ul>
+  </div>
+</div></section>
+
+<p class="label"><b>On a phone (390 wide)</b> The same three options, narrow.</p>
+<div class="narrow" id="narrow"></div>
+
+<script>
+var R = [
+  ['Take a stand', 'Everyone picks yes, no or it depends. Flick shows the count, not the names.', 'Round 1: take a stand! Yes, no, or it depends?'],
+  ['Give your reason', 'Say why, with an example. A good reason earns ⚡ Sparks.', 'Why do you think that? Give me one example.'],
+  ['Face-off', 'Two reasons go head to head. The squad votes for the stronger one.', 'Two reasons. Which one convinces you more?'],
+  ['Catch Flick', 'Flick makes an argument with a mistake hidden in it. Kids find it.', 'I say homework makes everyone smarter. Spot my mistake!'],
+  ['Rethink', 'Anyone can change their mind, if the reasons were better. That earns Sparks too.', 'Did a reason change your mind? Tell us which one.']
+];
+function buildB(root) {
+  var path = root.querySelector('.b-path'), i = 0;
+  path.innerHTML = R.map(function (r, k) { return '<button class="b-stop" role="tab" aria-selected="false"><span class="dot">' + (k + 1) + '</span><span class="t">' + r[0] + '</span></button>'; }).join('');
+  var stops = path.querySelectorAll('.b-stop'), back = root.querySelector('.back'), go = root.querySelector('.go');
+  function show(k) { i = k; stops.forEach(function (s, j) { s.setAttribute('aria-selected', j === k); });
+    root.querySelector('.b-detail .k').textContent = 'Round ' + (k + 1) + ' of 5';
+    root.querySelector('.b-detail h3').textContent = R[k][0]; root.querySelector('.b-detail p').textContent = R[k][1];
+    back.disabled = k === 0; go.textContent = k === 4 ? 'Start again' : 'Next round'; }
+  stops.forEach(function (s, k) { s.onclick = function () { show(k); }; });
+  back.onclick = function () { show(Math.max(0, i - 1)); }; go.onclick = function () { show(i === 4 ? 0 : i + 1); };
+  show(0);
+}
+function buildC(root) {
+  var ul = root.querySelector('.c-list');
+  ul.innerHTML = R.map(function (r, k) { return '<li class="c-item"><button aria-expanded="false"><span class="n">' + (k + 1) + '</span><span><h3>' + r[0] + '</h3><p>' + r[1] + '</p></span></button></li>'; }).join('');
+  var bs = ul.querySelectorAll('button');
+  function show(k) { bs.forEach(function (b, j) { b.setAttribute('aria-expanded', j === k); });
+    root.querySelector('.c-now').textContent = (k + 1) + ' ' + R[k][0]; root.querySelector('.c-flick').textContent = R[k][2]; }
+  bs.forEach(function (b, k) { b.onclick = function () { show(k); }; });
+  show(0);
+}
+var n = document.getElementById('narrow');
+['a', 'b', 'c'].forEach(function (id) { var s = document.getElementById(id).cloneNode(true); s.id = id + '-narrow'; n.appendChild(s); });
+buildB(document.getElementById('b')); buildB(document.getElementById('b-narrow'));
+buildC(document.getElementById('c')); buildC(document.getElementById('c-narrow'));
+</script>
+</body>
+</html>
